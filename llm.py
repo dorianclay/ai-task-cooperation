@@ -39,7 +39,7 @@ import http.client, itertools, json, os, random, re, shutil, ssl, subprocess, th
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS_FILE = os.path.join(HERE, "configs", "models.json")
 ENV_FILE = os.path.join(HERE, ".env")
-ENV_NAMES = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}
+ENV_NAMES = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
 KEYCHAIN_SERVICE = "ai-task-cooperation/{provider}"
 ANTHROPIC_URL, ANTHROPIC_VERSION = "https://api.anthropic.com/v1/messages", "2026-10-21"
 OPENAI_URL = "https://api.openai.com/v1/responses"
@@ -61,7 +61,7 @@ def spec(model, models=None):
     if missing:
         raise SystemExit(f"configs/models.json entry {model!r} is missing {', '.join(missing)}. "
                          "Fill them in from the provider's model and pricing pages before running.")
-    if s["provider"] not in ("anthropic", "openai", "ollama"):
+    if s["provider"] not in ("anthropic", "openai", "ollama", "openrouter"):
         raise SystemExit(f"{model!r}: unknown provider {s['provider']!r}")
     return s
 
@@ -428,7 +428,9 @@ def ollama_model_info(s):
 
 
 # ---------------------------------------------------------------- the interface
-BACKENDS = {"anthropic": anthropic_generate, "openai": openai_generate, "ollama": ollama_generate}
+from openrouter_replication import openrouter_v7
+
+BACKENDS = {"openrouter": openrouter_v7.generate, "anthropic": anthropic_generate, "openai": openai_generate, "ollama": ollama_generate}
 _specs, _spec_lock = {}, threading.Lock()
 
 def get_spec(model):

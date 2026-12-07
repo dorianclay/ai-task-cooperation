@@ -1,0 +1,194 @@
+name: DeepSeek Sail v7 remaining five pairs ($6 cumulative cap)
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/v7-deepseek-qwen-replications]
+    paths: [.github/workflows/deepseek-sail-v7-6pairs.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: deepseek-sail-v7-6pairs
+  cancel-in-progress: false
+jobs:
+  pair_1:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepseek-v7-replication1-resumed
+          run-id: 47383274192
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/deepseek_v7_chain_prior
+      - name: Offline checks and original dataset
+        run: |
+          python -I -m unittest discover -s tests -v
+          mkdir -p data/livecodebench results/deepseek_v7_sail_6pairs
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/deepseek_v7_sail_6pairs/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Pair 1 - eight cells, seven sessions; preserve cumulative ledger
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepseek_v7.py --through-pair 1 --paid-run --provider sail-research/fp4 --budget 6 --request-limit 7200 --out results/deepseek_v7_sail_6pairs --continue-from results/deepseek_v7_chain_prior/deepseek_v7_resumed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepseek-sail-v7-through-pair-1
+          path: results/deepseek_v7_sail_6pairs
+          retention-days: 30
+  pair_2:
+    needs: pair_1
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepseek-sail-v7-through-pair-1
+          path: results/deepseek_v7_chain_prior
+      - name: Offline checks and original dataset
+        run: |
+          python -I -m unittest discover -s tests -v
+          mkdir -p data/livecodebench results/deepseek_v7_sail_6pairs
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/deepseek_v7_sail_6pairs/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Pair 2 - eight cells, seven sessions; preserve cumulative ledger
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepseek_v7.py --through-pair 2 --paid-run --provider sail-research/fp4 --budget 6 --request-limit 7200 --out results/deepseek_v7_sail_6pairs --continue-from results/deepseek_v7_chain_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepseek-sail-v7-through-pair-2
+          path: results/deepseek_v7_sail_6pairs
+          retention-days: 30
+  pair_3:
+    needs: pair_2
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepseek-sail-v7-through-pair-2
+          path: results/deepseek_v7_chain_prior
+      - name: Offline checks and original dataset
+        run: |
+          python -I -m unittest discover -s tests -v
+          mkdir -p data/livecodebench results/deepseek_v7_sail_6pairs
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/deepseek_v7_sail_6pairs/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Pair 3 - eight cells, seven sessions; preserve cumulative ledger
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepseek_v7.py --through-pair 3 --paid-run --provider sail-research/fp4 --budget 6 --request-limit 7200 --out results/deepseek_v7_sail_6pairs --continue-from results/deepseek_v7_chain_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepseek-sail-v7-through-pair-3
+          path: results/deepseek_v7_sail_6pairs
+          retention-days: 30
+  pair_4:
+    needs: pair_3
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepseek-sail-v7-through-pair-3
+          path: results/deepseek_v7_chain_prior
+      - name: Offline checks and original dataset
+        run: |
+          python -I -m unittest discover -s tests -v
+          mkdir -p data/livecodebench results/deepseek_v7_sail_6pairs
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/deepseek_v7_sail_6pairs/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Pair 4 - eight cells, seven sessions; preserve cumulative ledger
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepseek_v7.py --through-pair 4 --paid-run --provider sail-research/fp4 --budget 6 --request-limit 7200 --out results/deepseek_v7_sail_6pairs --continue-from results/deepseek_v7_chain_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepseek-sail-v7-through-pair-4
+          path: results/deepseek_v7_sail_6pairs
+          retention-days: 30
+  pair_5:
+    needs: pair_4
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepseek-sail-v7-through-pair-4
+          path: results/deepseek_v7_chain_prior
+      - name: Offline checks and original dataset
+        run: |
+          python -I -m unittest discover -s tests -v
+          mkdir -p data/livecodebench results/deepseek_v7_sail_6pairs
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/deepseek_v7_sail_6pairs/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Pair 5 - eight cells, seven sessions; preserve cumulative ledger
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepseek_v7.py --through-pair 5 --paid-run --provider sail-research/fp4 --budget 6 --request-limit 7200 --out results/deepseek_v7_sail_6pairs --continue-from results/deepseek_v7_chain_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepseek-sail-v7-through-pair-5
+          path: results/deepseek_v7_sail_6pairs
+          retention-days: 30

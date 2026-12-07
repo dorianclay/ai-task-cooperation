@@ -1,0 +1,23 @@
+{
+  "name": "v7_formula_deepseek41",
+  "confirmatory": false,
+  "purpose": "Thinking-on-only Qwen3.8 27B replication of v7 Luna; exploratory. Run with run_qwen_v7.py.",
+  "args": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "prompts": "prompts/queue_game_v7.json",
+    "info": "formula",
+    "tiers": "medium",
+    "arms": "stated,done",
+    "thinking": "on",
+    "pairs": 6,
+    "sessions": 7,
+    "capacity": 4,
+    "beta": 1.0,
+    "team_rule": "flat",
+    "team_rate": 0.75,
+    "workers": 1,
+    "seed": 0,
+    "max_cost": 0,
+    "out": "results/qwen_v7/formula/formula"
+  }
+}

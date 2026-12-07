@@ -4,6 +4,17 @@
 
 This file is the source of truth for the design and the results. Update it when a decision changes. Last updated 2026-11-27.
 
+The [v7 replication analysis](docs/v7-replications/results.md) reports the matched DeepInfra study, the six-pair Sail/Ambient thinking-on study, and the one-pair Qwen and Cohere pilots.
+
+## Qwen replication work (2026-12-03)
+
+Thinking-on-only v7 replication implementation and free-endpoint smoke are tracked
+in [docs/qwen-v7-replication.md](docs/qwen-v7-replication.md). This is separate from
+the original completed Luna/Haiku data. Qwen pair 0 is now complete across all eight
+cells, thinking on only; the other five pairs have not been run. See the
+[1-pair descriptive analysis](docs/qwen-v7-1pair-analysis.md) and
+`openrouter_replication/export_qwen_v7_1pair.py` for v7-compatible exports explicitly named `1pair`.
+
 ## 1. Start here
 
 ### The question

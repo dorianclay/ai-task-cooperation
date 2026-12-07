@@ -1,0 +1,50 @@
+name: DeepSeek Sail v7 resume final pair ($6 cumulative cap)
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/v7-deepseek-qwen-replications]
+    paths: [.github/workflows/deepseek-sail-v7-resume-final.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: deepseek-sail-v7-6pairs
+  cancel-in-progress: false
+jobs:
+  resume_final:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepseek-sail-v7-through-pair-5
+          run-id: 47416068467
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/deepseek_v7_chain_prior
+      - name: Offline checks and original dataset
+        run: |
+          python -I -m unittest discover -s tests -v
+          mkdir -p data/livecodebench results/deepseek_v7_sail_6pairs
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/deepseek_v7_sail_6pairs/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Resume final pair; preserve completed cells and cumulative ledger
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepseek_v7.py --through-pair 5 --resume-final --paid-run --provider sail-research/fp4 --budget 6 --request-limit 7200 --out results/deepseek_v7_sail_6pairs --continue-from results/deepseek_v7_chain_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepseek-sail-v7-sixpairs-resumed
+          path: results/deepseek_v7_sail_6pairs
+          retention-days: 30

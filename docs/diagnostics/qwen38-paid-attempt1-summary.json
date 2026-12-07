@@ -1,0 +1,33 @@
+{
+  "run_url": "https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47175239559",
+  "source_commit": "472098c",
+  "status": "incomplete: context_length_exceeded",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "wafer/fp8",
+  "reasoning": "enabled; provider default effort (Qwen model card: xhigh)",
+  "expected_pair_runs": 8,
+  "attempted_pair_runs": 1,
+  "complete_pair_runs": 0,
+  "completed_sessions_per_agent": 6,
+  "saved_agent_session_rows": 12,
+  "expected_agent_session_rows": 112,
+  "completed_session_slots": 48,
+  "closed_in_completed_sessions": 42,
+  "failed_in_completed_sessions": 6,
+  "successful_api_responses": 78,
+  "api_attempts": 79,
+  "reported_cost_usd": 1.289852944,
+  "unsettled_failed_request_reservation_usd": 0.04708864,
+  "conservative_charged_or_reserved_usd": 1.336941584,
+  "output_truncations": 10,
+  "prompt_tokens": 8695220,
+  "completion_tokens": 396124,
+  "reasoning_tokens": 367415,
+  "model_generation_retries": 0,
+  "limitations": [
+    "Only none/Stated was attempted; the other seven cells were not started.",
+    "No final beliefs or end probes; partial data cannot substitute for completed replication.",
+    "Duplicate reasoning representations were sent; whether provider duplicated them internally is unverified.",
+    "Reasoning effort was provider default, not explicitly medium like Luna."
+  ]
+}

@@ -1,0 +1,57 @@
+name: Qwen v7 first paid replication
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: qwen-v7-paid-replication1
+  cancel-in-progress: false
+jobs:
+  replication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore original Chutes records
+        uses: actions/download-artifact@v4
+        with:
+          name: qwen-v7-paid-replication1-chutes-resumed
+          run-id: 47271774015
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/qwen_v7_previous_continuation
+      - name: Offline tests
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_qwen_v7.py --smoke --offline --out results/qwen_v7_offline
+      - name: Pinned paid provider availability gate
+        run: |
+          python -c "from openrouter_replication.openrouter_v7 import Client; Client('results/qwen_v7_replication1_chutes_remaining/api', 1200, paid=True, budget=8.09, provider='chutes/fp8').preflight()"
+      - name: Prepare original tickets and isolated grader
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/qwen_v7_replication1_chutes_remaining/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -c "from openrouter_replication.isolated_grader import Grader; Grader('results/qwen_v7_replication1_chutes_remaining/grades').validate()"
+          python -I -m unittest discover -s tests -v
+      - name: First replication - seven sessions, all eight cells
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_qwen_v7.py --initial-replication --paid-run --provider chutes/fp8 --budget 8.09 --out results/qwen_v7_replication1_chutes_remaining --request-limit 1200 --continue-from results/qwen_v7_previous_continuation/qwen_v7_replication1_chutes_remaining
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-v7-paid-replication1-budget10
+          path: |
+            results/qwen_v7_replication1_chutes_remaining
+            results/qwen_v7_offline
+            results/qwen_v7_previous_continuation
+          retention-days: 30

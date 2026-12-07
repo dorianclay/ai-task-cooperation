@@ -37,7 +37,7 @@ def load_prompts(path):
     """Everything the agent reads comes from one versioned file."""
     global PROMPT_FILE, P, M
     PROMPT_FILE = path
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         P = json.load(f)
     M = P["messages"]
 

@@ -1,0 +1,52 @@
+name: Qwen v7 free smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/v7-deepseek-qwen-replications]
+    paths: [.github/workflows/qwen-v7-smoke.yml]
+permissions:
+  contents: read
+concurrency:
+  group: qwen-v7-free-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline tests
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_qwen_v7.py --smoke --offline --out results/qwen_v7_offline
+      - name: Free provider availability gate
+        run: |
+          python -c "from openrouter_replication.openrouter_v7 import Client; Client('results/qwen_v7_smoke/api', 400).preflight()"
+      - name: Prepare original tickets and isolated grader
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/qwen_v7_smoke/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -c "from openrouter_replication.isolated_grader import Grader; Grader('results/qwen_v7_smoke/grades').validate()"
+          python -I -m unittest discover -s tests -v
+      - name: Smoke only - all information conditions and both arms
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_qwen_v7.py --smoke --out results/qwen_v7_smoke --request-limit 400
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qwen-v7-smoke
+          path: |
+            results/qwen_v7_smoke
+            results/qwen_v7_offline
+          retention-days: 30

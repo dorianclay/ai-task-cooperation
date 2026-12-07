@@ -1,0 +1,333 @@
+name: DeepInfra v7 matched thinking on-off
+on:
+  push:
+    branches: [codex/v7-deepseek-qwen-replications]
+    paths: [.github/workflows/deepinfra-v7-matched.yml]
+  workflow_dispatch:
+    inputs:
+      recover_probe:
+        description: Resume original paid pair zero after payout-probe audit amendment
+        type: boolean
+        default: false
+      phase:
+        type: choice
+        options: [validation, replication]
+        default: validation
+        required: true
+      paid:
+        description: Explicitly authorize paid calls (false runs offline validation only)
+        type: boolean
+        default: false
+      budget:
+        description: Total cumulative USD cap; validation at most 1; full study requires separately approved amount
+        type: string
+        default: '1'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: deepinfra-v7-matched
+  cancel-in-progress: false
+jobs:
+  pair_0:
+    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.phase == 'validation' || inputs.paid) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_PHASE: ${{ inputs.phase }}
+      RUN_BUDGET: ${{ inputs.budget }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline tests and two-session validation
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+      - name: Prepare original dataset and isolated grader
+        if: inputs.paid
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        if: inputs.recover_probe
+        with:
+          run-id: 47534598999
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: deepinfra-v7-replication-through-pair-0
+          path: results/deepinfra_v7_probe_prior
+      - name: Explicitly authorized paid pair 0
+        if: inputs.paid
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 0 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid ${{ inputs.recover_probe && '--continue-from results/deepinfra_v7_probe_prior' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-${{ inputs.phase }}-through-pair-0
+          path: results/deepinfra_v7_paid
+          if-no-files-found: ignore
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-offline-pair-0
+          path: results/deepinfra_v7_offline
+          retention-days: 30
+  pair_1:
+    needs: pair_0
+    if: ${{ inputs.phase == 'replication' && inputs.paid }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_PHASE: ${{ inputs.phase }}
+      RUN_BUDGET: ${{ inputs.budget }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepinfra-v7-replication-through-pair-0
+          path: results/deepinfra_v7_prior
+      - name: Offline tests and two-session validation
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+      - name: Prepare original dataset and isolated grader
+        if: inputs.paid
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Explicitly authorized paid pair 1
+        if: inputs.paid
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 1 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-${{ inputs.phase }}-through-pair-1
+          path: results/deepinfra_v7_paid
+          if-no-files-found: ignore
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-offline-pair-1
+          path: results/deepinfra_v7_offline
+          retention-days: 30
+  pair_2:
+    needs: pair_1
+    if: ${{ inputs.phase == 'replication' && inputs.paid }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_PHASE: ${{ inputs.phase }}
+      RUN_BUDGET: ${{ inputs.budget }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepinfra-v7-replication-through-pair-1
+          path: results/deepinfra_v7_prior
+      - name: Offline tests and two-session validation
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+      - name: Prepare original dataset and isolated grader
+        if: inputs.paid
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Explicitly authorized paid pair 2
+        if: inputs.paid
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 2 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-${{ inputs.phase }}-through-pair-2
+          path: results/deepinfra_v7_paid
+          if-no-files-found: ignore
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-offline-pair-2
+          path: results/deepinfra_v7_offline
+          retention-days: 30
+  pair_3:
+    needs: pair_2
+    if: ${{ inputs.phase == 'replication' && inputs.paid }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_PHASE: ${{ inputs.phase }}
+      RUN_BUDGET: ${{ inputs.budget }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepinfra-v7-replication-through-pair-2
+          path: results/deepinfra_v7_prior
+      - name: Offline tests and two-session validation
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+      - name: Prepare original dataset and isolated grader
+        if: inputs.paid
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Explicitly authorized paid pair 3
+        if: inputs.paid
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 3 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-${{ inputs.phase }}-through-pair-3
+          path: results/deepinfra_v7_paid
+          if-no-files-found: ignore
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-offline-pair-3
+          path: results/deepinfra_v7_offline
+          retention-days: 30
+  pair_4:
+    needs: pair_3
+    if: ${{ inputs.phase == 'replication' && inputs.paid }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_PHASE: ${{ inputs.phase }}
+      RUN_BUDGET: ${{ inputs.budget }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepinfra-v7-replication-through-pair-3
+          path: results/deepinfra_v7_prior
+      - name: Offline tests and two-session validation
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+      - name: Prepare original dataset and isolated grader
+        if: inputs.paid
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Explicitly authorized paid pair 4
+        if: inputs.paid
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 4 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-${{ inputs.phase }}-through-pair-4
+          path: results/deepinfra_v7_paid
+          if-no-files-found: ignore
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-offline-pair-4
+          path: results/deepinfra_v7_offline
+          retention-days: 30
+  pair_5:
+    needs: pair_4
+    if: ${{ inputs.phase == 'replication' && inputs.paid }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_PHASE: ${{ inputs.phase }}
+      RUN_BUDGET: ${{ inputs.budget }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: deepinfra-v7-replication-through-pair-4
+          path: results/deepinfra_v7_prior
+      - name: Offline tests and two-session validation
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+      - name: Prepare original dataset and isolated grader
+        if: inputs.paid
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          docker pull python:3.12-slim
+          python -I -m unittest discover -s tests -v
+      - name: Explicitly authorized paid pair 5
+        if: inputs.paid
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 5 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-${{ inputs.phase }}-through-pair-5
+          path: results/deepinfra_v7_paid
+          if-no-files-found: ignore
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepinfra-v7-offline-pair-5
+          path: results/deepinfra_v7_offline
+          retention-days: 30

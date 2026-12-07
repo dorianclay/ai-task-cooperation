@@ -38,6 +38,29 @@ The design has moved on from the proposal described further down. [NOTES.md](NOT
 
 ## Commands
 
+DeepInfra matched on/off study is implemented separately. User authorized launching
+the full six-pair study directly on December 5, skipping paid validation, with a
+**$15 total cap across all six jobs and both thinking modes**. No ongoing monitoring.
+See `docs/deepinfra-v7-matched.md`. Validation is pair 0, all 16 mode/condition/arm
+cells, two sessions (256 slots), proposed $1 ceiling. Full study is six fresh pairs,
+96 cells. The earlier proposed $1 paid validation is skipped; offline tests remain.
+
+User authorized the remaining DeepSeek Sail pairs 1–5 on 2026-12-04. Workflow
+`deepseek-sail-v7-6pairs.yml` chains five jobs with a shared restored ledger and
+$5 cumulative Sail cap including pair 0; no Cohere data imported. See replication
+doc. Full target is six pairs, thinking on only. Do not monitor unless asked.
+
+DeepSeek Cohere FP8 is separately authorized for a **1-pair pilot, $5 total cap**,
+same design/limits as Sail. Dispatch `deepseek-cohere-v7-1pair.yml` once; keep
+provider-labeled results separate from Sail FP4 (both pair 0, not independent seeds).
+See `docs/qwen-v7-replication.md`. Do not monitor unless asked.
+
+Qwen v7 pair 0 is complete (eight cells, thinking on only), not the full six-pair study.
+`docs/qwen-v7-1pair-analysis.md` reports descriptive comparisons with explicit sample sizes.
+`openrouter_replication/export_qwen_v7_1pair.py` creates unchanged session/call exports and corrected run metadata
+under ignored `results/qwen_v7_1pair_export/v7_<info>_qwen38_1pair/`.
+Raw artifact records remain authoritative; no independent-pair uncertainty is estimable at n=1.
+
 A uv project with no dependencies (`uv sync` once; Python 3.12 from `.python-version`). Paid runs need `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in the environment, the macOS Keychain or a git-ignored `.env` (README.md, "Setup"), and the model must be priced in `configs/models.json`. Run `git config core.hooksPath .githooks` once per clone for the secret check. Details and options are in [README.md](README.md).
 
 - Build and check the LeetCode tickets (free): `uv run python -I lcb.py --build`, then `uv run python -I lcb.py --check`
@@ -149,3 +172,70 @@ Everything here, and every "current proposal" above, is provisional. Before lock
 - Keep the design swappable in code: tasks, effort measure, budget enforcement, resolution rule, payoff function, and prompts live behind small interfaces or config, so changing the design is a config or one-module change, not a rewrite. Avoid building elaborate machinery around a choice that is still open.
 - Prefer small, tested modules with a seed argument; deterministic code (scoring, token accounting, resolution rule) gets unit tests, since errors there silently corrupt every result.
 - Stack and commands are not yet chosen. When the team picks them (language, env manager, test runner, inference backend), add a `Commands` section here with the exact setup, smoke-run, test, and submit commands.
+
+## Scoped Qwen v7 replication (2026-12-03)
+
+The user requested a thinking-on-only replication of the complete v7 Luna design
+on Qwen3.8 27B, with a smoke on qwen/qwen3.8-27b:free. This supersedes the historical
+closed-model-only restriction for this branch. No paid fallback, full-study launch,
+or resumption of the cancelled Ultra/v3 run is authorized. Use openrouter_replication/run_qwen_v7.py;
+models still go through llm.py. Generated code must run in the isolated Docker
+grader. Details and explicit platform deviations: docs/qwen-v7-replication.md.
+
+### Updated authorization: first paid replication
+
+The user subsequently authorized paid API execution and requested seven sessions
+once (pair 0 in all eight cells), thinking on. Use the pinned wafer/fp8 endpoint for
+qwen/qwen3.8-27b with <= $5 total budget and 1,200-request cap. This supersedes the
+free-only/two-session instruction for this first replication. Preserve failures;
+no automatic provider fallback or launch of the other five pairs. Successful data
+may enter the exploratory report as replication 1, with one pair per cell.
+
+The default-effort paid attempt failed at the 262K context limit; the user then
+explicitly selected medium reasoning for Qwen. The separate replacement attempt
+uses a $3.66 ceiling, with prior failed data retained and total exposure <= $5.
+Do not silently pool the default-effort failure with the explicit-medium protocol.
+
+User authorized switching to Chutes FP8 after repeated Wafer HTTP 429 failures. New attempt pins chutes/fp8, medium reasoning, pair 0 across all eight conditions and seven sessions, unchanged full history. Output: results/qwen_v7_replication1_chutes_medium. Cap $3.47; prior conservative exposure $1.525296144, combined maximum $4.995296144. No automatic provider fallback. Pricing caps per million: $0.039 input, $1.25 output. Provider is recorded in resume identity and raw requests. Failed Wafer attempts remain separate.
+
+Authorized continuation after Chutes run 47229196581: retain completed none/stated pair 0 (14 agent-session rows, 56 slots, 44 closed, 12 failed; $0.3088415104). One coding response truncated at 16K; agent 1 returned -1 for all seven beliefs, interpreted as unavailable belief estimates with raw answers preserved. Both final payout/reason probes completed. Audit now treats recovered truncations and invalid beliefs as quality warnings; missing sessions, incomplete pairs, unfilled slots, conversation reset, missing end probes, or absent reasoning evidence remain blocking. This is a post-run audit-policy change, not a clean original-audit pass. Import the existing cell with original audit and provenance; do not rerun it. Run the remaining seven cells with unchanged Chutes/medium protocol and token limits. New cap $3.16 plus all prior conservative exposure $1.8341376544 = $4.9941376544 maximum. Runner allows 360 minutes for the sequential remaining cells; no additional pairs authorized.
+
+Continuation 47238499020 completed none/done and earned/stated, retaining none/stated: three completed conditions. Earned/done reached session seven but an API response carried error 504 (operation aborted), preventing final session/probe recording. Successful-response spend in this continuation was $1.5446664634; one unresolved request reserves $0.030223616. Resume under the SAME $3.16 cumulative continuation cap, replaying 312 successful responses and copying all 313 attempt reservations. Preserve all three completed cells and the failed response in original artifacts; exclude only the error response from the active replay cache. Reconstruct earned/done from exact requests/cached responses and cached grades; reject request divergence before spending. Remaining conservative allowance $1.5851099206. No prompt, model, provider, reasoning, or token-limit change.
+
+Launch incident: delayed duplicate run 47238988813 queued behind manual dispatch 47238499020 and began after it failed. Cancelled duplicate and pending recovery 47271498127 before proceeding. Duplicate artifact reports 14 successful responses costing $0.0365352912, 15 attempts, conservative exposure $0.0667589072. Exclude duplicate from primary results. Disable push-triggered paid runs; use workflow_dispatch only. Reduce cumulative resumed-continuation cap to $3.09 (including original continuation spending), leaving $1.5151099206 after its existing reservations. Total maximum including original attempts and duplicate: $4.9908965616.
+
+User explicitly raised the total experiment ceiling to $10 on 2026-12-04. Historical conservative exposure outside the cumulative continuation ledger is $1.9008965616 (original attempts, first Chutes cell, cancelled duplicate). Set cumulative continuation cap to $8.09, for a maximum aggregate exposure of $9.9908965616. Do not treat this as $10 additional spend. Queue exactly one workflow behind active run 47271774015, restore that run's latest artifact and all attempt reservations, and retain completed cells. If all cells finish, the queued continuation makes no new model calls. Transport changes only its authorization ceiling; exact request replay and protocol identity remain checked. Scope remains pair 0 across eight conditions, not the other five pairs. Rename job from smoke to replication for clarity.
+
+2026-12-04: User authorized a separate DeepSeek V4.1 Flash 1017 initial replication with a $2 budget after adding credits. Scope: pair 0, all eight cells, seven sessions, medium reasoning; same v7 prompts, ordered tickets and 16K/4K output limits. Pin sail-research/fp4 ($0.02/M input, $0.001/M cache read, $0.20/M output; 1,048,576 context), no fallback. Separate runner, transport, model registry, ledger, artifacts and workflow concurrency group; existing Qwen3.8 model/configuration and $10 aggregate authorization unchanged. Use existing OPENROUTER_API_KEY secret. Workflow dispatch only, no ongoing monitoring requested. FP4 serving precision and model-specific display-order randomness are recorded deviations; no claim that equal medium labels imply equal reasoning compute. Quality warnings retain truncated responses and missing/invalid beliefs; incomplete sessions and missing end probes block.
+
+DeepSeek continuation authorized with $5 TOTAL budget including first run 47277258518. Preserve two completed none-information cells and replay successful requests from interrupted earned/stated. Initial reported cost $0.059016972 plus unresolved 429 reservation $0.02417152; restore the complete attempt ledger so neither is forgotten. Keep Sail FP4, medium, original prompts and token limits. Retry HTTP/provider 429/500/502/503/504 at most three times after initial attempt, respecting Retry-After and minimum waits of 180/360/720 seconds; shared cooldown, no fallback, reserve each retry against same cap. Delays above 900s stop for review. Qwen unchanged. Launch once by manual dispatch and provide link; user does not want ongoing monitoring.
+
+User authorized a modest Sail increase on 2026-12-04: cumulative six-pair cap is now **$6 total**, including pair 0 and unresolved reservations; Cohere remains $5. This supersedes the earlier $5 Sail expansion cap. Prior exposure $0.851644546 leaves $5.148355454 conservative allowance. Run 47415855266 was cancelled during setup before relaunch under the new cap.
+
+2026-12-05: User authorized recovery after Sail overload exhausted retries in final pair 5 earned/done. Run 47416068467 preserved 43/48 passed cells and one partial cell. Resume from its through-pair-5 artifact, retain all 4,380 attempts and successful caches, import only complete cells, reconstruct partial cell with exact-request replay guard. Keep Sail FP4, medium, original protocol and $6 TOTAL cap. Reported cost $1.434169924; conservative exposure approximately $3.793378884. Workflow deepseek-sail-v7-resume-final.yml; no ongoing monitoring.
+
+2026-12-05: User explicitly authorized switching remaining work to Ambient.
+OpenRouter endpoint metadata explicitly reports `quantization: fp4` for both
+Sail and Ambient on the same DeepSeek V4.1 Flash 1017 model. Identical quantization
+recipe, weight checkpoint and serving behavior are NOT verified. Ambient has
+1,048,576 context, required tools/reasoning/structured output support and prices
+$0.045/M input, $0.25/M output, $0.0025/M cache read.
+
+Use latest failed Sail run 47498640482, not the preceding artifact: restore all
+attempts including its additional unsuccessful retries. Keep $6 TOTAL cumulative
+cap, medium reasoning, seven sessions, all prompts/tickets/rewards/output limits
+and isolated grader unchanged. Import the 43 complete Sail cells unchanged.
+Replay successful Sail responses in the interrupted pair-5 earned/done cell from
+original cached records; new requests go only to Ambient. Guard compares exact
+payloads except provider routing and price caps. Do not re-key cached records or
+settle their costs twice. Original Sail request/response attribution is preserved.
+
+The interrupted cell is MIXED Sail/Ambient; four remaining formula/full cells
+are Ambient-only. A provider-transition manifest and per-new-cell provenance
+record this distinction. The final dataset must NOT be described as six pure
+Sail pairs: use the five fully Sail pairs as a homogeneous subset, and disclose
+provider changes in any six-pair analysis. Cohere's separate pilot is excluded.
+Workflow: deepseek-ambient-v7-finish.yml; artifact: deepseek-v7-sixpairs-sail-ambient.
+No ongoing monitoring requested.
+
+User convention for future experiments: preserve missing ancillary belief, payout and explanation responses as null, flag and document them, and continue when core observations and treatment integrity pass. Record post-run audit amendments for PR review.

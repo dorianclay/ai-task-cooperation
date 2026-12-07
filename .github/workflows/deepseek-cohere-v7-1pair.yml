@@ -1,0 +1,53 @@
+name: DeepSeek Cohere v7 pilot - 1 pair ($5 total cap)
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/v7-deepseek-qwen-replications]
+    paths: [.github/workflows/deepseek-cohere-v7-1pair.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: deepseek-cohere-v7-1pair
+  cancel-in-progress: false
+jobs:
+  replication:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline tests
+        run: |
+          python -I -m unittest discover -s tests -v
+          python -I openrouter_replication/run_deepseek_v7.py --smoke --offline --provider cohere/fp8 --out results/deepseek_v7_cohere_1pair_offline
+      - name: Pinned paid provider availability gate
+        run: |
+          python -c "from openrouter_replication.openrouter_deepseek_v7 import Client; Client('results/deepseek_v7_cohere_1pair/api', 1200, paid=True, budget=5, provider='cohere/fp8').preflight()"
+      - name: Prepare original tickets and isolated grader
+        run: |
+          mkdir -p data/livecodebench
+          curl --fail --location --retry 3 -o data/livecodebench/test5.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test5.jsonl
+          curl --fail --location --retry 3 -o data/livecodebench/test6.jsonl https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl
+          python -I lcb.py --build
+          sha256sum data/livecodebench/test*.jsonl > results/deepseek_v7_cohere_1pair/dataset-sha256.txt
+          docker pull python:3.12-slim
+          python -c "from openrouter_replication.isolated_grader import Grader; Grader('results/deepseek_v7_cohere_1pair/grades').validate()"
+          python -I -m unittest discover -s tests -v
+      - name: First replication - seven sessions, all eight cells
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -I openrouter_replication/run_deepseek_v7.py --initial-replication --paid-run --provider cohere/fp8 --budget 5 --out results/deepseek_v7_cohere_1pair --request-limit 1200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepseek-cohere-v7-1pair
+          path: |
+            results/deepseek_v7_cohere_1pair
+            results/deepseek_v7_cohere_1pair_offline
+          retention-days: 30

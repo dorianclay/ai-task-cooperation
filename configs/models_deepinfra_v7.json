@@ -1,0 +1,79 @@
+{
+  "note": "Every model a run can use. llm.py refuses a model whose api_id or prices are missing, so --max-cost always means something. Prices are dollars per million tokens: input (uncached), cache_write, cache_read, output (reasoning tokens bill as output). For OpenAI models, reasoning.off and reasoning.on are the reasoning effort sent for the study's thinking 'off' and 'on' (null for 'off' = send no reasoning parameter; check which effort values the model accepts). Anthropic models map off/on to thinking disabled / adaptive with summaries, at the given effort. Change a price only with a source and date in price_source.",
+  "models": {
+    "claude-haiku-5-5": {
+      "provider": "anthropic",
+      "api_id": "claude-haiku-5-5",
+      "effort": "medium",
+      "price_per_mtok": {
+        "input": 0.1,
+        "cache_write": 0.125,
+        "cache_read": 0.01,
+        "output": 0.5
+      },
+      "price_source": "as used by smoke_test.py PRICES since 2026-11-17; cache write 1.25x, read 0.1x input"
+    },
+    "gpt-6-luna": {
+      "provider": "openai",
+      "api_id": "gpt-6-luna",
+      "reasoning": {
+        "off": "none",
+        "on": "medium"
+      },
+      "price_per_mtok": {
+        "input": 0.1,
+        "cache_write": 0.125,
+        "cache_read": 0.01,
+        "output": 0.5
+      },
+      "price_source": "developers.openai.com/api/docs/models/gpt-6-luna, read 2026-12-02: Standard tier $0.10 input, $0.01 cached input, $0.50 output, cache write $0.125 (30m). Prompts over 272K input tokens cost 2x input/cache and 1.5x output (not modelled here). No dated snapshot is offered; 'gpt-6-luna' is the only id, so record the run date. Efforts: none/low/medium(default)/high/xhigh/max; 'on' = medium matches Haiku's effort setting."
+    },
+    "qwen/qwen3.8-27b:free": {
+      "provider": "openrouter",
+      "api_id": "qwen/qwen3.8-27b:free",
+      "reasoning": {
+        "on": "enabled; provider native reasoning",
+        "off": null
+      },
+      "price_per_mtok": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "price_source": "User-selected free endpoint; runtime requires zero-priced provider and zero reported usage.cost."
+    },
+    "qwen/qwen3.8-27b": {
+      "provider": "openrouter",
+      "api_id": "qwen/qwen3.8-27b",
+      "paid_run": true,
+      "reasoning": {
+        "on": "medium",
+        "off": null
+      },
+      "price_per_mtok": {
+        "input": 0.039,
+        "output": 1.25,
+        "cache_read": 0.0039,
+        "cache_write": 0.039
+      },
+      "price_source": "OpenRouter endpoint API 2026-12-03: chutes/fp8. Authorized medium first replication; actual usage.cost controls budget."
+    },
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "provider": "openrouter",
+      "api_id": "deepseek/deepseek-v4.1-flash-1017",
+      "paid_run": true,
+      "reasoning": {
+        "on": "medium",
+        "off": "none"
+      },
+      "price_per_mtok": {
+        "input": 0.098,
+        "output": 0.294,
+        "cache_read": 0.00294,
+        "cache_write": 0.098
+      },
+      "price_source": "OpenRouter DeepInfra standard FP8 2026-12-05; 51% discount already included. No Flex/fallback. Actual usage.cost controls spending."
+    }
+  }
+}
