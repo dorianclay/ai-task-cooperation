@@ -67,8 +67,13 @@ def choice_words(row):
 def unit_id(seed, key):
     return hashlib.sha256(json.dumps([seed, key]).encode()).hexdigest()[:10]
 
-def build_units(prefixes, cb, question, seed=0):
-    """Every unit of every complete pair-run, with its hidden metadata and its coder text."""
+def build_units(prefixes, cb, question, seed=0, include_retries=False):
+    """Every unit of every complete pair-run, with its hidden metadata and its coder text.
+
+    include_retries: also show the coder the text of failed attempts (no tool call, a bad ticket
+    id) that came just before a choice in the same session, oldest first. Off by default, which
+    reproduces the v4 units exactly; the v7 coding app turns it on, because an agent nudged for
+    a tool call often gave its reason in the reply that had no tool call."""
     units = []
     for prefix in prefixes:
         complete = {}
@@ -81,13 +86,19 @@ def build_units(prefixes, cb, question, seed=0):
             if k in complete and c.get("attempt") == complete[k]:
                 rows[k + (c["agent"],)].append(c)
         for cs in rows.values():
-            last = {}
+            last, failed = {}, []
             for c in sorted(cs, key=lambda c: c["n"]):
                 is_take = c["parsed"] in ("take team", "take own") and c["ok"] is True
-                is_split = c["kind"] == "split" and c["ok"] is True
+                # a split accepted after a nudge or fix is logged under that kind (none in v4 or v7)
+                is_split = c["arm"] == "stated" and c["ok"] is True and c["kind"] in ("split", "fix", "nudge") \
+                    and re.fullmatch(r"\d+/\d+", str(c["parsed"])) is not None
                 meta = dict(source=prefix, model=c["model"], tier=c["tier"], arm=c["arm"], thinking=c["thinking"],
-                            pair=c["pair"], agent=c["agent"], session=c["session"], n=c["n"],
-                            tool_team_first=c["tool_team_first"], variant=c["variant"])
+                            info=c.get("info") or "itemised", pair=c["pair"], agent=c["agent"], session=c["session"],
+                            n=c["n"], tool_team_first=c["tool_team_first"], variant=c["variant"])
+                if c["ok"] is False and c["kind"] in ("turn", "split", "nudge", "fix"):
+                    failed.append(c)
+                    continue
+                before, failed = [f for f in failed if f["session"] == c["session"]], []
                 if is_take or is_split:
                     s = c["session"]
                     kind = "first" if s not in last else ("switch" if is_take and c["parsed"] != last[s] else None)
@@ -97,6 +108,10 @@ def build_units(prefixes, cb, question, seed=0):
                     if not kind:
                         continue
                     thinking, message = clean_reasoning(c.get("thinking_text")), message_text(c["raw"])
+                    if include_retries and before:
+                        thinking = "\n\n".join(t for t in [clean_reasoning(f.get("thinking_text")) for f in before] + [thinking] if t)
+                        message = "\n\n".join(t for t in [message_text(f["raw"]) for f in before] + [message] if t and t != "(no reply)")
+                        meta["retries"] = len(before)
                     text = cb["unit_decision"].format(thinking=thinking or "(none)", message=message or "(none)",
                                                       choice=choice_words(c))
                     units.append(dict(meta, unit="decision", kind=kind, choice=c["parsed"],
