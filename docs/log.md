@@ -2,6 +2,12 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+## 2026-12-07, Dorian (with Claude)
+
+- **Decided:** prompt v8. After a session, only queues that paid are listed, as "you earned"; "earned" shows amounts only, "formula" and "full" add the count of closed tickets. `docs/decisions/2026-12-07-v8-payout-lines.md`.
+- **Built:** `prompts/queue_game_v8.json` (now the default), `paid_lines` in `queue_game.py`, v8 tests (v7 tests now pin v7). Example prompts rendered from the code: `notes/presentation_prompts_v8.md`. Tested on the stand-in model only; no v8 run yet.
+- **Next:** decide which conditions to rerun on v8 (earned can't be pooled with v7); write run files `configs/runs/v8_*.json`.
+
 ## 2026-12-03 (presentation), Dorian (with Claude)
 
 - **Decided:** the presentation runs use v6 wording in one conversation, across four information conditions (none, money earned, money earned + rule written out, full: rule and payout table up front). 2 arms x 4 conditions x 2 models x 2 thinking modes = 32 cells. `docs/decisions/2026-12-03-v7-information-conditions.md`.

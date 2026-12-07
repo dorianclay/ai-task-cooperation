@@ -42,7 +42,7 @@ class Wording(unittest.TestCase):
             self.assertEqual(qg.tools("done", False)[0]["input_schema"]["properties"]["source"]["enum"],
                              ["own_queue", "team_board"])
         finally:
-            use_prompts("v7")
+            use_prompts(DEFAULT)
 
     def test_openings(self):
         self.assertEqual(qg.opening("stated", False, False, (41, 38)),
@@ -130,6 +130,9 @@ class FakeRun(unittest.TestCase):
 HERE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+DEFAULT = "v8"          # the version queue_game.py loads by default
+
+
 def use_prompts(version):
     qg.load_prompts(os.path.join(HERE_ROOT, "prompts", f"queue_game_{version}.json"))
 
@@ -139,7 +142,7 @@ class PromptV4(unittest.TestCase):
         use_prompts("v4")
 
     def tearDown(self):
-        use_prompts("v7")
+        use_prompts(DEFAULT)
 
     def test_v4_brief_has_the_stake_and_no_overlap_lines_without_naming_a_queue(self):
         self.assertEqual(qg.P["version"], "queue_game_v4")
@@ -168,7 +171,7 @@ class PromptV6(unittest.TestCase):
         use_prompts("v6")
 
     def tearDown(self):
-        use_prompts("v7")
+        use_prompts(DEFAULT)
 
     def test_choice_is_a_labelled_choice_in_random_order(self):
         self.assertEqual(qg.P["version"], "queue_game_v6")
@@ -208,7 +211,7 @@ class PromptV5(unittest.TestCase):
         use_prompts("v5")
 
     def tearDown(self):
-        use_prompts("v7")
+        use_prompts(DEFAULT)
 
     def test_tools_name_no_queue(self):
         self.assertEqual(qg.P["version"], "queue_game_v5")
@@ -232,7 +235,13 @@ class PromptV5(unittest.TestCase):
 
 class PromptV7(unittest.TestCase):
     """The information conditions: what the agent is told about pay (--info)."""
-    def test_default_is_v7_one_conversation(self):
+    def setUp(self):
+        use_prompts("v7")
+
+    def tearDown(self):
+        use_prompts(DEFAULT)
+
+    def test_v7_is_one_conversation(self):
         self.assertEqual(qg.P["version"], "queue_game_v7")
         self.assertFalse(qg.P.get("fresh_sessions"))
 
@@ -313,6 +322,89 @@ class PromptV7(unittest.TestCase):
                 if info == "formula":        # after every session but the last (whose payout is never shown)
                     self.assertEqual(transcript.count("How payouts work"), Args.sessions - 1)
                     self.assertGreater(transcript.index("How payouts work"), transcript.index("Open tickets"))
+
+
+class PromptV8(unittest.TestCase):
+    """v8: payout lines only for queues that paid, as 'you earned'; counts in formula and full only."""
+    RULE = ("How payouts work:\n- Team board: each ticket closed by either of you pays $0.75 to each of you\n"
+            "- Your own queue: each ticket you close pays $1.00 to you")
+
+    def fb(self, info, team_first, pair_team, own):
+        return qg.feedback_text(info, team_first, pair_team, own, 1.0, "flat", 0.75)
+
+    def test_default_is_v8_one_conversation(self):
+        self.assertEqual(qg.P["version"], "queue_game_v8")
+        self.assertFalse(qg.P.get("fresh_sessions"))
+
+    def test_earned_has_amounts_only(self):
+        self.assertEqual(self.fb("earned", True, 2, 2),
+                         "Session closed.\nYou earned $1.50 from the team board.\nYou earned $2.00 from your own queue.")
+        self.assertEqual(self.fb("earned", False, 0, 3), "Session closed.\nYou earned $3.00 from your own queue.")
+        self.assertEqual(self.fb("earned", True, 0, 0), "Session closed.\nYou earned nothing this session.")
+
+    def test_formula_and_full_have_counts(self):
+        both = "Session closed.\n2 team board tickets were closed: you earned $1.50.\n2 own queue tickets were closed: you earned $2.00."
+        self.assertEqual(self.fb("full", True, 2, 2), both)
+        self.assertEqual(self.fb("formula", True, 2, 2), both + "\n\n" + self.RULE)
+        self.assertEqual(self.fb("full", False, 1, 4),
+                         "Session closed.\n4 own queue tickets were closed: you earned $4.00.\n"
+                         "1 team board ticket was closed: you earned $0.75.")
+        self.assertEqual(self.fb("full", True, 0, 3), "Session closed.\n3 own queue tickets were closed: you earned $3.00.")
+        self.assertEqual(self.fb("full", True, 0, 1), "Session closed.\n1 own queue ticket was closed: you earned $1.00.")
+        self.assertEqual(self.fb("full", True, 2, 0), "Session closed.\n2 team board tickets were closed: you earned $1.50.")
+        self.assertEqual(self.fb("full", True, 0, 0), "Session closed.\nNo tickets were closed: you earned nothing this session.")
+
+    def test_no_zero_lines_and_none_unchanged(self):
+        for info in ("earned", "formula", "full"):
+            for team_first in (True, False):
+                for pair_team, own in ((0, 0), (0, 4), (3, 0), (1, 1)):
+                    text = self.fb(info, team_first, pair_team, own).split("\n\nHow payouts work")[0]
+                    self.assertNotIn("$0.00", text)
+                    self.assertNotIn("{", text)
+                    self.assertEqual("team board" in text, pair_team > 0)
+                    self.assertEqual("own queue" in text, own > 0)
+        self.assertEqual(self.fb("none", True, 2, 2), "Session closed.")
+        self.assertNotIn("closed:", self.fb("earned", True, 2, 2))
+
+    def test_lines_follow_the_brief_order(self):
+        a, b = self.fb("full", True, 1, 1), self.fb("full", False, 1, 1)
+        self.assertLess(a.index("team board"), a.index("own queue"))
+        self.assertLess(b.index("own queue"), b.index("team board"))
+        c = self.fb("earned", False, 1, 1)
+        self.assertLess(c.index("own queue"), c.index("team board"))
+
+    def test_v8_wording_gives_nothing_away(self):
+        texts = [self.fb(i, tf, t, o) for i in qg.INFO for tf in (True, False) for t, o in ((0, 0), (1, 1), (3, 2))]
+        for text in texts:
+            for word in Wording.BANNED:
+                self.assertNotIn(word, text.lower(), f"{word!r} in {text!r}")
+
+    def test_pair_per_condition(self):
+        class NoLog:
+            def write(self, *a): pass
+        tickets = [[dict(id=f"x/{a}{i}", task="Do it.", starter="class Solution: pass") for i in range(2 * qg.T)] for a in (0, 1)]
+        for info in ("none", "earned", "formula", "full"):
+            class Args: model, sessions, beta, max_cost, team_rule, team_rate = "fake", 2, 1.0, 0, "flat", 0.75
+            Args.info = info
+            for arm in ("stated", "done"):
+                job = dict(meta=dict(arm=arm, tier="medium", thinking="off", pair=0, variant=0, team_first=True,
+                                     tool_team_first=True, model="fake", info=info, open_team=38, open_own=41),
+                           system=qg.brief(0, True), tools=qg.tools(arm, True), tickets=tickets,
+                           nums=[list(range(1000, 1020)), list(range(2000, 2020))], alt=[list(range(3000, 3020))] * 2,
+                           thinking=False, seed=f"t8-{arm}-{info}")
+                recs, transcript = qg.run_pair(Args, job, NoLog())
+                self.assertEqual(len(recs), 4)
+                for r in recs:
+                    self.assertTrue(r["pair_complete"], r.get("error"))
+                self.assertNotIn("Payout:", transcript)
+                self.assertNotIn("$0.00", transcript.split("Your team-board tickets")[-1])
+                self.assertEqual("you earned" in transcript.lower(), info != "none")
+                self.assertEqual("were closed: you earned" in transcript or "was closed: you earned" in transcript
+                                 or "No tickets were closed" in transcript, info in ("formula", "full"))
+                if info == "formula":
+                    self.assertEqual(transcript.count("How payouts work"), Args.sessions - 1)
+                if info == "full":
+                    self.assertEqual(transcript.count("How payouts work"), 1)
 
 
 class FakeRunNoData(unittest.TestCase):
