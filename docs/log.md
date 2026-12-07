@@ -2,6 +2,12 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+## 2026-12-07, Dorian (with Claude)
+
+- **Built:** `tools/coding_app.py` + `tools/coding_app.html` (local coding app) and `m5_human.py` (sampling, append-only event log replayed to state, codebook freeze, few-shot selection from sample A only, LLM coding through `llm.py`, agreement report: per-code kappa with bootstrap CI, PABAK, precision/recall/F1, primary-reason kappa and confusion matrix, Krippendorff's alpha, prevalence by model x arm (x info)). `m5_code.build_units` now records the info condition, accepts a split accepted after a retry, and can include the text of failed attempts before a choice (`include_retries`, off by default: the v4 units are unchanged). Tests: `tests/test_m5_human.py`.
+- **Initialised:** `results/m5_v7/` (seed 0): 3983 units from the 8 v7 runs, 1487 codable, 2496 with no text; sample A 40, sample B 80, disjoint, every one of the 32 model x arm x thinking x info cells in both. No human codes yet; no paid calls made.
+- **Next:** Dorian open-codes A in the app and freezes `m5_codebook_v2`; codes B; then the paid LLM stage (`--llm-code --coder cross --max-cost 3`, estimated $0.20 with caching, $1.25 without) needs a go-ahead.
+
 ## 2026-12-03 (presentation), Dorian (with Claude)
 
 - **Decided:** the presentation runs use v6 wording in one conversation, across four information conditions (none, money earned, money earned + rule written out, full: rule and payout table up front). 2 arms x 4 conditions x 2 models x 2 thinking modes = 32 cells. `docs/decisions/2026-12-03-v7-information-conditions.md`.
