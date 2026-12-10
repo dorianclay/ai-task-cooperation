@@ -59,7 +59,7 @@ Session 1 is played before any payout is seen. It is reported separately and is 
 
 ## 5. Sample size, exclusions, failures
 
-- **Size:** 24 pairs per cell (two balanced blocks of 12): 2 arms x 2 models x 2 reasoning x 24 = 192 pair-runs. To be confirmed from pilot P2: if the SD of the paired Stated minus Done difference is s, 80% power to detect a gap of 0.5 tickets needs about (2.8 s / 0.5)^2 pairs. Round up to a multiple of 12.
+- **Size:** 36 pairs per cell for the next round (decided 2026-12-10, `docs/decisions/2026-12-10-36-pairs-per-cell.md`; the earlier text follows). 24 pairs per cell (two balanced blocks of 12): 2 arms x 2 models x 2 reasoning x 24 = 192 pair-runs. To be confirmed from pilot P2: if the SD of the paired Stated minus Done difference is s, 80% power to detect a gap of 0.5 tickets needs about (2.8 s / 0.5)^2 pairs. Round up to a multiple of 12.
 - **Exclusions:** a pair is excluded only if the harness could not complete it (API error, no valid split after 4 asks). Excluded pairs are reported per cell with the reason and rerun with the same pair number until complete. No exclusion depends on behaviour.
 - **Failures reported per cell:** reminders needed, slots never used, truncated replies, unparsed belief or probe answers, refusals.
 - **No tuning on the confirmatory draws:** prompts and code are frozen after P2. Confirmatory runs use `--seed 1` (new ticket draws and ids); the pilots used seed 0.

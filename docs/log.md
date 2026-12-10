@@ -6,7 +6,8 @@ Newest entry on top: date, who, what ran or changed, where results live, what is
 
 - **Ran:** Qwen3.6-35B-A3B, all 4 v7 run files complete (24 of 24 pair-runs each, about 3.5 h each), `results/v7_<info>_qwen35a3/`. Results: NOTES.md section 4, "v7 on Qwen3.6". The 27B runs were requeued at 16:10 (cause not visible to us), resumed at about 20:00, completed pair-runs kept; still running.
 - **Built:** `sample_size.py` (pairs per cell for a target 95% CI half-width on team tickets, from pilot SDs, with the SD's upper confidence limit and a subsampling check), with tests; 62 tests pass. Proposal in NOTES.md: 24 pairs per cell (48 if the gap is confirmatory), first checked by a 48-pair Qwen run of one condition.
-- **Next:** 27B results into NOTES when done; decide on the sample size and the 48-pair Qwen check.
+- **Decided:** 36 pairs per cell for the next round, to start the night of 12-10; not launched. `docs/decisions/2026-12-10-36-pairs-per-cell.md`. Before launch: the Haiku budget (the full grid at 36 pairs is about $59, over the $50 ceiling), 27B run time (about 70 h per run file; a `--first-pair` split would help), and whether to reuse v7's pairs or draw new ones.
+- **Next:** 27B results into NOTES when done; prepare the 36-pair round.
 
 ## 2026-12-10 (cluster setup), Dorian (with Claude)
 
