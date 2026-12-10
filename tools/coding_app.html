@@ -71,6 +71,7 @@
   <button id="nexttodo" title="next not coded (])">next to do</button>
   <button id="freeze">Freeze codebook</button>
   <button id="unfreeze">Unfreeze</button>
+  <button id="revise" title="add a code to the frozen codebook as a new version; every coded unit is flagged for a check">Add code (new version)</button>
   <a id="csv" href="/api/export.csv" download="coding.csv"><button>Export CSV</button></a>
   <button id="report">Report</button>
   <span id="status"></span>
@@ -119,7 +120,20 @@ async function api(path, body) {
   return d;
 }
 async function load() { S = await api("/api/state"); render(); }
-async function post(ev) { S = await api("/api/event", ev); status("saved (" + S.n_events + " events)"); render(); }
+function aDone() {   // frozen, and every A unit coded, reconciled and checked: time for sample B
+  return !!S.frozen && S.units.A.every(u => S.labels[u.id] && S.labels[u.id].reconciled && !(u.id in S.review));
+}
+function toB(msg) {
+  sample = "B"; filter = "all"; $("filter").value = "all";
+  const k = units().findIndex(u => !S.labels[u.id] || u.id in S.review); pos = k >= 0 ? k : 0;
+  if (msg) status(msg);
+}
+async function post(ev) {
+  const before = aDone();
+  S = await api("/api/event", ev); status("saved (" + S.n_events + " events)");
+  if (!before && aDone() && sample === "A") toB("sample A is reconciled: now on sample B (code it with the frozen codebook)");
+  render();
+}
 
 function units() { return S.units[sample] || []; }
 function visible() {
@@ -147,9 +161,11 @@ function sameAsSaved(f) {
   return JSON.stringify([lab.codes, lab.primary, lab.evidence, lab.notes, lab.uncodable]) ===
          JSON.stringify([f.codes, f.primary, f.evidence, f.notes, f.uncodable]);
 }
+let confirmed = false;     // set by the "codes are right" button: saves a flagged unit unchanged
 async function save() {
   const f = form(); if (!f) return true;
-  if (sameAsSaved(f)) { dirtyText = false; pending = false; return true; }
+  if (sameAsSaved(f) && !(f.id in S.review)) { dirtyText = false; pending = false; return true; }
+  if (sameAsSaved(f) && !confirmed) { dirtyText = false; pending = false; return true; }
   if (!S.labels[f.id] && !f.codes.length && !f.primary && !f.evidence && !f.notes && !f.uncodable) { dirtyText = false; return true; }
   if (sample === "B" && !f.primary && !f.uncodable) {
     pending = true;
@@ -188,10 +204,12 @@ function render() {
   sel.value = sample;
   $("freeze").style.display = frozen ? "none" : "";
   $("unfreeze").style.display = frozen && S.stage !== "B" ? "" : "none";
+  $("revise").style.display = frozen ? "" : "none";
   $("newcode").style.display = frozen ? "none" : "";
   const coded = s => (S.units[s] || []).filter(u => S.labels[u.id]).length;
   let prog = `A ${coded("A")}/${S.sizes.A}`;
   if (frozen) prog += ` (reconciled ${S.units.A.filter(u => (S.labels[u.id] || {}).reconciled).length}) · B ${coded("B")}/${S.sizes.B}`;
+  if (frozen && sample === "A" && aDone() && coded("B") < S.sizes.B) prog += " · next: switch Sample to B";
   const nrev = Object.keys(S.review).length;
   $("progress").textContent = prog + (nrev ? ` · ${nrev} need review` : "");
 
@@ -211,8 +229,9 @@ function render() {
   const u = cur(), lab = u ? S.labels[u.id] : null;
   $("unithead").innerHTML = u ? `<span>unit ${pos + 1} of ${units().length} in ${sample}</span><span class="tag">${u.id}</span>` +
     (lab ? `<span class="tag ok">coded (${lab.stage})</span>` : `<span class="tag warn">not coded</span>`) +
-    (u.id in S.review ? `<span class="tag bad">review: ${esc(S.review[u.id])}</span>` : "") +
+    (u.id in S.review ? `<span class="tag bad">review: ${esc(S.review[u.id])}</span> <button id="confirmrev" title="the codes are right as they are (Enter)">codes are right</button>` : "") +
     (frozen && sample === "A" && lab && !lab.reconciled ? `<span class="tag warn">coded before the freeze: check it against the final definitions</span>` : "") : "";
+  if ($("confirmrev")) $("confirmrev").onclick = confirmUnit;
   $("unitbox").textContent = u ? u.text : (sample === "B" ? "Sample B opens once the codebook is frozen." : "No units.");
   const cc = $("codechecks"); cc.innerHTML = "";
   S.codes.forEach((c, k) => {
@@ -310,6 +329,26 @@ $("freeze").onclick = async () => {
   if (!confirm(`Freeze ${S.codes.length} codes as ${v}? Codes cannot change after this, and sample B opens.`)) return;
   S = await api("/api/freeze", {version: v, note: note || ""}); status("frozen: " + S.frozen.path); sample = "A"; filter = "unrec"; $("filter").value = "unrec"; render();
 };
+async function confirmUnit() {
+  const u = cur(); if (!u || !(u.id in S.review)) return;
+  confirmed = true;
+  try { const ok = await save(); if (ok && !(u.id in S.review)) step(1); } finally { confirmed = false; }
+}
+$("revise").onclick = async () => {
+  const name = (prompt("New code name (lower case, digits, _):", "") || "").trim(); if (!name) return;
+  const def = (prompt(`Definition of ${name}:`, "") || "").trim(); if (!def) return status("a code needs a definition", true);
+  const primary = confirm(`Can ${name} be a primary reason? (OK = yes, Cancel = no)`);
+  const m = /^(.*_v)(\d+)$/.exec(S.frozen.version);
+  const v = prompt("New codebook version (a new file under prompts/):", m ? m[1] + (Number(m[2]) + 1) : S.frozen.version + "_2"); if (!v) return;
+  const n = Object.keys(S.labels).length;
+  if (!confirm(`Write ${v} = ${S.frozen.version} + ${name}? All ${n} coded units (A and B) get flagged to check for ${name}.`)) return;
+  try {
+    S = await api("/api/revise", {version: v, add: [{name, definition: def, primary}]});
+  } catch (e) { return; }
+  status(`${v} written: check A first (needs review), then B`);
+  sample = "A"; filter = "review"; $("filter").value = "review";
+  const v2 = visible(); pos = v2.length ? v2[0][1] : 0; render();
+};
 $("unfreeze").onclick = async () => {
   if (!confirm("Unfreeze? Only possible before any B coding. Freezing again rewrites the same file.")) return;
   await post({type: "unfreeze"});
@@ -341,6 +380,7 @@ document.addEventListener("keydown", e => {
   if (k === "j" || k === "ArrowRight") { e.preventDefault(); step(1); }
   else if (k === "k" || k === "ArrowLeft") { e.preventDefault(); step(-1); }
   else if (k === "]") nextTodo();
+  else if (k === "Enter" && t.tagName !== "BUTTON") { e.preventDefault(); confirmUnit(); }
   else if (k === "n") { document.querySelector('input[name=primary][value="none"]').checked = true; save(); }
   else if (k === "u") { $("uncodable").checked = !$("uncodable").checked; save(); }
   else if (k === "m") { e.preventDefault(); $("notes").focus(); }
@@ -354,6 +394,11 @@ window.addEventListener("beforeunload", e => { if (dirtyText) { e.preventDefault
 
 load().then(() => {
   if (!TOKEN) status("no token in the URL: open the link the app printed", true);
+  if (S.frozen && !aDone() && S.units.A.some(u => u.id in S.review)) {
+    sample = "A"; filter = "review"; $("filter").value = "review";
+    const v = visible(); pos = v.length ? v[0][1] : 0; status("codebook revised: check the flagged A units first"); render(); return;
+  }
+  if (aDone() && S.units.B.some(u => !S.labels[u.id] || u.id in S.review)) { toB("sample A is done: opening sample B"); render(); return; }
   const us = units(), last = S.last_label, k = us.findIndex(u => !S.labels[u.id]);
   pos = k >= 0 ? k : Math.max(0, us.findIndex(u => u.id === last));
   render();

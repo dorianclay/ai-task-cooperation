@@ -157,6 +157,42 @@ class Events(unittest.TestCase):
         self.assertFalse(s["labels"]["a2"]["reconciled"])
 
 
+class Revise(unittest.TestCase):
+    """Adding a code after the freeze: a new version, every coded unit flagged for a check."""
+    def coded(self):
+        return Events().base() + [ev(type="freeze", version="v2"),
+                                  ev(type="label", id="a1", codes=["own_pay"], primary="own_pay"),
+                                  ev(type="label", id="b1", codes=["team"], primary="team")]
+
+    def test_revise_adds_code_and_flags_every_coded_unit(self):
+        s = mh.replay(self.coded() + [ev(type="revise", version="v3", add=[dict(name="convenience", definition="easy")])], SAMPLES)
+        self.assertEqual(s["order"][-1], "convenience")
+        self.assertTrue(s["codes"]["convenience"]["primary"])
+        self.assertEqual(s["frozen"]["version"], "v3")
+        self.assertEqual([f["version"] for f in s["freezes"]], ["v2", "v3"])
+        self.assertEqual(set(s["review"]), set(s["labels"]))                  # a1, a2, a3 and b1
+        self.assertFalse(any(l["reconciled"] for l in s["labels"].values() if l["sample"] == "A"))
+        self.assertEqual(s["labels"]["b1"]["codes"], ["team"])                # old codes kept
+        s = mh.replay(self.coded() + [ev(type="revise", version="v3", add=[dict(name="convenience", definition="easy")]),
+                                      ev(type="label", id="a1", codes=["own_pay", "convenience"], primary="convenience"),
+                                      ev(type="label", id="b1", codes=["team"], primary="team")], SAMPLES)
+        self.assertNotIn("a1", s["review"]); self.assertNotIn("b1", s["review"])
+        self.assertTrue(s["labels"]["a1"]["reconciled"])
+        self.assertIn("a2", s["review"])
+
+    def test_revise_rules(self):
+        add = [dict(name="convenience", definition="easy")]
+        bad = [Events().base() + [ev(type="revise", version="v3", add=add)],                          # not frozen
+               self.coded() + [ev(type="revise", version="v2", add=add)],                             # same version
+               self.coded() + [ev(type="revise", version="v3", add=[dict(name="team", definition="x")])],   # exists
+               self.coded() + [ev(type="revise", version="v3", add=[dict(name="convenience", definition="")])],
+               self.coded() + [ev(type="revise", version="v3", add=[])],
+               self.coded() + [ev(type="revise", version="v3", add=add), ev(type="code_create", name="z", definition="z")]]
+        for events in bad:
+            with self.assertRaises(ValueError, msg=str(events[-1])):
+                mh.replay(events, SAMPLES)
+
+
 class ProjectFiles(unittest.TestCase):
     def make(self, d):
         p = mh.Project(os.path.join(d, "proj"))
@@ -213,6 +249,24 @@ class ProjectFiles(unittest.TestCase):
                 mh.freeze(p, "m5_codebook_v3", other)
             with open(other) as f:
                 self.assertEqual(f.read(), "{}")
+
+    def test_revise_writes_new_version_never_overwrites(self):
+        with tempfile.TemporaryDirectory() as d:
+            p, s = self.make(d)
+            p.apply(dict(type="code_create", name="own_pay", definition="pay to me"))
+            p.apply(dict(type="label", id=s["A"][0], codes=["own_pay"], primary="own_pay"))
+            mh.freeze(p, "m5_codebook_v2", os.path.join(d, "v2.json"))
+            out = os.path.join(d, "v3.json")
+            mh.revise(p, "m5_codebook_v3", [dict(name="convenience", definition="easiest", primary=True)], out)
+            with open(out) as f:
+                cb = json.load(f)
+            self.assertEqual(cb["version"], "m5_codebook_v3")
+            self.assertEqual(cb["codes"], {"own_pay": "pay to me", "convenience": "easiest"})
+            self.assertEqual(cb["primary"], ["own_pay", "convenience", "none"])
+            self.assertEqual(mh.frozen_codebook(p)["version"], "m5_codebook_v3")
+            self.assertIn(s["A"][0], p.state()["review"])
+            with self.assertRaises(ValueError):          # the file exists
+                mh.revise(p, "m5_codebook_v4", [dict(name="other", definition="x")], out)
 
 
 CB = {"codes": {"own_pay": "", "team": "", "partner": ""}, "primary": ["own_pay", "team", "none"], "system": "sys",
@@ -340,6 +394,16 @@ class EndToEnd(unittest.TestCase):
             text = mh.report(p, "fake", reps=50)
             self.assertIn("Krippendorff", text)
             self.assertTrue(os.path.exists(p.path("_report_fake.md")))
+            # a revision: old LLM codes no longer count, flagged B units are left out until rechecked
+            mh.revise(p, "m5_codebook_test2", [dict(name="convenience", definition="easy")], os.path.join(d, "cb2.json"))
+            with self.assertRaises(SystemExit):
+                mh.report(p, "fake", reps=50)
+            self.assertEqual(len(mh.llm_code(p, "fake", "fake", log=lambda *a: None)), len(recs))   # recoded
+            text = mh.report(p, "fake", reps=50)
+            self.assertIn(f"{len(samples['B'])} more coded before the m5_codebook_test2 revision", text)
+            for i in samples["B"][:2]:
+                p.apply(dict(type="label", id=i, codes=["team_value", "convenience"], primary="convenience"))
+            self.assertIn(f"{len(samples['B']) - 2} more coded before", mh.report(p, "fake", reps=50))
 
 
 if __name__ == "__main__":

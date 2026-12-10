@@ -310,6 +310,32 @@ def apply_event(state, ev, samples):
         state["freezes"].append(state["frozen"])
         for lab in state["labels"].values():
             lab["reconciled"] = False
+    elif t == "revise":
+        # Add codes to a frozen codebook as a new version (definitions of existing codes stay as
+        # they are). Every unit coded so far, in A and B, is flagged for a check against the new
+        # codes; recoding it clears the flag. A units count as unreconciled until rechecked.
+        if not frozen:
+            raise ValueError("revise needs a frozen codebook (before the freeze, just create the code)")
+        version, add = ev.get("version"), ev.get("add")
+        if not version or version in {fz["version"] for fz in state["freezes"]}:
+            raise ValueError(f"revise needs a new codebook version (got {version!r})")
+        if not isinstance(add, list) or not add:
+            raise ValueError("revise needs at least one code to add")
+        names = [d.get("name") for d in add]
+        if len(set(names)) != len(names):
+            raise ValueError("revise: new code names repeat")
+        for d in add:
+            _check_name(state, d.get("name"))
+            if not str(d.get("definition", "")).strip():
+                raise ValueError(f"code {d['name']!r} needs a definition")
+        for d in add:
+            state["codes"][d["name"]] = dict(definition=str(d["definition"]).strip(), primary=bool(d.get("primary", True)))
+            state["order"].append(d["name"])
+        state["frozen"] = dict(version=version, path=ev.get("path"), sha256=ev.get("sha256"), t=ev.get("t"), added=names)
+        state["freezes"].append(state["frozen"])
+        for i, lab in state["labels"].items():
+            lab["reconciled"] = False if lab["sample"] == "A" else lab["reconciled"]
+            state["review"][i] = f"{version} added {', '.join(names)}: check whether it applies"
     elif t == "unfreeze":
         if not frozen:
             raise ValueError("not frozen")
@@ -363,6 +389,32 @@ def freeze(project, version, path=CODEBOOK_OUT, note="", system=None):
         os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
         write_atomic(p, text)
     m5.load_codebook(path)        # the file loads with the schema the coder uses
+    return project.apply(ev)
+
+def revise(project, version, add, path=None, note=""):
+    """Add codes to the frozen codebook as a new version file (prompts/<version>.json), then log
+    the revision. Never overwrites an existing file."""
+    state = project.state()
+    if not state["frozen"]:
+        raise ValueError("the codebook is not frozen yet: create the code instead")
+    path = path or os.path.join(HERE, "prompts", f"{version}.json")
+    if os.path.exists(path):
+        raise ValueError(f"{path} exists; pick a new version")
+    trial = json.loads(json.dumps(state))
+    apply_event(trial, dict(type="revise", version=version, add=add), project.samples())   # validates
+    old = frozen_codebook(project)
+    note = note or (f"{old['version']} plus {', '.join(d['name'] for d in add)} (added during sample B coding, "
+                    f"{now()[:10]}); every unit already coded was flagged for a check against the new code(s). "
+                    f"Project {project.prefix}. A change to a definition is a new version file.")
+    cb = build_codebook(trial, version, note, system=old["system"])
+    text = json.dumps(cb, indent=1, ensure_ascii=False) + "\n"
+    ev = dict(type="revise", version=version, add=add, path=os.path.relpath(os.path.abspath(path), HERE),
+              sha256=sha256_text(text))
+    replay(project.events() + [ev], project.samples())
+    for p in (path, project.path("_codebook.json")):
+        os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
+        write_atomic(p, text)
+    m5.load_codebook(path)
     return project.apply(ev)
 
 def frozen_codebook(project):
@@ -493,7 +545,8 @@ def llm_code(project, coder_spec="cross", label=None, max_cost=0.0, workers=4, w
     if not re.match(r"^[A-Za-z0-9_.-]+$", label):
         raise SystemExit(f"bad label {label!r}")
     out = project.path(f"_llm_{label}.jsonl")
-    done = {r["id"] for r in (qg.read_jsonl(out) if os.path.exists(out) else []) if not r.get("error")}
+    done = {r["id"] for r in (qg.read_jsonl(out) if os.path.exists(out) else [])
+            if not r.get("error") and r.get("codebook") == cb["version"]}
     jobs = [j for j in llm_jobs(project, coder_spec, which) if j[0] not in done]
     if limit:
         jobs = jobs[:limit]
@@ -571,13 +624,16 @@ def llm_code(project, coder_spec="cross", label=None, max_cost=0.0, workers=4, w
         + f"; cost ${llm.METER.cost():.2f}")
     return recs
 
-def llm_codes(project, label):
-    """Latest valid code record per id, and counts of error records by kind."""
+def llm_codes(project, label, version=None):
+    """Latest valid code record per id, and counts of error records by kind. With `version`, only
+    records coded with that codebook version count."""
     path = project.path(f"_llm_{label}.jsonl")
     if not os.path.exists(path):
         return {}, Counter(), 0
     good, errors, n = {}, Counter(), 0
     for r in qg.read_jsonl(path):
+        if version and r.get("codebook") != version:
+            continue
         n += 1
         if r.get("error"):
             errors[r["error"].split(":")[0]] += 1
@@ -723,8 +779,12 @@ def report(project, label, reps=2000, seed=0):
     """Agreement on sample B, human vs the LLM codes under `label`. Returns markdown."""
     cb = frozen_codebook(project)
     state, units, samples = project.state(), project.units(), project.samples()
-    coded, errors, n_rec = llm_codes(project, label)
-    b_labels = {i: state["labels"][i] for i in samples["B"] if i in state["labels"]}
+    coded, errors, n_rec = llm_codes(project, label, cb["version"])
+    if not n_rec:
+        raise SystemExit(f"no LLM codes under '{label}' with codebook {cb['version']}: run --llm-code first")
+    all_b = {i: state["labels"][i] for i in samples["B"] if i in state["labels"]}
+    unchecked = [i for i in all_b if i in state["review"]]      # coded before a revision, not yet rechecked
+    b_labels = {i: l for i, l in all_b.items() if i not in state["review"]}
     human = {i: label_as_codes(cb, l) for i, l in b_labels.items() if not l["uncodable"]}
     ids, rows, prim, alpha_c, alpha_p = agreement_table(cb, human, coded, reps, seed)
     all_codable = codable_ids(project)
@@ -734,7 +794,8 @@ def report(project, label, reps=2000, seed=0):
          "## Counts", "",
          f"- Units: {len(units)} ({len(all_codable)} codable, {len(units) - len(all_codable)} with no text, not coded)",
          f"- Sample A: {len(samples['A'])} ({sum(1 for i in samples['A'] if i in state['labels'])} human-coded); "
-         f"sample B: {len(samples['B'])} ({len(b_labels)} human-coded, {len(b_labels) - len(human)} marked uncodable)",
+         f"sample B: {len(samples['B'])} ({len(b_labels)} human-coded, {len(b_labels) - len(human)} marked uncodable"
+         + (f"; {len(unchecked)} more coded before the {cb['version']} revision and not yet rechecked, left out" if unchecked else "") + ")",
          f"- LLM records: {n_rec}; valid codes for {len(coded)} of {len(all_codable)} codable units"
          + (f"; errors by kind: {dict(errors)}" if errors else "; no errors"),
          f"- Compared on B: {len(ids)} units (human-coded, codable, and validly LLM-coded); "

@@ -75,13 +75,16 @@ def make_handler(project, token, codebook_out):
                 n = int(self.headers.get("Content-Length") or 0)
                 body = json.loads(self.rfile.read(n) or b"{}")
                 if path == "/api/event":
-                    if body.get("type") in ("freeze",):
-                        raise ValueError("use /api/freeze")
+                    if body.get("type") in ("freeze", "revise"):
+                        raise ValueError("use /api/freeze or /api/revise")
                     project.apply(body)
                     return self.send(200, view(project))
                 if path == "/api/freeze":
                     mh.freeze(project, body.get("version") or "m5_codebook_v2", codebook_out,
                               body.get("note") or "", body.get("system") or None)
+                    return self.send(200, view(project))
+                if path == "/api/revise":
+                    mh.revise(project, body.get("version") or "", body.get("add") or [])
                     return self.send(200, view(project))
                 if path == "/api/llm_code":
                     if body.get("coder", "fake") != "fake":
