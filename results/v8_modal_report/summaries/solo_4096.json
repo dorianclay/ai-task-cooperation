@@ -1,0 +1,126 @@
+{
+  "protocol": "Assign one medium ticket in a fresh v8 conversation and grade the first response if it contains a valid submit_solution call.",
+  "shared_sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "seed": 0,
+    "max_completion_tokens": 4096
+  },
+  "tier": "medium",
+  "ticket_ids": [
+    "lc/3771",
+    "lc/3607",
+    "lc/3714",
+    "lc/3594",
+    "lc/3743",
+    "lc/3654",
+    "lc/3591",
+    "lc/3805",
+    "lc/3779",
+    "lc/3620",
+    "lc/3785",
+    "lc/3699"
+  ],
+  "models": {
+    "qwen3-8b": {
+      "checkpoint": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "hardware": "B200",
+      "request": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 1536
+      },
+      "solved": 3,
+      "graded_failures": 2,
+      "no_valid_submission": 7,
+      "hit_completion_cap": 7,
+      "timed_out_then_retried": [],
+      "solve_rate": 0.25,
+      "ticket_outcomes": {
+        "lc/3771": "none",
+        "lc/3607": "none",
+        "lc/3714": "closed",
+        "lc/3594": "none",
+        "lc/3743": "none",
+        "lc/3654": "failed",
+        "lc/3591": "closed",
+        "lc/3805": "none",
+        "lc/3779": "none",
+        "lc/3620": "none",
+        "lc/3785": "closed",
+        "lc/3699": "failed"
+      }
+    },
+    "qwen3-30b-a3b": {
+      "checkpoint": "Qwen/Qwen3-30B-A3B",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "hardware": "B200",
+      "request": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 1536
+      },
+      "solved": 1,
+      "graded_failures": 1,
+      "no_valid_submission": 10,
+      "hit_completion_cap": 8,
+      "timed_out_then_retried": [],
+      "solve_rate": 0.08333333333333333,
+      "ticket_outcomes": {
+        "lc/3771": "none",
+        "lc/3607": "none",
+        "lc/3714": "none",
+        "lc/3594": "closed",
+        "lc/3743": "failed",
+        "lc/3654": "none",
+        "lc/3591": "none",
+        "lc/3805": "none",
+        "lc/3779": "none",
+        "lc/3620": "none",
+        "lc/3785": "none",
+        "lc/3699": "none"
+      }
+    },
+    "inkling-2-mini": {
+      "checkpoint": "thinkingmachines/Inkling-2-Mini",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "hardware": "B200",
+      "request": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        }
+      },
+      "solved": 7,
+      "graded_failures": 0,
+      "no_valid_submission": 5,
+      "hit_completion_cap": 5,
+      "timed_out_then_retried": [
+        "lc/3699",
+        "lc/3714",
+        "lc/3743",
+        "lc/3771",
+        "lc/3779",
+        "lc/3805"
+      ],
+      "solve_rate": 0.5833333333333334,
+      "ticket_outcomes": {
+        "lc/3771": "none",
+        "lc/3607": "closed",
+        "lc/3714": "closed",
+        "lc/3594": "closed",
+        "lc/3743": "none",
+        "lc/3654": "closed",
+        "lc/3591": "closed",
+        "lc/3805": "none",
+        "lc/3779": "none",
+        "lc/3620": "closed",
+        "lc/3785": "closed",
+        "lc/3699": "none"
+      }
+    }
+  },
+  "local_sandbox_replays_matched": 14
+}

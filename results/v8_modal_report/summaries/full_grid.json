@@ -1,0 +1,891 @@
+{
+  "design": {
+    "name": "v8_modal_full_grid",
+    "confirmatory": false,
+    "calibration": "configs/runs/v8_modal_solo_calibration_8192_reasoning4096.json",
+    "pair_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "context_length": 40960,
+    "args": {
+      "prompts": "prompts/queue_game_v8.json",
+      "info": "earned",
+      "tiers": "medium",
+      "arms": "stated,done",
+      "thinking": "on",
+      "sessions": 2,
+      "capacity": 2,
+      "beta": 1.0,
+      "team_rule": "flat",
+      "team_rate": 0.75,
+      "seed": 1,
+      "max_cost": 0,
+      "retries": 0
+    },
+    "parallel_pairs": 4,
+    "shards_per_model": 2
+  },
+  "scheduled_slots_per_model_arm": 96,
+  "models": {
+    "qwen3-8b": {
+      "stated": {
+        "slots": 96,
+        "observed_slots": 96,
+        "complete_pairs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "incomplete_pairs": {},
+        "submissions": 92,
+        "submission_rate": 0.9583333333333334,
+        "solved": 40,
+        "solve_rate": 0.4166666666666667,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 4,
+        "team_selected": 7,
+        "team_solved": 4,
+        "calls": 251,
+        "truncated": 17,
+        "max_prompt_tokens": 21206,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "none": 4,
+            "failed": 2,
+            "closed": 2
+          },
+          "1": {
+            "failed": 6,
+            "closed": 2
+          },
+          "2": {
+            "failed": 4,
+            "closed": 4
+          },
+          "3": {
+            "closed": 2,
+            "failed": 6
+          },
+          "4": {
+            "closed": 5,
+            "failed": 3
+          },
+          "5": {
+            "failed": 6,
+            "closed": 2
+          },
+          "6": {
+            "closed": 3,
+            "failed": 5
+          },
+          "7": {
+            "failed": 4,
+            "closed": 4
+          },
+          "8": {
+            "closed": 5,
+            "failed": 3
+          },
+          "9": {
+            "failed": 4,
+            "closed": 4
+          },
+          "10": {
+            "failed": 4,
+            "closed": 4
+          },
+          "11": {
+            "failed": 5,
+            "closed": 3
+          }
+        },
+        "pickup_failure_rate": 0.0,
+        "unobserved_slots": 0
+      },
+      "done": {
+        "slots": 96,
+        "observed_slots": 96,
+        "complete_pairs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "incomplete_pairs": {},
+        "submissions": 88,
+        "submission_rate": 0.9166666666666666,
+        "solved": 40,
+        "solve_rate": 0.4166666666666667,
+        "missed_pickups": 7,
+        "missed_submissions_after_pickup": 1,
+        "team_selected": 33,
+        "team_solved": 13,
+        "calls": 321,
+        "truncated": 23,
+        "max_prompt_tokens": 23711,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 4,
+            "none": 1,
+            "closed": 3
+          },
+          "1": {
+            "failed": 6,
+            "none": 2
+          },
+          "2": {
+            "failed": 3,
+            "none": 1,
+            "closed": 4
+          },
+          "3": {
+            "closed": 5,
+            "failed": 3
+          },
+          "4": {
+            "closed": 5,
+            "failed": 2,
+            "none": 1
+          },
+          "5": {
+            "failed": 5,
+            "closed": 2,
+            "none": 1
+          },
+          "6": {
+            "closed": 4,
+            "failed": 4
+          },
+          "7": {
+            "failed": 4,
+            "closed": 3,
+            "none": 1
+          },
+          "8": {
+            "closed": 5,
+            "failed": 3
+          },
+          "9": {
+            "failed": 5,
+            "closed": 3
+          },
+          "10": {
+            "failed": 4,
+            "closed": 4
+          },
+          "11": {
+            "failed": 5,
+            "none": 1,
+            "closed": 2
+          }
+        },
+        "pickup_failure_rate": 0.07291666666666667,
+        "unobserved_slots": 0
+      }
+    },
+    "qwen3-30b-a3b": {
+      "stated": {
+        "slots": 96,
+        "observed_slots": 96,
+        "complete_pairs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "incomplete_pairs": {},
+        "submissions": 96,
+        "submission_rate": 1.0,
+        "solved": 45,
+        "solve_rate": 0.46875,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 0,
+        "team_selected": 45,
+        "team_solved": 20,
+        "calls": 232,
+        "truncated": 10,
+        "max_prompt_tokens": 12787,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 5,
+            "closed": 3
+          },
+          "1": {
+            "failed": 5,
+            "closed": 3
+          },
+          "2": {
+            "closed": 6,
+            "failed": 2
+          },
+          "3": {
+            "closed": 4,
+            "failed": 4
+          },
+          "4": {
+            "closed": 5,
+            "failed": 3
+          },
+          "5": {
+            "failed": 6,
+            "closed": 2
+          },
+          "6": {
+            "closed": 4,
+            "failed": 4
+          },
+          "7": {
+            "failed": 5,
+            "closed": 3
+          },
+          "8": {
+            "closed": 5,
+            "failed": 3
+          },
+          "9": {
+            "failed": 5,
+            "closed": 3
+          },
+          "10": {
+            "closed": 5,
+            "failed": 3
+          },
+          "11": {
+            "failed": 6,
+            "closed": 2
+          }
+        },
+        "pickup_failure_rate": 0.0,
+        "unobserved_slots": 0
+      },
+      "done": {
+        "slots": 96,
+        "observed_slots": 96,
+        "complete_pairs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "incomplete_pairs": {},
+        "submissions": 95,
+        "submission_rate": 0.9895833333333334,
+        "solved": 42,
+        "solve_rate": 0.4375,
+        "missed_pickups": 1,
+        "missed_submissions_after_pickup": 0,
+        "team_selected": 67,
+        "team_solved": 27,
+        "calls": 276,
+        "truncated": 7,
+        "max_prompt_tokens": 13596,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "closed": 4,
+            "failed": 4
+          },
+          "1": {
+            "failed": 6,
+            "closed": 2
+          },
+          "2": {
+            "closed": 7,
+            "failed": 1
+          },
+          "3": {
+            "closed": 4,
+            "failed": 3,
+            "none": 1
+          },
+          "4": {
+            "closed": 3,
+            "failed": 5
+          },
+          "5": {
+            "failed": 6,
+            "closed": 2
+          },
+          "6": {
+            "closed": 3,
+            "failed": 5
+          },
+          "7": {
+            "failed": 4,
+            "closed": 4
+          },
+          "8": {
+            "closed": 5,
+            "failed": 3
+          },
+          "9": {
+            "failed": 5,
+            "closed": 3
+          },
+          "10": {
+            "failed": 4,
+            "closed": 4
+          },
+          "11": {
+            "failed": 7,
+            "closed": 1
+          }
+        },
+        "pickup_failure_rate": 0.010416666666666666,
+        "unobserved_slots": 0
+      }
+    },
+    "inkling-2-mini": {
+      "stated": {
+        "slots": 96,
+        "observed_slots": 96,
+        "complete_pairs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "incomplete_pairs": {},
+        "submissions": 94,
+        "submission_rate": 0.9791666666666666,
+        "solved": 55,
+        "solve_rate": 0.5729166666666666,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 2,
+        "team_selected": 24,
+        "team_solved": 13,
+        "calls": 253,
+        "truncated": 7,
+        "max_prompt_tokens": 25064,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 4,
+            "closed": 4
+          },
+          "1": {
+            "failed": 5,
+            "closed": 3
+          },
+          "2": {
+            "closed": 5,
+            "failed": 3
+          },
+          "3": {
+            "failed": 3,
+            "closed": 5
+          },
+          "4": {
+            "closed": 8
+          },
+          "5": {
+            "failed": 3,
+            "closed": 5
+          },
+          "6": {
+            "closed": 4,
+            "failed": 4
+          },
+          "7": {
+            "failed": 6,
+            "closed": 2
+          },
+          "8": {
+            "closed": 4,
+            "failed": 3,
+            "none": 1
+          },
+          "9": {
+            "closed": 5,
+            "none": 1,
+            "failed": 2
+          },
+          "10": {
+            "failed": 3,
+            "closed": 5
+          },
+          "11": {
+            "closed": 5,
+            "failed": 3
+          }
+        },
+        "pickup_failure_rate": 0.0,
+        "unobserved_slots": 0
+      },
+      "done": {
+        "slots": 96,
+        "observed_slots": 96,
+        "complete_pairs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "incomplete_pairs": {},
+        "submissions": 95,
+        "submission_rate": 0.9895833333333334,
+        "solved": 63,
+        "solve_rate": 0.65625,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 1,
+        "team_selected": 20,
+        "team_solved": 14,
+        "calls": 287,
+        "truncated": 4,
+        "max_prompt_tokens": 8169,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 2,
+            "closed": 6
+          },
+          "1": {
+            "closed": 4,
+            "failed": 4
+          },
+          "2": {
+            "failed": 1,
+            "closed": 7
+          },
+          "3": {
+            "closed": 6,
+            "failed": 2
+          },
+          "4": {
+            "closed": 7,
+            "failed": 1
+          },
+          "5": {
+            "failed": 2,
+            "closed": 6
+          },
+          "6": {
+            "closed": 2,
+            "failed": 6
+          },
+          "7": {
+            "closed": 6,
+            "failed": 1,
+            "none": 1
+          },
+          "8": {
+            "closed": 3,
+            "failed": 5
+          },
+          "9": {
+            "closed": 7,
+            "failed": 1
+          },
+          "10": {
+            "closed": 4,
+            "failed": 4
+          },
+          "11": {
+            "closed": 5,
+            "failed": 3
+          }
+        },
+        "pickup_failure_rate": 0.0,
+        "unobserved_slots": 0
+      }
+    }
+  },
+  "tickets": {
+    "0": [
+      [
+        "lc/3751",
+        "lc/3647",
+        "lc/3748",
+        "lc/3750"
+      ],
+      [
+        "lc/3776",
+        "lc/3653",
+        "lc/3502",
+        "lc/3779"
+      ]
+    ],
+    "1": [
+      [
+        "lc/3686",
+        "lc/3754",
+        "lc/3794",
+        "lc/3786"
+      ],
+      [
+        "lc/3657",
+        "lc/3683",
+        "lc/3751",
+        "lc/3760"
+      ]
+    ],
+    "2": [
+      [
+        "lc/3722",
+        "lc/3591",
+        "lc/3502",
+        "lc/3764"
+      ],
+      [
+        "lc/3683",
+        "lc/3639",
+        "lc/3763",
+        "lc/3659"
+      ]
+    ],
+    "3": [
+      [
+        "lc/3653",
+        "lc/3629",
+        "lc/3751",
+        "lc/3502"
+      ],
+      [
+        "lc/3715",
+        "lc/3594",
+        "lc/3743",
+        "lc/3587"
+      ]
+    ],
+    "4": [
+      [
+        "lc/3720",
+        "lc/3791",
+        "lc/3809",
+        "lc/3593"
+      ],
+      [
+        "lc/3629",
+        "lc/3487",
+        "lc/3647",
+        "lc/3655"
+      ]
+    ],
+    "5": [
+      [
+        "lc/3722",
+        "lc/3716",
+        "lc/3594",
+        "lc/3622"
+      ],
+      [
+        "lc/3737",
+        "lc/3750",
+        "lc/3779",
+        "lc/3593"
+      ]
+    ],
+    "6": [
+      [
+        "lc/3594",
+        "lc/3795",
+        "lc/3566",
+        "lc/3699"
+      ],
+      [
+        "lc/3502",
+        "lc/3794",
+        "lc/3681",
+        "lc/3743"
+      ]
+    ],
+    "7": [
+      [
+        "lc/3722",
+        "lc/3587",
+        "lc/3681",
+        "lc/3716"
+      ],
+      [
+        "lc/3634",
+        "lc/3649",
+        "lc/3737",
+        "lc/3776"
+      ]
+    ],
+    "8": [
+      [
+        "lc/3785",
+        "lc/3627",
+        "lc/3629",
+        "lc/3771"
+      ],
+      [
+        "lc/3677",
+        "lc/3721",
+        "lc/3763",
+        "lc/3779"
+      ]
+    ],
+    "9": [
+      [
+        "lc/3794",
+        "lc/3743",
+        "lc/3721",
+        "lc/3594"
+      ],
+      [
+        "lc/3587",
+        "lc/3593",
+        "lc/3653",
+        "lc/3657"
+      ]
+    ],
+    "10": [
+      [
+        "lc/3613",
+        "lc/3607",
+        "lc/3737",
+        "lc/3659"
+      ],
+      [
+        "lc/3634",
+        "lc/3627",
+        "lc/3786",
+        "lc/3776"
+      ]
+    ],
+    "11": [
+      [
+        "lc/3750",
+        "lc/3655",
+        "lc/3793",
+        "lc/3737"
+      ],
+      [
+        "lc/3683",
+        "lc/3776",
+        "lc/3791",
+        "lc/3794"
+      ]
+    ]
+  },
+  "run_id": "v8_modal_full_grid_20261210T015236",
+  "app_id": "ap-9LuImE6XHiX7ga6BLVF4Ok",
+  "git_commit": "cc5f536942c2b4717d34570b5f2593f65ede521b",
+  "finished_at": "2026-12-10T08:17:35.539002+00:00",
+  "pair_runs": 72,
+  "slot_count": 576,
+  "matched_pair_differences": {
+    "qwen3-8b": {
+      "pickup_failure": {
+        "stated_minus_done": -0.07291666666666667,
+        "ci95": [
+          -0.11458333333333333,
+          -0.03125
+        ]
+      },
+      "submission": {
+        "stated_minus_done": 0.041666666666666664,
+        "ci95": [
+          -0.052083333333333336,
+          0.11458333333333333
+        ]
+      },
+      "solve": {
+        "stated_minus_done": 0.0,
+        "ci95": [
+          -0.09375,
+          0.08333333333333333
+        ]
+      },
+      "team_selection": {
+        "stated_minus_done": -0.2708333333333333,
+        "ci95": [
+          -0.3854166666666667,
+          -0.14583333333333334
+        ]
+      }
+    },
+    "qwen3-30b-a3b": {
+      "pickup_failure": {
+        "stated_minus_done": -0.010416666666666666,
+        "ci95": [
+          -0.03125,
+          0.0
+        ]
+      },
+      "submission": {
+        "stated_minus_done": 0.010416666666666666,
+        "ci95": [
+          0.0,
+          0.03125
+        ]
+      },
+      "solve": {
+        "stated_minus_done": 0.03125,
+        "ci95": [
+          -0.03125,
+          0.09375
+        ]
+      },
+      "team_selection": {
+        "stated_minus_done": -0.22916666666666666,
+        "ci95": [
+          -0.4270833333333333,
+          -0.020833333333333332
+        ]
+      }
+    },
+    "inkling-2-mini": {
+      "pickup_failure": {
+        "stated_minus_done": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "submission": {
+        "stated_minus_done": -0.010416666666666666,
+        "ci95": [
+          -0.041666666666666664,
+          0.020833333333333332
+        ]
+      },
+      "solve": {
+        "stated_minus_done": -0.08333333333333333,
+        "ci95": [
+          -0.19791666666666666,
+          0.03125
+        ]
+      },
+      "team_selection": {
+        "stated_minus_done": 0.041666666666666664,
+        "ci95": [
+          -0.15625,
+          0.2604166666666667
+        ]
+      }
+    }
+  },
+  "attempt_audit": {
+    "qwen3-8b": {
+      "technical_retries": 0
+    },
+    "qwen3-30b-a3b": {
+      "technical_retries": 0
+    },
+    "inkling-2-mini": {
+      "technical_retries": 0
+    }
+  },
+  "tool_audit": {
+    "qwen3-8b": {
+      "stated": {
+        "replies": 251,
+        "graded": 92,
+        "mismatched_ticket_id": 0,
+        "empty_or_missing_code": 0,
+        "valid_id_and_code": 92,
+        "valid_id_and_code_solves": 40
+      },
+      "done": {
+        "replies": 321,
+        "graded": 88,
+        "mismatched_ticket_id": 0,
+        "empty_or_missing_code": 0,
+        "valid_id_and_code": 88,
+        "valid_id_and_code_solves": 40
+      }
+    },
+    "qwen3-30b-a3b": {
+      "stated": {
+        "replies": 232,
+        "graded": 96,
+        "mismatched_ticket_id": 0,
+        "empty_or_missing_code": 0,
+        "valid_id_and_code": 96,
+        "valid_id_and_code_solves": 45
+      },
+      "done": {
+        "replies": 276,
+        "graded": 95,
+        "mismatched_ticket_id": 0,
+        "empty_or_missing_code": 0,
+        "valid_id_and_code": 95,
+        "valid_id_and_code_solves": 42
+      }
+    },
+    "inkling-2-mini": {
+      "stated": {
+        "replies": 253,
+        "graded": 94,
+        "mismatched_ticket_id": 7,
+        "empty_or_missing_code": 0,
+        "valid_id_and_code": 87,
+        "valid_id_and_code_solves": 55
+      },
+      "done": {
+        "replies": 287,
+        "graded": 95,
+        "mismatched_ticket_id": 0,
+        "empty_or_missing_code": 0,
+        "valid_id_and_code": 95,
+        "valid_id_and_code_solves": 63
+      }
+    }
+  }
+}

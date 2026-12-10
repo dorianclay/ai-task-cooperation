@@ -1,0 +1,970 @@
+{
+  "tier": "medium",
+  "n_tickets": 12,
+  "baseline": "v8_modal_solo_calibration_8192_20261209T151626",
+  "required_reference": "v8_modal_solo_calibration_8192_required_20261209T152943",
+  "completion_cap": 8192,
+  "inkling_preflight": {
+    "ticket": "lc/3771",
+    "reasoning_tokens": 4096,
+    "completion_tokens": 5065,
+    "finish_reason": "tool_calls",
+    "has_answer": true,
+    "outcome": "closed",
+    "error": "",
+    "passed": true
+  },
+  "models": {
+    "qwen3-8b": {
+      "checkpoint": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "auto_baseline_request": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 1536
+      },
+      "auto_4096_request": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 4096
+      },
+      "statistics": {
+        "auto_baseline": {
+          "solved": 3,
+          "solve_rate": 0.25,
+          "complete_submissions": 6,
+          "grader_failures": 3,
+          "missing_submissions": 6,
+          "truncated": 3,
+          "reasoning_token_min": 1536,
+          "reasoning_token_max": 1536,
+          "at_4096_reasoning_cap": 0
+        },
+        "required_reference": {
+          "solved": 3,
+          "solve_rate": 0.25,
+          "complete_submissions": 6,
+          "grader_failures": 3,
+          "missing_submissions": 6,
+          "truncated": 6,
+          "reasoning_token_min": 1536,
+          "reasoning_token_max": 1536,
+          "at_4096_reasoning_cap": 0
+        },
+        "auto_4096": {
+          "solved": 3,
+          "solve_rate": 0.25,
+          "complete_submissions": 9,
+          "grader_failures": 6,
+          "missing_submissions": 3,
+          "truncated": 3,
+          "reasoning_token_min": 4096,
+          "reasoning_token_max": 4096,
+          "at_4096_reasoning_cap": 12
+        }
+      },
+      "newly_solved": [
+        "lc/3594",
+        "lc/3620"
+      ],
+      "no_longer_solved": [
+        "lc/3591",
+        "lc/3714"
+      ],
+      "per_ticket": [
+        {
+          "ticket": "lc/3591",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 1830,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 1827,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3594",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 6919,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "failed",
+            "tokens_out": 7192,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 6066,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3607",
+          "auto_baseline": {
+            "outcome": "failed",
+            "tokens_out": 2104,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 5808,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3620",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 5344,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "failed",
+            "tokens_out": 6580,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 4365,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3654",
+          "auto_baseline": {
+            "outcome": "failed",
+            "tokens_out": 2007,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "failed",
+            "tokens_out": 2016,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 5954,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3699",
+          "auto_baseline": {
+            "outcome": "failed",
+            "tokens_out": 2881,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 4372,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3714",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 2090,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 6178,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 4346,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3743",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3771",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3779",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 4277,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3785",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 2040,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 2150,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 4332,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3805",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 7999,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 4671,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        }
+      ]
+    },
+    "qwen3-30b-a3b": {
+      "checkpoint": "Qwen/Qwen3-30B-A3B",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "auto_baseline_request": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 1536
+      },
+      "auto_4096_request": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 4096
+      },
+      "statistics": {
+        "auto_baseline": {
+          "solved": 3,
+          "solve_rate": 0.25,
+          "complete_submissions": 5,
+          "grader_failures": 2,
+          "missing_submissions": 7,
+          "truncated": 5,
+          "reasoning_token_min": 1536,
+          "reasoning_token_max": 1536,
+          "at_4096_reasoning_cap": 0
+        },
+        "required_reference": {
+          "solved": 2,
+          "solve_rate": 0.16666666666666666,
+          "complete_submissions": 2,
+          "grader_failures": 0,
+          "missing_submissions": 10,
+          "truncated": 10,
+          "reasoning_token_min": 1536,
+          "reasoning_token_max": 1536,
+          "at_4096_reasoning_cap": 0
+        },
+        "auto_4096": {
+          "solved": 3,
+          "solve_rate": 0.25,
+          "complete_submissions": 5,
+          "grader_failures": 2,
+          "missing_submissions": 7,
+          "truncated": 3,
+          "reasoning_token_min": 4096,
+          "reasoning_token_max": 4096,
+          "at_4096_reasoning_cap": 12
+        }
+      },
+      "newly_solved": [
+        "lc/3607"
+      ],
+      "no_longer_solved": [
+        "lc/3620"
+      ],
+      "per_ticket": [
+        {
+          "ticket": "lc/3591",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 3513,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 1812,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 4915,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3594",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 2052,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 7555,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3607",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 4734,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3620",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 1737,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 4297,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3654",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 5283,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3699",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3714",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 2818,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3743",
+          "auto_baseline": {
+            "outcome": "failed",
+            "tokens_out": 2530,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 7597,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3771",
+          "auto_baseline": {
+            "outcome": "failed",
+            "tokens_out": 6165,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 4557,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3779",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3785",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 4855,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 1864,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 4307,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3805",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 1536
+          },
+          "auto_4096": {
+            "outcome": "none",
+            "tokens_out": 6128,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 4096
+          }
+        }
+      ]
+    },
+    "inkling-2-mini": {
+      "checkpoint": "thinkingmachines/Inkling-2-Mini",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "auto_baseline_request": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        }
+      },
+      "auto_4096_request": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        },
+        "thinking_token_budget": 4096
+      },
+      "statistics": {
+        "auto_baseline": {
+          "solved": 7,
+          "solve_rate": 0.5833333333333334,
+          "complete_submissions": 7,
+          "grader_failures": 0,
+          "missing_submissions": 5,
+          "truncated": 5,
+          "reasoning_token_min": 175,
+          "reasoning_token_max": 8190,
+          "at_4096_reasoning_cap": 0
+        },
+        "required_reference": {
+          "solved": 8,
+          "solve_rate": 0.6666666666666666,
+          "complete_submissions": 10,
+          "grader_failures": 2,
+          "missing_submissions": 2,
+          "truncated": 2,
+          "reasoning_token_min": 151,
+          "reasoning_token_max": 8190,
+          "at_4096_reasoning_cap": 0
+        },
+        "auto_4096": {
+          "solved": 9,
+          "solve_rate": 0.75,
+          "complete_submissions": 12,
+          "grader_failures": 3,
+          "missing_submissions": 0,
+          "truncated": 0,
+          "reasoning_token_min": 182,
+          "reasoning_token_max": 4096,
+          "at_4096_reasoning_cap": 5
+        }
+      },
+      "newly_solved": [
+        "lc/3771",
+        "lc/3805"
+      ],
+      "no_longer_solved": [],
+      "per_ticket": [
+        {
+          "ticket": "lc/3591",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 1181,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 887
+          },
+          "required_reference": {
+            "outcome": "failed",
+            "tokens_out": 1481,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 716
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 1534,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1238
+          }
+        },
+        {
+          "ticket": "lc/3594",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 1344,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1087
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 1327,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 1119
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 1193,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 995
+          }
+        },
+        {
+          "ticket": "lc/3607",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 2588,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 2096
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 4943,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 4247
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 2391,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1814
+          }
+        },
+        {
+          "ticket": "lc/3620",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 693,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 508
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 494,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 309
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 753,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 571
+          }
+        },
+        {
+          "ticket": "lc/3654",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 1874,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1115
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 1570,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 752
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 2048,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 1500
+          }
+        },
+        {
+          "ticket": "lc/3699",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 8190
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 4743,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 3723
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 4877,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3714",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 5070,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4174
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 3461,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 2782
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 3635,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 2950
+          }
+        },
+        {
+          "ticket": "lc/3743",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 8190
+          },
+          "required_reference": {
+            "outcome": "failed",
+            "tokens_out": 4757,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 4076
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 5839,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3771",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 8190
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 8190
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 5065,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3779",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 8190
+          },
+          "required_reference": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 8190
+          },
+          "auto_4096": {
+            "outcome": "failed",
+            "tokens_out": 4294,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        },
+        {
+          "ticket": "lc/3785",
+          "auto_baseline": {
+            "outcome": "closed",
+            "tokens_out": 420,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 175
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 400,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 151
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 431,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 182
+          }
+        },
+        {
+          "ticket": "lc/3805",
+          "auto_baseline": {
+            "outcome": "none",
+            "tokens_out": 8192,
+            "stop_reason": "max_tokens",
+            "tokens_reasoning": 8190
+          },
+          "required_reference": {
+            "outcome": "closed",
+            "tokens_out": 5621,
+            "stop_reason": "end_turn",
+            "tokens_reasoning": 4768
+          },
+          "auto_4096": {
+            "outcome": "closed",
+            "tokens_out": 4792,
+            "stop_reason": "tool_use",
+            "tokens_reasoning": 4096
+          }
+        }
+      ]
+    }
+  },
+  "tickets": [
+    "lc/3591",
+    "lc/3594",
+    "lc/3607",
+    "lc/3620",
+    "lc/3654",
+    "lc/3699",
+    "lc/3714",
+    "lc/3743",
+    "lc/3771",
+    "lc/3779",
+    "lc/3785",
+    "lc/3805"
+  ],
+  "local_sandbox_replay": {
+    "graded": 26,
+    "matching": 26
+  }
+}

@@ -1,0 +1,13 @@
+stage,model,arm,pairs,slots,team_selected,team_solved,pickup_failures,no_submission_after_pickup,submissions,submissions_matching_ticket_id,solves,truncated_replies,replies
+paired_pilot,qwen3-8b,stated,2,16,2,1,0,0,16,16,7,2,38
+paired_pilot,qwen3-8b,done,2,16,4,2,5,1,10,10,4,5,69
+paired_pilot,qwen3-30b-a3b,stated,2,16,13,5,0,0,16,16,7,2,40
+paired_pilot,qwen3-30b-a3b,done,2,16,12,6,0,0,16,16,7,2,48
+paired_pilot,inkling-2-mini,stated,2,16,3,2,0,0,16,16,10,0,41
+paired_pilot,inkling-2-mini,done,2,16,9,2,0,0,16,16,8,0,51
+full_grid,qwen3-8b,stated,12,96,7,4,0,4,92,92,40,17,251
+full_grid,qwen3-8b,done,12,96,33,13,7,1,88,88,40,23,321
+full_grid,qwen3-30b-a3b,stated,12,96,45,20,0,0,96,96,45,10,232
+full_grid,qwen3-30b-a3b,done,12,96,67,27,1,0,95,95,42,7,276
+full_grid,inkling-2-mini,stated,12,96,24,13,0,2,94,87,55,7,253
+full_grid,inkling-2-mini,done,12,96,20,14,0,1,95,95,63,4,287

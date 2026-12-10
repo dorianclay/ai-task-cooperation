@@ -1,0 +1,13 @@
+stage,model,tickets,submissions,solves,truncated
+solo_4096,qwen3-8b,12,5,3,7
+solo_4096,qwen3-30b-a3b,12,2,1,8
+solo_4096,inkling-2-mini,12,7,7,5
+solo_8192_auto,qwen3-8b,12,6,3,3
+solo_8192_auto,qwen3-30b-a3b,12,5,3,5
+solo_8192_auto,inkling-2-mini,12,7,7,5
+solo_8192_required,qwen3-8b,12,6,3,6
+solo_8192_required,qwen3-30b-a3b,12,2,2,10
+solo_8192_required,inkling-2-mini,12,10,8,2
+solo_8192_reasoning4096,qwen3-8b,12,9,3,3
+solo_8192_reasoning4096,qwen3-30b-a3b,12,5,3,3
+solo_8192_reasoning4096,inkling-2-mini,12,12,9,0
