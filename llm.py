@@ -23,6 +23,12 @@ Backends:
   an open model (Conitzer: read the chain of thought). A call whose history would not fit the
   model's context window (num_ctx in configs/models.json) is refused, because Ollama would
   silently drop the start of the conversation instead.
+- vllm: an open-weight model served by vLLM on the cluster (slurm/queue_game_vllm.sbatch), through
+  its OpenAI-compatible Chat Completions endpoint at VLLM_BASE_URL (default localhost:8000/v1).
+  Thinking on/off is the chat template's enable_thinking switch; thinking blocks carry the
+  model's full reasoning text. Sampling parameters come from configs/models.json, per mode. No
+  key, no cost. vLLM refuses (HTTP 400) a request longer than the context window rather than
+  cutting it, so there is no silent truncation.
 - openai: the Responses API, stateless (store=false). Reasoning items come back encrypted and are
   kept inside our thinking blocks (key "_openai") so they can be passed back on the next turn, as
   Claude's thinking blocks are. Only the reasoning *summary* is readable, on both providers.
@@ -61,7 +67,7 @@ def spec(model, models=None):
     if missing:
         raise SystemExit(f"configs/models.json entry {model!r} is missing {', '.join(missing)}. "
                          "Fill them in from the provider's model and pricing pages before running.")
-    if s["provider"] not in ("anthropic", "openai", "ollama"):
+    if s["provider"] not in ("anthropic", "openai", "ollama", "vllm"):
         raise SystemExit(f"{model!r}: unknown provider {s['provider']!r}")
     return s
 
@@ -427,8 +433,96 @@ def ollama_model_info(s):
     raise SystemExit(f"{s['api_id']} is not pulled. Run: ollama pull {s['api_id']}")
 
 
+# ---------------------------------------------------------------- vllm (open-weight models on the cluster)
+VLLM_BASE_URL = os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1")
+
+def to_chat_messages(system, msgs):
+    """Anthropic-format messages -> Chat Completions messages. Earlier reasoning is not sent
+    back (Qwen's chat template drops it from past turns anyway)."""
+    out = [{"role": "system", "content": system}]
+    for m in msgs:
+        content = m["content"] if isinstance(m["content"], list) else [{"type": "text", "text": m["content"]}]
+        if m["role"] == "user":
+            for b in content:
+                if b.get("type") == "tool_result":
+                    c = b.get("content")
+                    if isinstance(c, list):
+                        c = "\n".join(x.get("text", "") for x in c)
+                    out.append({"role": "tool", "tool_call_id": b["tool_use_id"], "content": c or ""})
+                elif b.get("type") == "text":
+                    out.append({"role": "user", "content": b["text"]})
+        else:
+            text = "\n".join(b["text"] for b in content if b.get("type") == "text" and b.get("text"))
+            calls = [{"id": b["id"], "type": "function",
+                      "function": {"name": b["name"], "arguments": json.dumps(b.get("input") or {})}}
+                     for b in content if b.get("type") == "tool_use"]
+            msg = {"role": "assistant", "content": text}
+            if calls:
+                msg["tool_calls"] = calls
+            out.append(msg)
+    return out
+
+def vllm_body(s, system, msgs, tools, thinking, schema, big):
+    body = {"model": s["api_id"], "messages": to_chat_messages(system, msgs),
+            "max_tokens": max_tokens(thinking, big),
+            "chat_template_kwargs": {"enable_thinking": bool(thinking)},
+            **(s.get("sampling") or {}).get("on" if thinking else "off", {})}
+    if schema:
+        body["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "reply", "strict": True, "schema": {**schema, "additionalProperties": False}}}
+    elif tools:
+        body["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t.get("description", ""),
+                                                           "parameters": t["input_schema"]}} for t in tools]
+        body["tool_choice"] = "auto"
+        body["parallel_tool_calls"] = False
+    return body
+
+def from_vllm(r):
+    choice = (r.get("choices") or [{}])[0]
+    m = choice.get("message") or {}
+    blocks = []
+    reasoning = m.get("reasoning_content") or m.get("reasoning")
+    if reasoning:
+        blocks.append({"type": "thinking", "thinking": reasoning, "_full_reasoning": True})
+    if m.get("content"):
+        blocks.append({"type": "text", "text": m["content"]})
+    for c in m.get("tool_calls") or []:
+        f = c.get("function") or {}
+        try:
+            args = json.loads(f.get("arguments") or "{}")
+        except ValueError:
+            args = {"_unparsed_arguments": f.get("arguments")}
+        blocks.append({"type": "tool_use", "id": c.get("id") or f"call_local_{next(_ollama_ids)}",
+                       "name": f.get("name", ""), "input": args if isinstance(args, dict) else {"_value": args}})
+    stop = "max_tokens" if choice.get("finish_reason") == "length" else \
+        "tool_use" if any(b["type"] == "tool_use" for b in blocks) else "end_turn"
+    u = r.get("usage") or {}
+    rt = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
+    norm = dict(input=u.get("prompt_tokens") or 0, cache_write=0, cache_read=0, output=u.get("completion_tokens") or 0,
+                reasoning=rt, reasoning_exact=rt is not None)
+    return {"content": blocks, "stop_reason": stop, "usage": u, "usage_norm": norm}
+
+def vllm_generate(s, system, msgs, tools, thinking, schema, big):
+    body = vllm_body(s, system, msgs, tools, thinking, schema, big)
+    return from_vllm(post(VLLM_BASE_URL + "/chat/completions", body, {"Content-Type": "application/json"}, timeout=3600))
+
+def vllm_model_info(s):
+    """What the server says it is serving, or SystemExit with what to do."""
+    try:
+        with urllib.request.urlopen(VLLM_BASE_URL + "/models", timeout=10) as r:
+            served = json.loads(r.read()).get("data") or []
+    except (urllib.error.URLError, OSError):
+        raise SystemExit(f"No vLLM server at {VLLM_BASE_URL}. Start one (slurm/queue_game_vllm.sbatch does).") from None
+    for m in served:
+        if m.get("id") == s["api_id"]:
+            return dict(id=m.get("id"), root=m.get("root"), max_model_len=m.get("max_model_len"))
+    raise SystemExit(f"the vLLM server at {VLLM_BASE_URL} does not serve {s['api_id']!r}: "
+                     f"{[m.get('id') for m in served]}")
+
+
 # ---------------------------------------------------------------- the interface
-BACKENDS = {"anthropic": anthropic_generate, "openai": openai_generate, "ollama": ollama_generate}
+BACKENDS = {"anthropic": anthropic_generate, "openai": openai_generate, "ollama": ollama_generate,
+            "vllm": vllm_generate}
 _specs, _spec_lock = {}, threading.Lock()
 
 def get_spec(model):
@@ -451,6 +545,12 @@ def check_ready(model):
     if s["provider"] == "ollama":
         return dict(provider="ollama", api_id=s["api_id"], price_per_mtok=s["price_per_mtok"], host=OLLAMA_HOST,
                     num_ctx=s.get("num_ctx"), local_model=ollama_model_info(s), key_source="none needed")
+    if s["provider"] == "vllm":
+        return dict(provider="vllm", api_id=s["api_id"], hf_repo=s.get("hf_repo"), hf_revision=s.get("hf_revision"),
+                    price_per_mtok=s["price_per_mtok"], sampling=s.get("sampling"), host=VLLM_BASE_URL,
+                    server=vllm_model_info(s), vllm_version=os.environ.get("VLLM_VERSION"),
+                    serve_args=os.environ.get("VLLM_SERVE_ARGS"), slurm_job=os.environ.get("SLURM_JOB_ID"),
+                    slurm_node=os.environ.get("SLURMD_NODENAME"), key_source="none needed")
     api_key(s["provider"])
     return dict(provider=s["provider"], api_id=s["api_id"], price_per_mtok=s["price_per_mtok"],
                 thinking_map=s.get("reasoning") or {"off": "disabled", "on": "adaptive, summarized"},

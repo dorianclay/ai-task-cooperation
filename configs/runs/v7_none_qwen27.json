@@ -1,0 +1,22 @@
+{
+ "name": "v7_none_qwen27",
+ "confirmatory": false,
+ "purpose": "Cluster run (2026-12-10): the v7 'none' cell set of the 32-condition presentation run, on qwen3.6-27b (open weights, bf16, vLLM on 2 L40s), same pairs, tickets, seeds and settings as v7_none_haiku. Submit with slurm/queue_game_vllm.sbatch. Design: docs/decisions/2026-12-10-open-models-on-cluster.md.",
+ "args": {
+  "model": "qwen3.6-27b",
+  "prompts": "prompts/queue_game_v7.json",
+  "info": "none",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 6,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 12,
+  "seed": 0,
+  "out": "results/v7_none_qwen27/v7_none_qwen27"
+ }
+}

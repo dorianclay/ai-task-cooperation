@@ -86,6 +86,14 @@ class Grader(unittest.TestCase):
     def test_wrong_answer_fails(self):
         self.assertFalse(lcb.grade(self.GOOD.replace("flat[::2]", "flat[1::2]"), self.ticket))
 
+    @unittest.skipUnless(lcb.SANDBOX_KIND != "none", "no sandbox on this machine")
+    def test_sandbox_blocks_writes_and_sockets_but_not_correct_code(self):
+        target = os.path.join(os.path.dirname(lcb.CACHE), ".grader_write_probe")
+        self.assertFalse(lcb.grade(f"open({target!r}, 'w').write('x')\n" + self.GOOD, self.ticket))
+        self.assertFalse(os.path.exists(target))
+        self.assertFalse(lcb.grade("import socket\nsocket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n" + self.GOOD, self.ticket))
+        self.assertTrue(lcb.grade("import os, json\n" + self.GOOD, self.ticket))
+
     def test_three_argument_pow_and_decimal_answers(self):
         # builtins must not be shadowed by the star imports, and decimal answers get a tolerance
         code = self.GOOD.replace("        flat = []\n", "        assert pow(2, 10, 1000) == 24\n        flat = []\n")

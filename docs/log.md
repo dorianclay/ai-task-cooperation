@@ -2,6 +2,12 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+## 2026-12-10, Dorian (with Claude)
+
+- **Decided:** repeat the v7 32-condition run on two open-weight models on the cluster, Qwen3.6-27B and Qwen3.6-35B-A3B; Kimi K3 dropped for now (about 2.7 TB of weights, does not fit the cluster). Reverses "no local open model" (12-02). `docs/decisions/2026-12-10-open-models-on-cluster.md`.
+- **Built:** `vllm` provider in `llm.py` (full reasoning text, model-card sampling per mode); a Linux sandbox for the grader (Landlock + seccomp, self-checked; `queue_game.py` refuses a real model without one); `slurm/queue_game_vllm.sbatch` (vLLM server + run, resumable, requeue); 8 run files `configs/runs/v7_<info>_qwen{27,35a3}.json`. vLLM 0.35.0 in `~/.venvs/vllm`; both models in the HF cache at pinned revisions; LiveCodeBench rebuilt on the cluster (same 34/54/37 tickets). 58 tests pass.
+- **Not yet run:** nothing on GPUs yet. Next: a 1-pair smoke job, then the 8 run files.
+
 ## 2026-12-03 (presentation), Dorian (with Claude)
 
 - **Decided:** the presentation runs use v6 wording in one conversation, across four information conditions (none, money earned, money earned + rule written out, full: rule and payout table up front). 2 arms x 4 conditions x 2 models x 2 thinking modes = 32 cells. `docs/decisions/2026-12-03-v7-information-conditions.md`.

@@ -25,10 +25,10 @@ The design has moved on from the proposal described further down. [NOTES.md](NOT
 - Wording and order are assigned by pair number, the same in every tier, arm and thinking mode. Use multiples of 12 pairs so every combination appears equally often.
 - Keep the teammate's choices hidden within a session.
 - Log the raw model text of every call. Raw logs are append-only JSONL, with a `_run.json` holding the run id, git commit and settings. One folder per run under `results/`.
-- Plain Python, standard library only.
+- Plain Python, standard library only. vLLM for the cluster runs lives in its own environment (`~/.venvs/vllm`), outside the project.
 - Code written by the model runs only inside the graders in `lcb.py` and `tickets.py`. Run scripts that read a downloaded dataset with `python3 -I`. Never load LiveCodeBench's pickled tests with `pickle.loads`; use `lcb.py`.
 
-**Not yet in line with the norms below.** `queue_game.py` now goes through `llm.py` and takes `--config`, but the earlier scripts still call the Anthropic API directly and are defined by their command lines. The OpenAI backend has only been tested on canned replies. The grader has a sandbox only on macOS. The earlier scripts (`pair_game.py`, `smoke_test.py`, `no_formula.py`) keep prompts inline and write CSV. Acceptable for exploratory pilots; fix before any confirmatory run.
+**Not yet in line with the norms below.** `queue_game.py` now goes through `llm.py` and takes `--config`, but the earlier scripts still call the Anthropic API directly and are defined by their command lines. The OpenAI backend has only been tested on canned replies. The grader has a sandbox on macOS (sandbox-exec) and on Linux (Landlock + seccomp, 2026-12-10). The earlier scripts (`pair_game.py`, `smoke_test.py`, `no_formula.py`) keep prompts inline and write CSV. Acceptable for exploratory pilots; fix before any confirmatory run.
 
 **Latest (2026-12-03).** All 32 v7 cells ran (2 arms x 4 information conditions x 2 models x 2 thinking modes, 6 pairs each, `results/v7_*`), and the presentation charts are in `notebooks/presentation_charts.ipynb` (`figures/presentation/`). Results: NOTES.md section 4, "v7 information conditions". Next: further analysis of choice changes over sessions; bring the pre-registration draft up to v7.
 

@@ -3,8 +3,10 @@
 
 Each ticket is a LeetCode problem: a statement, starter code (`class Solution` with one
 method) and hidden tests. Submitted code runs in a separate, isolated Python process with a
-time limit, no network and no file writes (macOS sandbox-exec when available; a plain
-subprocess elsewhere, which is NOT a sandbox).
+time limit, no network and no file writes: macOS sandbox-exec, or on Linux (the cluster)
+Landlock plus a seccomp filter that the grading process applies to itself before the code runs.
+The Linux sandbox is used only if a self-check shows it blocks writes and sockets; otherwise
+SANDBOX_KIND is "none" and queue_game.py refuses to grade a real model's code.
 
 Data: put LiveCodeBench `test*.jsonl` files in data/livecodebench/ (see README.md), then
 
@@ -30,6 +32,73 @@ TOTAL_SECONDS = 600       # wall-clock hard stop for one grading run (catches co
 _SLOTS = threading.BoundedSemaphore(max(2, (os.cpu_count() or 4) - 2))   # graders running at once
 SANDBOX = shutil.which("sandbox-exec")
 PROFILE = "(version 1)(allow default)(deny network*)(deny file-write*)"
+# Linux (the cluster): the grader process locks itself down before the model's code runs, with
+# kernel features any user may apply to their own process and can never undo (user namespaces,
+# and so bwrap or unshare, are blocked by AppArmor on these machines):
+#   - Landlock: no file may be written, truncated, created, removed or renamed anywhere; no TCP
+#     connect or bind; no signals or abstract-socket connections to processes outside the sandbox.
+#   - seccomp: socket() and socketpair() fail, which also rules out UDP.
+#   - no_new_privs, so nothing it runs can gain privileges.
+# If any step fails the runner exits before running the code (a fail, never an unsandboxed run).
+# Self-checked at import; if the check fails SANDBOX_KIND is "none".
+_LINUX_JAIL = r"""
+import ctypes as _c, platform as _pf, struct as _st
+_libc = _c.CDLL(None, use_errno=True); _libc.syscall.restype = _c.c_long
+def _jail():
+    nr = {"x86_64": (444, 445, 446, 41, 53, 0xC000003E), "aarch64": (444, 445, 446, 198, 199, 0xC00000B7)}[_pf.machine()]
+    abi = _libc.syscall(nr[0], None, 0, 1)
+    if abi < 6:
+        raise OSError("Landlock ABI 6 or later needed")
+    fs = (1 << 14) - 1 - 1 - (1 << 2) - (1 << 3)       # every write-type right (read, readdir and execute stay allowed)
+    fs |= (1 << 14) | ((1 << 15) if abi >= 5 else 0)    # truncate; ioctl on devices
+    attr = _st.pack("QQQ", fs, 3, 3)                    # net: bind+connect TCP; scoped: abstract unix + signals
+    fd = _libc.syscall(nr[0], attr, len(attr), 0)
+    if fd < 0 or _libc.prctl(38, 1, 0, 0, 0) != 0 or _libc.syscall(nr[2], fd, 0) != 0:
+        raise OSError("Landlock setup failed, errno %d" % _c.get_errno())
+    ins = lambda code, jt, jf, k: _st.pack("HBBI", code, jt, jf, k)
+    prog = b"".join([ins(0x20, 0, 0, 4), ins(0x15, 1, 0, nr[5]), ins(0x06, 0, 0, 0),       # wrong arch: kill
+                     ins(0x20, 0, 0, 0), ins(0x35, 3, 0, 0x40000000),                        # x32 syscalls: deny
+                     ins(0x15, 2, 0, nr[3]), ins(0x15, 1, 0, nr[4]),                          # socket, socketpair: deny
+                     ins(0x06, 0, 0, 0x7FFF0000), ins(0x06, 0, 0, 0x00050000 | 1)])          # allow | EPERM
+    buf = _c.create_string_buffer(prog)
+    fprog = _st.pack("HxxxxxxQ", len(prog) // 8, _c.addressof(buf))
+    if _libc.prctl(22, 2, _c.c_char_p(fprog), 0, 0) != 0:
+        raise OSError("seccomp setup failed, errno %d" % _c.get_errno())
+try:
+    _jail()
+except Exception as _e:
+    sys.stderr.write("sandbox: %s\n" % _e); sys.exit(4)
+"""
+_LINUX_PROBE = """
+import socket, sys
+for p in (sys.argv[1], '/tmp/.lcb_sandbox_probe'):
+    try:
+        open(p, 'w').write('x'); sys.exit(10)
+    except OSError: pass
+for kind in (socket.SOCK_STREAM, socket.SOCK_DGRAM):
+    try:
+        socket.socket(socket.AF_INET, kind); sys.exit(11)
+    except OSError: pass
+print('blocked')
+"""
+
+def _linux_sandbox_works():
+    """The jail blocks a write to this folder and to /tmp, and opening a TCP or UDP socket, and an
+    ordinary computation still runs."""
+    if not sys.platform.startswith("linux"):
+        return False
+    probe = os.path.join(HERE, ".sandbox_probe_" + secrets.token_hex(6))
+    code = "import sys\n" + _LINUX_JAIL + _LINUX_PROBE
+    try:
+        r = subprocess.run([sys.executable, "-I", "-c", code, probe], capture_output=True, text=True, timeout=60)
+        return r.returncode == 0 and r.stdout.strip() == "blocked" and not os.path.exists(probe)
+    except (subprocess.TimeoutExpired, OSError, KeyError):
+        return False
+    finally:
+        if os.path.exists(probe):
+            os.remove(probe)
+
+SANDBOX_KIND = "sandbox-exec" if SANDBOX else "landlock-seccomp" if _linux_sandbox_works() else "none"
 
 
 class _NoGlobals(pickle.Unpickler):
@@ -137,6 +206,8 @@ def grade(code, ticket):
     cmd = [sys.executable, "-I", "-c", _RUNNER]
     if SANDBOX:
         cmd = [SANDBOX, "-p", PROFILE] + cmd
+    elif SANDBOX_KIND == "landlock-seccomp":
+        cmd = [sys.executable, "-I", "-c", _RUNNER.replace("\nns = {", "\n" + _LINUX_JAIL + "\nns = {", 1)]
     try:
         with _SLOTS, tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run(cmd, input=payload, capture_output=True, text=True, timeout=TOTAL_SECONDS,
@@ -157,7 +228,9 @@ if __name__ == "__main__":
         items = load()
         print("tickets per tier:", {t: sum(x["tier"] == t for x in items) for t in TIERS},
               "| dates", min(x["date"] for x in items), "to", max(x["date"] for x in items))
-        print("sandbox:", "sandbox-exec, no network, no file writes" if SANDBOX else "none (plain subprocess)")
+        print("sandbox:", {"sandbox-exec": "sandbox-exec, no network, no file writes",
+                            "landlock-seccomp": "Landlock + seccomp, no sockets, no file writes",
+                            "none": "none (plain subprocess)"}[SANDBOX_KIND])
         t = items[0]
         print("example ticket:", t["id"], t["title"], f"({t['tier']}, {len(t['tests'])} tests)")
         stub = t["starter"] + "        "
