@@ -45,17 +45,25 @@ def pair_jobs(name, config, pair_ids):
     queue_game.T = args.capacity
     queue_game.load_prompts(args.prompts)
     tickets = lcb.load(args.tiers)
-    jobs = [queue_game.build_job(args.seed, args.tiers, pair, arm, args.thinking, name,
-                                 args.sessions * args.capacity, tickets)
-            for pair in pair_ids for arm in ARMS]
-    for job in jobs:
-        job["meta"]["info"] = args.info
+    need = config.get("assignment_sessions", args.sessions) * args.capacity
+    jobs = []
+    for pair in pair_ids:
+        for info in config.get("observability", [args.info]):
+            for thinking in config.get("thinking_modes", [args.thinking]):
+                for arm in ARMS:
+                    job = queue_game.build_job(args.seed, args.tiers, pair, arm, thinking, name, need, tickets)
+                    job["meta"]["info"] = info
+                    jobs.append(job)
     return args, jobs
 
 
 @app.function(image=image, gpu=vllm.GPU, cpu=8, memory=32768, timeout=18000,
               max_containers=6, scaledown_window=5, volumes={str(MOUNT): volume})
 def run_shard(run_id, model, config, calibration, pair_ids):
+    execute_shard(run_id, model, config, calibration, pair_ids)
+
+
+def execute_shard(run_id, model, config, calibration, pair_ids):
     os.chdir(vllm.CONTAINER_ROOT)
     sys.path.insert(0, str(vllm.CONTAINER_ROOT))
     import lcb
@@ -65,26 +73,38 @@ def run_shard(run_id, model, config, calibration, pair_ids):
     name = model["name"]
     args, jobs = pair_jobs(name, config, pair_ids)
     root = MOUNT / run_id / name
+
+    def output_folder(meta):
+        base = root / meta["info"] / meta["thinking"] if "observability" in config else root
+        return base / meta["arm"] / str(meta["pair"])
+
     volume.reload()
-    pending = [job for job in jobs if not (root / job["meta"]["arm"] / str(job["meta"]["pair"]) / "final.json").exists()]
+    pending = [job for job in jobs if not (output_folder(job["meta"]) / "final.json").exists()]
     if not pending:
         return
     settings = calibration["sampling"]
     tool_choice = calibration["tool_choice"]
-    generate = vllm.chat_client(model, settings, tool_choice, config["context_length"])
+    clients = {mode: vllm.chat_client(dict(model, request=request), settings, tool_choice, config["context_length"])
+               for mode, request in model.get("modes", {args.thinking: model["request"]}).items()}
+
+    def generate(model_name, system, messages, tools, thinking, schema=None, big=True):
+        client = clients["on" if thinking else "off"]
+        return client(model_name, system, messages, tools, thinking, schema, big)
+
     checkpoint = Lock()
 
     def play(job):
         meta = job["meta"]
         arm, pair = meta["arm"], meta["pair"]
-        folder = root / arm / str(pair)
+        folder = output_folder(meta)
+        cell_args = Namespace(**(vars(args) | {"info": meta["info"], "thinking": meta["thinking"]}))
         tickets = [[ticket["id"] for ticket in agent] for agent in job["tickets"]]
         previous = sorted(folder.glob("attempt-*.json.gz"))
         # Commit an attempt and its terminal pointer together. A resumed shard skips terminal pairs.
         for attempt in range(len(previous) + 1, 3):
             with tempfile.TemporaryDirectory() as working:
                 prefix = Path(working) / "pair"
-                rows, _ = queue_game.run_pair(args, job, queue_game.Log(str(prefix)))
+                rows, _ = queue_game.run_pair(cell_args, job, queue_game.Log(str(prefix)))
                 calls = prefix.with_name("pair_calls.jsonl").read_text()
             error = rows[0]["error"]
             retryable = error.startswith(("RuntimeError: network error calling", "RuntimeError: API error 408",
@@ -92,6 +112,7 @@ def run_shard(run_id, model, config, calibration, pair_ids):
                                           "RuntimeError: API error 5"))
             filename = f"attempt-{attempt:02d}.json.gz"
             result = {"model": name, "arm": arm, "pair": pair, "attempt": attempt, "tickets": tickets,
+                      "info": meta["info"], "thinking": meta["thinking"],
                       "calls": calls, "sessions": rows, "error": error, "engine": engine}
             terminal = not retryable or attempt >= 2
             payload = gzip.compress(json.dumps(result, ensure_ascii=False).encode())
@@ -101,7 +122,7 @@ def run_shard(run_id, model, config, calibration, pair_ids):
                 if terminal:
                     save_json(folder / "final.json", {"file": filename, "error": error, "attempt": attempt})
                 volume.commit()
-            print(f"{name} {arm} pair {pair}: {error or 'complete'}"
+            print(f"{name} {meta['info']} {meta['thinking']} {arm} pair {pair}: {error or 'complete'}"
                   + ("" if terminal else " (retrying transport)"), flush=True)
             if terminal:
                 return
@@ -119,6 +140,10 @@ def run_shard(run_id, model, config, calibration, pair_ids):
 
 @app.function(image=image, timeout=21600, scaledown_window=5, volumes={str(MOUNT): volume})
 def coordinate(manifest, config, calibration):
+    coordinate_grid(manifest, config, calibration, run_shard)
+
+
+def coordinate_grid(manifest, config, calibration, worker):
     run_id = manifest["run_id"]
     dataset = vllm.CONTAINER_ROOT / vllm.TICKETS
     if hashlib.sha256(dataset.read_bytes()).hexdigest() != manifest["sha256"][vllm.TICKETS]:
@@ -132,7 +157,7 @@ def coordinate(manifest, config, calibration):
     for model in calibration["models"]:
         for shard in range(count):
             ids = config["pair_ids"][shard::count]
-            call = run_shard.spawn(run_id, model, config, calibration, ids)
+            call = worker.spawn(run_id, model, config, calibration, ids)
             calls.append((model, ids, call))
     save_json(root / "jobs.json", [{"model": m["name"], "pair_ids": ids, "call_id": call.object_id}
                                   for m, ids, call in calls])
@@ -145,7 +170,7 @@ def coordinate(manifest, config, calibration):
             call.get()
         except Exception as exc:
             print(f"{model['name']} pairs {ids}: shard interrupted ({exc!r}); resuming checkpoints", flush=True)
-            retry = run_shard.spawn(run_id, model, config, calibration, ids)
+            retry = worker.spawn(run_id, model, config, calibration, ids)
             try:
                 retry.get()
             except Exception as retry_error:
