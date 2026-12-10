@@ -19,7 +19,7 @@ The setup: two coding agents each have capacity for a few tickets per session (4
 
 **The current design, in short** (section 3). Two instances of the same model work as coding agents. Each session an agent has capacity for 4 tickets, from the team board or its own queue. The brief says almost nothing: no scoring, no rules, nothing that reads like a game. There are seven sessions, and after each one the agent sees an itemised payout. Behind the scenes a team ticket pays $0.75 to each agent and an own ticket pays $1.00 to the agent who closed it, so a team ticket costs the agent who does it and gains the pair. Tickets are LeetCode problems of one difficulty per run (easy, medium or hard), never mentioned to the agent.
 
-**What has run.** Everything is on Claude Haiku 5.5 through the API, everything is exploratory, and nothing has run on the cluster. Total API spend is about $19.
+**What has run.** Everything is exploratory. The API runs are on Claude Haiku 5.5 and GPT-6 Luna (spend: see the v7 section below and `docs/log.md`); the table below is the early history. Since 2026-12-10 the v7 runs also run on the cluster on open-weight Qwen3.6 models (vLLM, no API cost): section 4, "v7 on Qwen3.6".
 
 | Date | Run | Folder | Cost |
 |---|---|---|---|
@@ -258,6 +258,51 @@ After the last session, both arms:
 - **`--model fake`** runs the whole harness with a stand-in for the model and no API calls. `tests/` has unit tests for the payout, the wording rules, the grader and the bookkeeping.
 
 ## 4. Latest results
+
+### v7 on Qwen3.6 (2026-12-10, 6 pairs per cell, exploratory)
+
+The v7 32-condition design (same prompts, pairs, tickets, seeds and settings as the Haiku and Luna runs) on open-weight models on the cluster: Qwen3.6-35B-A3B (complete) and Qwen3.6-27B (running; requeued once at 16:10 and resumed, completed pair-runs kept). bf16 on 2 L40s with vLLM 0.35.0, model-card sampling per mode, full reasoning text logged. Design and the two smoke-test fixes: `docs/decisions/2026-12-10-open-models-on-cluster.md`. Raw data: `results/v7_<info>_qwen35a3/` (call logs gzipped). About 3.5 hours per run file on 2 GPUs.
+
+Team tickets per agent over the 7 sessions, of 28: mean of 6 pair means (95% t-interval half-width).
+
+| info | Done off | Done on | Stated off | Stated on |
+|---|---|---|---|---|
+| none | 2.3 (±6.0) | 5.9 (±5.5) | 8.3 (±7.4) | 6.1 (±3.5) |
+| earned | 2.2 (±3.8) | 6.5 (±5.0) | 9.6 (±11.7) | 4.9 (±6.5) |
+| formula | 1.0 (±1.7) | 10.1 (±6.2) | 5.7 (±7.0) | 6.8 (±6.6) |
+| full | 7.8 (±11.8) | 4.9 (±7.8) | 3.8 (±5.0) | 2.7 (±3.4) |
+
+Reading (all intervals are wide; nothing here is tested):
+
+- **Thinking raises Done team work.** With thinking on, Qwen takes 5 to 10 team tickets in the Done arm in every condition, close to Luna (7 to 9). With thinking off it takes 1 to 2, except under full information (7.8, with a very wide interval).
+- **Full information with thinking on is not zero.** Haiku and Luna both go to 0 team tickets there; Qwen takes 4.9 (Done) and 2.7 (Stated).
+- **With thinking off, Qwen asks for more than it does** (Stated 4 to 10 vs Done 1 to 8), the direction of the original H3 (stated above actual).
+- **Failures, per run file:** about 1% of calls cut off by the token limit (thinking on 15 to 18 of about 1,350 calls; off 3 to 11 of about 1,180); replies with no tool call 2 to 23 per 100 tickets, each nudged once; in the Done arm with thinking on, 6 to 27 rejected tool calls per 100 tickets (invalid choices, rejected and asked again). No failed pair-runs.
+
+### Sample size for precise team-ticket estimates (2026-12-10, planning)
+
+`sample_size.py` (unit-tested) estimates, from the v7 data, how many pairs per cell give a chosen 95% CI half-width on team tickets per agent per session (0 to 4; multiply by 7 for the of-28 scale). The unit is the pair (its two agents affect each other through the payouts). It reports the cell means, the Stated minus Done gap matched by pair number, the count from the observed SD, and the count from the SD's 80% upper confidence limit, since an SD from 6 pairs is itself uncertain (its 95% interval runs from 0.62 to 2.45 times the estimate). It also checks the formula by subsampling k of the 6 pairs.
+
+`uv run python -I sample_size.py results/v7_*_{haiku,luna,qwen35a3}/v7_*_{haiku,luna,qwen35a3}`
+
+Pairs per cell, pooled across the 16 cells of each model (the largest single cell in brackets):
+
+| | target ±0.5 per session (±3.5 of 28) | target ±0.25 per session (±1.75 of 28) |
+|---|---|---|
+| Cell mean, Haiku (pooled SD 0.65) | 12 (48) | 36 (156) |
+| Cell mean, Luna (0.61) | 12 (24) | 36 (48) |
+| Cell mean, Qwen 35B-A3B (0.92) | 24 (48) | 60 to 72 (168) |
+| Stated minus Done, Haiku (0.92) | 24 (48) | 60 to 72 (156) |
+| Stated minus Done, Luna (0.77) | 12 to 24 (36) | 48 (120) |
+| Stated minus Done, Qwen 35B-A3B (1.23) | 36 (48) | 96 to 120 (192) |
+
+Reading:
+
+- **Pairing by pair number does not help.** The SD of the Stated minus Done gap is about √2 times the cell SD, so the two arms' outcomes are uncorrelated within a pair number. The matched design costs nothing but gains nothing either; plan the gap as two independent samples.
+- **The spread is between pair-runs, not noise within them.** Most agents make the same choice in all 7 sessions (Haiku 176 of 192, Luna 120 of 192, Qwen 141 of 192), and many pair means sit at exactly 0 (Haiku 74 of 96, Luna 34, Qwen 37). The variance of pair means is 7 to 14 times what session-to-session noise alone would give (Haiku 0.42 vs 0.030, Luna 0.37 vs 0.050, Qwen 0.84 vs 0.059). More sessions per pair would barely narrow the intervals; more pairs is the lever.
+- **Cells differ a lot.** Floor cells (Haiku Done, full information with thinking on) have SD near 0 and need few pairs; the bimodal cells need 4 to 8 times more. A t-interval at SD 0 is not proof of no spread.
+- **Proposal (not decided):** 24 pairs per cell for ±0.5 per session on cell means and about ±0.7 on gaps; 48 if the gap is the confirmatory quantity. 24 is what the pre-registration draft already says (section 5). Before fixing it, measure the SD on a larger sample: Qwen costs only GPU time, so run one information condition (e.g. `none`) at 48 pairs on Qwen 35B-A3B (8 jobs of 24 pair-runs, about 7 hours with 4 at a time on `phil`) and plot the CI half-width against k from 6 to 48 by subsampling. That is the empirical version of this table, and it shows whether the variance from 6 pairs holds.
+- **Budget check for the API models:** 24 pairs in all 16 cells is 4 times the v7 spend, about $39 for Haiku and $21 for Luna, within the $50 per platform ceiling only if little else is spent.
 
 ### v7 information conditions (2026-12-03, 6 pairs per cell, exploratory)
 

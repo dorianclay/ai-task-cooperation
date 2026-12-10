@@ -2,6 +2,12 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+## 2026-12-10 (evening), Dorian (with Claude)
+
+- **Ran:** Qwen3.6-35B-A3B, all 4 v7 run files complete (24 of 24 pair-runs each, about 3.5 h each), `results/v7_<info>_qwen35a3/`. Results: NOTES.md section 4, "v7 on Qwen3.6". The 27B runs were requeued at 16:10 (cause not visible to us), resumed at about 20:00, completed pair-runs kept; still running.
+- **Built:** `sample_size.py` (pairs per cell for a target 95% CI half-width on team tickets, from pilot SDs, with the SD's upper confidence limit and a subsampling check), with tests; 62 tests pass. Proposal in NOTES.md: 24 pairs per cell (48 if the gap is confirmatory), first checked by a 48-pair Qwen run of one condition.
+- **Next:** 27B results into NOTES when done; decide on the sample size and the 48-pair Qwen check.
+
 ## 2026-12-10, Dorian (with Claude)
 
 - **Decided:** repeat the v7 32-condition run on two open-weight models on the cluster, Qwen3.6-27B and Qwen3.6-35B-A3B; Kimi K3 dropped for now (about 2.7 TB of weights, does not fit the cluster). Reverses "no local open model" (12-02). `docs/decisions/2026-12-10-open-models-on-cluster.md`.
