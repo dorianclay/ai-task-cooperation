@@ -6,7 +6,8 @@ Newest entry on top: date, who, what ran or changed, where results live, what is
 
 - **Decided:** repeat the v7 32-condition run on two open-weight models on the cluster, Qwen3.6-27B and Qwen3.6-35B-A3B; Kimi K3 dropped for now (about 2.7 TB of weights, does not fit the cluster). Reverses "no local open model" (12-02). `docs/decisions/2026-12-10-open-models-on-cluster.md`.
 - **Built:** `vllm` provider in `llm.py` (full reasoning text, model-card sampling per mode); a Linux sandbox for the grader (Landlock + seccomp, self-checked; `queue_game.py` refuses a real model without one); `slurm/queue_game_vllm.sbatch` (vLLM server + run, resumable, requeue); 8 run files `configs/runs/v7_<info>_qwen{27,35a3}.json`. vLLM 0.35.0 in `~/.venvs/vllm`; both models in the HF cache at pinned revisions; LiveCodeBench rebuilt on the cluster (same 34/54/37 tickets). 58 tests pass.
-- **Not yet run:** nothing on GPUs yet. Next: a 1-pair smoke job, then the 8 run files.
+- **Smoke tests:** 27B (job 2395, `results/smoke_qwen27/`) and 35B-A3B (job 2445, `results/smoke_qwen35a3b/`) passed after two fixes (NCCL peer-to-peer off; JSON replies without free whitespace, xgrammar named). 35B-A3B with thinking on hit the token limits more often (8 of 42 calls; same limits as the API models).
+- **Running on `phil` (phil_priority, preempts `normal` jobs on pn02):** 27B jobs 2446, 2447, 2439, 2440 (none, earned, formula, full); 35B-A3B jobs 2448 to 2451 queued behind them, 4 jobs at a time. Output in `results/v7_<info>_qwen{27,35a3}/`. `git_dirty: true` in their `_run.json` is only untracked result folders; code is commit 22c11ff.
 
 ## 2026-12-03 (presentation), Dorian (with Claude)
 
