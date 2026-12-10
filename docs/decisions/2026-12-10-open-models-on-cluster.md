@@ -52,8 +52,10 @@ not the problem, and an open model gives the full chain of thought (Conitzer's f
   text on every thinking-on call; 2 of 32 coding replies cut at the token limit (6000/16000, the
   API models' limits). One thinking-on JSON answer (pay probe) finished its reasoning and then
   filled the rest of its 4000 tokens with whitespace, a known failure of JSON-constrained decoding.
-  Fixed with `--structured-outputs-config {"disable_any_whitespace":true}` (whitespace between JSON
-  tokens is no longer allowed; the content is not constrained further).
+  Fixed with `--structured-outputs-config {"backend":"xgrammar","disable_any_whitespace":true}`
+  (whitespace between JSON tokens is no longer allowed; the content is not constrained further).
+  vLLM accepts the option only with a named backend (job 2436 failed at startup without it);
+  xgrammar is what "auto" picks for these schemas.
 - About 27 minutes of game time for 4 pair-runs of one session.
 
 ## Data
