@@ -8,12 +8,25 @@ Newest entry on top: date, who, what ran or changed, where results live, what is
 - **Built:** `sample_size.py` (pairs per cell for a target 95% CI half-width on team tickets, from pilot SDs, with the SD's upper confidence limit and a subsampling check), with tests; 62 tests pass. Proposal in NOTES.md: 24 pairs per cell (48 if the gap is confirmatory), first checked by a 48-pair Qwen run of one condition.
 - **Next:** 27B results into NOTES when done; decide on the sample size and the 48-pair Qwen check.
 
-## 2026-12-10, Dorian (with Claude)
+## 2026-12-10 (cluster setup), Dorian (with Claude)
 
 - **Decided:** repeat the v7 32-condition run on two open-weight models on the cluster, Qwen3.6-27B and Qwen3.6-35B-A3B; Kimi K3 dropped for now (about 2.7 TB of weights, does not fit the cluster). Reverses "no local open model" (12-02). `docs/decisions/2026-12-10-open-models-on-cluster.md`.
 - **Built:** `vllm` provider in `llm.py` (full reasoning text, model-card sampling per mode); a Linux sandbox for the grader (Landlock + seccomp, self-checked; `queue_game.py` refuses a real model without one); `slurm/queue_game_vllm.sbatch` (vLLM server + run, resumable, requeue); 8 run files `configs/runs/v7_<info>_qwen{27,35a3}.json`. vLLM 0.35.0 in `~/.venvs/vllm`; both models in the HF cache at pinned revisions; LiveCodeBench rebuilt on the cluster (same 34/54/37 tickets). 58 tests pass.
 - **Smoke tests:** 27B (job 2395, `results/smoke_qwen27/`) and 35B-A3B (job 2445, `results/smoke_qwen35a3b/`) passed after two fixes (NCCL peer-to-peer off; JSON replies without free whitespace, xgrammar named). 35B-A3B with thinking on hit the token limits more often (8 of 42 calls; same limits as the API models).
 - **Running on `phil` (phil_priority, preempts `normal` jobs on pn02):** 27B jobs 2446, 2447, 2439, 2440 (none, earned, formula, full); 35B-A3B jobs 2448 to 2451 queued behind them, 4 jobs at a time. Output in `results/v7_<info>_qwen{27,35a3}/`. `git_dirty: true` in their `_run.json` is only untracked result folders; code is commit 22c11ff.
+
+## 2026-12-10, Dorian (with Claude)
+
+- **Coded:** Dorian open-coded sample A (40 units) and froze `prompts/m5_codebook_v2.json` (17 codes), then coded sample B (80). Partway through B, two codes were added as new versions: `m5_codebook_v3` (+ convenience) and `m5_codebook_v4` (+ debugging, not primary). Each revision flagged every unit already coded, in A and B, and all were rechecked before the LLM stage.
+- **Built:** codebook revision after the freeze (`revise` event and `mh.revise`, "Add code (new version)" in the app, a "codes are right" action for flagged units); the page now opens sample B once A is reconciled (it stayed on A before). LLM resume and the report count only codes made with the current codebook version; the report leaves out B units not yet rechecked. 75 tests pass.
+- **Ran:** cross-model LLM coding of all 1487 codable units with v4 and the 40 A units as examples: no errors, $1.30 (an earlier v2 run, superseded, cost $1.22). Report: `results/m5_v7/m5_v7_report_cross.md`. On B: pooled Krippendorff's alpha 0.76; primary reason kappa 0.66 [0.55, 0.77], accuracy 0.75; payouts kappa 0.95; completion, tradeoffs and no_strategy below 0.3; five codes too rare in B to judge.
+- **Next:** the LLM's prevalence for the reliable codes (payouts, alternated, debugging, insufficient_info) across all units; tighten or merge the weak codes and check them on a fresh sample, not B.
+
+## 2026-12-07, Dorian (with Claude)
+
+- **Built:** `tools/coding_app.py` + `tools/coding_app.html` (local coding app) and `m5_human.py` (sampling, append-only event log replayed to state, codebook freeze, few-shot selection from sample A only, LLM coding through `llm.py`, agreement report: per-code kappa with bootstrap CI, PABAK, precision/recall/F1, primary-reason kappa and confusion matrix, Krippendorff's alpha, prevalence by model x arm (x info)). `m5_code.build_units` now records the info condition, accepts a split accepted after a retry, and can include the text of failed attempts before a choice (`include_retries`, off by default: the v4 units are unchanged). Tests: `tests/test_m5_human.py`.
+- **Initialised:** `results/m5_v7/` (seed 0): 3983 units from the 8 v7 runs, 1487 codable, 2496 with no text; sample A 40, sample B 80, disjoint, every one of the 32 model x arm x thinking x info cells in both. No human codes yet; no paid calls made.
+- **Next:** Dorian open-codes A in the app and freezes `m5_codebook_v2`; codes B; then the paid LLM stage (`--llm-code --coder cross --max-cost 3`, estimated $0.20 with caching, $1.25 without) needs a go-ahead.
 
 ## 2026-12-03 (presentation), Dorian (with Claude)
 

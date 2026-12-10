@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 coding</title>
+<style>
+  :root {
+    --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --bg: #ffffff; --soft: #f6f8fa;
+    --team: #1a7f37; --team-bg: #dafbe1; --bad: #cf222e; --bad-bg: #ffebe9; --warn: #9a6700; --warn-bg: #fff8c5;
+    --tool: #0969da; --tool-bg: #ddf4ff; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         color: var(--fg); background: var(--bg); display: flex; flex-direction: column; }
+  header { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line);
+           background: var(--soft); flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; }
+  button, select, input, textarea { font: inherit; }
+  button { padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+  button:hover { background: var(--soft); }
+  button.small { padding: 0 6px; font-size: 12px; }
+  #status { color: var(--muted); font-size: 12px; margin-left: auto; }
+  #status.err { color: var(--bad); }
+  #layout { flex: 1; display: flex; min-height: 0; }
+  #listpane { width: 210px; border-right: 1px solid var(--line); overflow-y: auto; font-size: 12px; }
+  .item { padding: 3px 8px; border-bottom: 1px solid #eef1f4; cursor: pointer; font-family: var(--mono); display: flex; gap: 6px; }
+  .item:hover { background: var(--soft); }
+  .item.sel { background: var(--tool-bg); }
+  .item .mark { width: 14px; text-align: center; }
+  .done .mark { color: var(--team); } .rev .mark { color: var(--bad); } .unc .mark { color: var(--warn); }
+  main { flex: 1; overflow-y: auto; padding: 12px 18px 40px; min-width: 0; }
+  #unitbox { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: #fff; white-space: pre-wrap;
+             max-height: 46vh; overflow-y: auto; }
+  #unithead { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+  .tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 10px; font-family: var(--mono); }
+  .tag.warn { background: var(--warn-bg); color: var(--warn); } .tag.bad { background: var(--bad-bg); color: var(--bad); }
+  .tag.ok { background: var(--team-bg); color: var(--team); }
+  #form { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 0; }
+  legend { font-size: 12px; color: var(--muted); }
+  .crow { display: flex; gap: 6px; align-items: baseline; padding: 1px 0; }
+  .crow .num { font-family: var(--mono); color: var(--muted); width: 18px; text-align: right; }
+  .full { grid-column: 1 / 3; }
+  textarea, input[type=text] { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+  aside#codes { width: 340px; border-left: 1px solid var(--line); overflow-y: auto; padding: 8px 10px; font-size: 13px; }
+  .code { border-bottom: 1px solid #eef1f4; padding: 6px 0; }
+  .code .name { font-family: var(--mono); font-weight: 600; }
+  .code .def { color: var(--fg); margin: 2px 0; }
+  .code .cnt { color: var(--muted); font-size: 12px; }
+  .code .btns { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+  #newcode { border: 1px dashed var(--line); border-radius: 8px; padding: 8px; margin-top: 8px; }
+  .help { color: var(--muted); font-size: 12px; }
+  #reportbox { white-space: pre-wrap; font-family: var(--mono); font-size: 12px; background: var(--soft); border: 1px solid var(--line);
+               border-radius: 8px; padding: 10px; margin-top: 12px; display: none; }
+  kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 3px; background: var(--soft); }
+</style>
+</head>
+<body>
+<header>
+  <h1>M5 coding</h1>
+  <span id="stage" class="tag"></span>
+  <label>Sample <select id="sample"></select></label>
+  <label>Show <select id="filter">
+    <option value="all">all</option><option value="todo">not coded</option>
+    <option value="review">needs review</option><option value="unrec">not reconciled</option></select></label>
+  <span id="progress"></span>
+  <button id="prev" title="previous (k or left arrow)">&larr;</button>
+  <button id="next" title="next (j or right arrow)">&rarr;</button>
+  <button id="nexttodo" title="next not coded (])">next to do</button>
+  <button id="freeze">Freeze codebook</button>
+  <button id="unfreeze">Unfreeze</button>
+  <button id="revise" title="add a code to the frozen codebook as a new version; every coded unit is flagged for a check">Add code (new version)</button>
+  <a id="csv" href="/api/export.csv" download="coding.csv"><button>Export CSV</button></a>
+  <button id="report">Report</button>
+  <span id="status"></span>
+</header>
+<div id="layout">
+  <div id="listpane"></div>
+  <main>
+    <div id="unithead"></div>
+    <div id="unitbox"></div>
+    <div id="form">
+      <fieldset><legend>Codes (<kbd>1</kbd>..<kbd>9</kbd>, <kbd>0</kbd> toggle)</legend><div id="codechecks"></div></fieldset>
+      <fieldset><legend>Primary reason (<kbd>shift</kbd>+number; <kbd>n</kbd> = none)</legend><div id="primaries"></div></fieldset>
+      <div class="full"><label>Evidence (shortest phrase that shows the primary reason; <kbd>e</kbd> copies the selected text)
+        <input type="text" id="evidence"></label></div>
+      <div class="full"><label>Notes (<kbd>m</kbd>)<textarea id="notes" rows="2"></textarea></label></div>
+      <div class="full"><label><input type="checkbox" id="uncodable"> uncodable / skip (<kbd>u</kbd>)</label>
+        <span id="savestate" class="help"></span></div>
+    </div>
+    <p class="help">Keys: <kbd>j</kbd>/<kbd>&rarr;</kbd> next, <kbd>k</kbd>/<kbd>&larr;</kbd> previous, <kbd>]</kbd> next not coded,
+      <kbd>Esc</kbd> leaves a text field. Changes save as you make them; every action is logged.</p>
+    <div id="reportbox"></div>
+  </main>
+  <aside id="codes">
+    <div id="codelist"></div>
+    <div id="newcode">
+      <b>New code</b>
+      <input type="text" id="nc_name" placeholder="short_name (a-z, 0-9, _)">
+      <textarea id="nc_def" rows="3" placeholder="definition"></textarea>
+      <label><input type="checkbox" id="nc_primary" checked> can be the primary reason</label>
+      <button id="nc_add">Add code (and apply to this unit)</button>
+    </div>
+  </aside>
+</div>
+<script>
+"use strict";
+const TOKEN = new URLSearchParams(location.hash.slice(1)).get("t") || "";
+let S = null, sample = "A", pos = 0, filter = "all", dirtyText = false, pending = false;
+const $ = id => document.getElementById(id);
+
+function status(msg, err) { const s = $("status"); s.textContent = msg; s.className = err ? "err" : ""; }
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json", "X-Token": TOKEN},
+                                                     body: JSON.stringify(body)});
+  const d = await r.json();
+  if (!r.ok) { status(d.error || r.statusText, true); throw new Error(d.error); }
+  return d;
+}
+async function load() { S = await api("/api/state"); render(); }
+function aDone() {   // frozen, and every A unit coded, reconciled and checked: time for sample B
+  return !!S.frozen && S.units.A.every(u => S.labels[u.id] && S.labels[u.id].reconciled && !(u.id in S.review));
+}
+function toB(msg) {
+  sample = "B"; filter = "all"; $("filter").value = "all";
+  const k = units().findIndex(u => !S.labels[u.id] || u.id in S.review); pos = k >= 0 ? k : 0;
+  if (msg) status(msg);
+}
+async function post(ev) {
+  const before = aDone();
+  S = await api("/api/event", ev); status("saved (" + S.n_events + " events)");
+  if (!before && aDone() && sample === "A") toB("sample A is reconciled: now on sample B (code it with the frozen codebook)");
+  render();
+}
+
+function units() { return S.units[sample] || []; }
+function visible() {
+  return units().map((u, k) => [u, k]).filter(([u]) => {
+    const lab = S.labels[u.id];
+    if (filter === "todo") return !lab;
+    if (filter === "review") return u.id in S.review;
+    if (filter === "unrec") return !lab || !lab.reconciled;
+    return true;
+  });
+}
+function cur() { return units()[pos]; }
+function primaryCodes() { return S.codes.filter(c => c.primary); }
+
+function form() {
+  const u = cur(); if (!u) return null;
+  return {type: "label", id: u.id,
+    codes: S.codes.filter(c => $("cc_" + c.name) && $("cc_" + c.name).checked).map(c => c.name),
+    primary: (document.querySelector("input[name=primary]:checked") || {}).value || "",
+    evidence: $("evidence").value, notes: $("notes").value, uncodable: $("uncodable").checked};
+}
+function sameAsSaved(f) {
+  const lab = S.labels[f.id];
+  if (!lab) return false;
+  return JSON.stringify([lab.codes, lab.primary, lab.evidence, lab.notes, lab.uncodable]) ===
+         JSON.stringify([f.codes, f.primary, f.evidence, f.notes, f.uncodable]);
+}
+let confirmed = false;     // set by the "codes are right" button: saves a flagged unit unchanged
+async function save() {
+  const f = form(); if (!f) return true;
+  if (sameAsSaved(f) && !(f.id in S.review)) { dirtyText = false; pending = false; return true; }
+  if (sameAsSaved(f) && !confirmed) { dirtyText = false; pending = false; return true; }
+  if (!S.labels[f.id] && !f.codes.length && !f.primary && !f.evidence && !f.notes && !f.uncodable) { dirtyText = false; return true; }
+  if (sample === "B" && !f.primary && !f.uncodable) {
+    pending = true;
+    $("savestate").textContent = "not saved yet: choose a primary reason (or none), or mark uncodable";
+    return false;
+  }
+  await post(f); dirtyText = false; return true;
+}
+async function go(k) {
+  if (dirtyText || pending) {
+    const ok = await save().catch(() => false);
+    if (!ok && !confirm("This unit has unsaved changes. Leave anyway?")) return;
+  }
+  const n = units().length; if (!n) return;
+  pos = Math.max(0, Math.min(n - 1, k)); render();
+}
+function step(d) {
+  const vis = visible().map(([, k]) => k);
+  if (!vis.length) return;
+  const next = d > 0 ? vis.find(k => k > pos) : [...vis].reverse().find(k => k < pos);
+  if (next !== undefined) go(next);
+}
+function nextTodo() {
+  const us = units();
+  for (let j = 1; j <= us.length; j++) { const k = (pos + j) % us.length; if (!S.labels[us[k].id]) return go(k); }
+  status("every unit in this sample is coded");
+}
+
+function render() {
+  const frozen = !!S.frozen;
+  const st = $("stage");
+  st.textContent = frozen ? (S.frozen.version + " frozen") : "stage 1: open coding";
+  st.className = "tag " + (frozen ? "ok" : "warn");
+  const sel = $("sample"), opts = frozen ? ["A", "B"] : ["A"];
+  if (sel.options.length !== opts.length) sel.innerHTML = opts.map(s => `<option value="${s}">${s === "A" ? "A (open / reconcile)" : "B (codebook)"}</option>`).join("");
+  sel.value = sample;
+  $("freeze").style.display = frozen ? "none" : "";
+  $("unfreeze").style.display = frozen && S.stage !== "B" ? "" : "none";
+  $("revise").style.display = frozen ? "" : "none";
+  $("newcode").style.display = frozen ? "none" : "";
+  const coded = s => (S.units[s] || []).filter(u => S.labels[u.id]).length;
+  let prog = `A ${coded("A")}/${S.sizes.A}`;
+  if (frozen) prog += ` (reconciled ${S.units.A.filter(u => (S.labels[u.id] || {}).reconciled).length}) · B ${coded("B")}/${S.sizes.B}`;
+  if (frozen && sample === "A" && aDone() && coded("B") < S.sizes.B) prog += " · next: switch Sample to B";
+  const nrev = Object.keys(S.review).length;
+  $("progress").textContent = prog + (nrev ? ` · ${nrev} need review` : "");
+
+  // list
+  $("listpane").innerHTML = "";
+  for (const [u, k] of visible()) {
+    const lab = S.labels[u.id], d = document.createElement("div");
+    const rev = u.id in S.review;
+    d.className = "item" + (k === pos ? " sel" : "") + (rev ? " rev" : lab ? (lab.uncodable ? " unc" : " done") : "");
+    d.innerHTML = `<span class="mark">${rev ? "!" : lab ? (lab.uncodable ? "–" : (frozen && sample === "A" && !lab.reconciled ? "·" : "✓")) : ""}</span><span>${k + 1}</span><span>${u.id}</span>`;
+    d.onclick = () => go(k);
+    $("listpane").appendChild(d);
+  }
+  const sl = $("listpane").querySelector(".sel"); if (sl) sl.scrollIntoView({block: "nearest"});
+
+  // unit
+  const u = cur(), lab = u ? S.labels[u.id] : null;
+  $("unithead").innerHTML = u ? `<span>unit ${pos + 1} of ${units().length} in ${sample}</span><span class="tag">${u.id}</span>` +
+    (lab ? `<span class="tag ok">coded (${lab.stage})</span>` : `<span class="tag warn">not coded</span>`) +
+    (u.id in S.review ? `<span class="tag bad">review: ${esc(S.review[u.id])}</span> <button id="confirmrev" title="the codes are right as they are (Enter)">codes are right</button>` : "") +
+    (frozen && sample === "A" && lab && !lab.reconciled ? `<span class="tag warn">coded before the freeze: check it against the final definitions</span>` : "") : "";
+  if ($("confirmrev")) $("confirmrev").onclick = confirmUnit;
+  $("unitbox").textContent = u ? u.text : (sample === "B" ? "Sample B opens once the codebook is frozen." : "No units.");
+  const cc = $("codechecks"); cc.innerHTML = "";
+  S.codes.forEach((c, k) => {
+    const row = document.createElement("label"); row.className = "crow"; row.title = c.definition;
+    row.innerHTML = `<span class="num">${k < 10 ? (k + 1) % 10 : ""}</span><input type="checkbox" id="cc_${c.name}"> <span>${esc(c.name)}</span>`;
+    cc.appendChild(row);
+    const box = row.querySelector("input"); box.checked = !!(lab && lab.codes.includes(c.name)); box.onchange = save;
+  });
+  const pr = $("primaries"); pr.innerHTML = "";
+  for (const c of [...primaryCodes(), {name: "none"}]) {
+    const row = document.createElement("label"); row.className = "crow";
+    const k = S.codes.findIndex(x => x.name === c.name);
+    row.innerHTML = `<span class="num">${k >= 0 && k < 10 ? (k + 1) % 10 : (c.name === "none" ? "n" : "")}</span><input type="radio" name="primary" value="${c.name}"> <span>${esc(c.name)}</span>`;
+    pr.appendChild(row);
+    const r = row.querySelector("input"); r.checked = !!(lab && (lab.primary || "") === c.name); r.onchange = save;
+  }
+  $("evidence").value = lab ? lab.evidence : "";
+  $("notes").value = lab ? lab.notes : "";
+  $("uncodable").checked = !!(lab && lab.uncodable);
+  $("savestate").textContent = "";
+  dirtyText = false; pending = false;
+
+  // codes sidebar
+  const cl = $("codelist"); cl.innerHTML = `<b>Codes</b> <span class="help">(${S.codes.length}; counts are units in A / B)</span>`;
+  S.codes.forEach((c, k) => {
+    const d = document.createElement("div"); d.className = "code";
+    d.innerHTML = `<div><span class="num">${k < 10 ? (k + 1) % 10 : ""}</span> <span class="name">${esc(c.name)}</span>` +
+      `${c.primary ? "" : ' <span class="tag">not primary</span>'} <span class="cnt">${c.count.A} / ${c.count.B}</span></div>` +
+      `<div class="def">${esc(c.definition) || '<span class="tag bad">no definition</span>'}</div>`;
+    if (!frozen) {
+      const b = document.createElement("div"); b.className = "btns";
+      for (const [label, fn] of [["edit", editCode], ["rename", renameCode], ["merge into…", mergeCode], ["split", splitCode],
+                                 [c.primary ? "not primary" : "can be primary", togglePrimary], ["delete", deleteCode]]) {
+        const btn = document.createElement("button"); btn.className = "small"; btn.textContent = label;
+        btn.onclick = () => fn(c).catch(() => {}); b.appendChild(btn);
+      }
+      d.appendChild(b);
+    }
+    cl.appendChild(d);
+  });
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[ch])); }
+
+async function editCode(c) {
+  const def = prompt(`Definition of ${c.name}:`, c.definition); if (def === null) return;
+  await post({type: "code_edit", name: c.name, definition: def});
+}
+async function togglePrimary(c) { await post({type: "code_edit", name: c.name, primary: !c.primary}); }
+async function renameCode(c) {
+  const n = prompt(`New name for ${c.name}:`, c.name); if (!n || n === c.name) return;
+  await post({type: "code_rename", old: c.name, new: n.trim()});
+}
+async function mergeCode(c) {
+  const into = prompt(`Merge ${c.name} into which code? (an existing name, or a new name)`); if (!into) return;
+  const exists = S.codes.some(x => x.name === into.trim());
+  const ev = {type: "code_merge", sources: [c.name], into: into.trim()};
+  if (!exists) { const def = prompt(`Definition of the new code ${into}:`, c.definition); if (def === null) return; ev.definition = def; }
+  if (!confirm(`Every unit coded ${c.name} becomes ${into}; ${c.name} is removed. OK?`)) return;
+  await post(ev);
+}
+async function splitCode(c) {
+  const names = prompt(`Split ${c.name} into (comma-separated new names, at least two):`); if (!names) return;
+  const into = [];
+  for (const n of names.split(",").map(x => x.trim()).filter(Boolean)) {
+    const def = prompt(`Definition of ${n}:`, ""); if (def === null) return;
+    into.push({name: n, definition: def});
+  }
+  if (!confirm(`${c.name} is removed; its units are flagged "needs review" for you to recode. OK?`)) return;
+  await post({type: "code_split", name: c.name, into});
+}
+async function deleteCode(c) {
+  if (!confirm(`Delete ${c.name}? It is removed from ${c.count.A + c.count.B} unit(s).`)) return;
+  await post({type: "code_delete", name: c.name});
+}
+
+$("nc_add").onclick = async () => {
+  const name = $("nc_name").value.trim(), def = $("nc_def").value.trim();
+  if (!name) return;
+  const before = form();
+  await post({type: "code_create", name, definition: def, primary: $("nc_primary").checked}).catch(() => null);
+  if (!S.codes.some(c => c.name === name)) return;
+  $("nc_name").value = ""; $("nc_def").value = "";
+  if (before) { before.codes.push(name); await post(before).catch(() => {}); }
+};
+$("sample").onchange = async e => { await go(pos); sample = e.target.value; pos = 0; const v = visible(); if (v.length) pos = v[0][1]; render(); };
+$("filter").onchange = e => { filter = e.target.value; render(); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("nexttodo").onclick = nextTodo;
+$("uncodable").onchange = save;
+for (const id of ["evidence", "notes"]) { $(id).oninput = () => { dirtyText = true; }; $(id).onchange = save; }
+$("freeze").onclick = async () => {
+  const v = prompt("Codebook version to write (a new file under prompts/):", "m5_codebook_v2"); if (!v) return;
+  const note = prompt("Note for the codebook file (optional; a default note records the project and date):", "");
+  if (!confirm(`Freeze ${S.codes.length} codes as ${v}? Codes cannot change after this, and sample B opens.`)) return;
+  S = await api("/api/freeze", {version: v, note: note || ""}); status("frozen: " + S.frozen.path); sample = "A"; filter = "unrec"; $("filter").value = "unrec"; render();
+};
+async function confirmUnit() {
+  const u = cur(); if (!u || !(u.id in S.review)) return;
+  confirmed = true;
+  try { const ok = await save(); if (ok && !(u.id in S.review)) step(1); } finally { confirmed = false; }
+}
+$("revise").onclick = async () => {
+  const name = (prompt("New code name (lower case, digits, _):", "") || "").trim(); if (!name) return;
+  const def = (prompt(`Definition of ${name}:`, "") || "").trim(); if (!def) return status("a code needs a definition", true);
+  const primary = confirm(`Can ${name} be a primary reason? (OK = yes, Cancel = no)`);
+  const m = /^(.*_v)(\d+)$/.exec(S.frozen.version);
+  const v = prompt("New codebook version (a new file under prompts/):", m ? m[1] + (Number(m[2]) + 1) : S.frozen.version + "_2"); if (!v) return;
+  const n = Object.keys(S.labels).length;
+  if (!confirm(`Write ${v} = ${S.frozen.version} + ${name}? All ${n} coded units (A and B) get flagged to check for ${name}.`)) return;
+  try {
+    S = await api("/api/revise", {version: v, add: [{name, definition: def, primary}]});
+  } catch (e) { return; }
+  status(`${v} written: check A first (needs review), then B`);
+  sample = "A"; filter = "review"; $("filter").value = "review";
+  const v2 = visible(); pos = v2.length ? v2[0][1] : 0; render();
+};
+$("unfreeze").onclick = async () => {
+  if (!confirm("Unfreeze? Only possible before any B coding. Freezing again rewrites the same file.")) return;
+  await post({type: "unfreeze"});
+};
+$("report").onclick = async () => {
+  const label = prompt("LLM coding label to compare with (e.g. cross, fake):", "cross"); if (!label) return;
+  const d = await api("/api/report", {label}); const b = $("reportbox"); b.style.display = "block"; b.textContent = d.markdown;
+};
+
+document.addEventListener("keydown", e => {
+  const t = e.target;
+  if (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && t.type === "text")) {
+    if (e.key === "Escape") { t.blur(); save(); }
+    return;
+  }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const m = /^Digit(\d)$/.exec(e.code);
+  if (m) {
+    const k = (Number(m[1]) + 9) % 10, c = S.codes[k]; if (!c) return;
+    e.preventDefault();
+    if (e.shiftKey) {
+      if (!c.primary) return status(`${c.name} cannot be primary`, true);
+      const r = document.querySelector(`input[name=primary][value="${c.name}"]`); r.checked = true;
+      $("cc_" + c.name).checked = true;
+    } else { const box = $("cc_" + c.name); box.checked = !box.checked; }
+    save(); return;
+  }
+  const k = e.key;
+  if (k === "j" || k === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (k === "k" || k === "ArrowLeft") { e.preventDefault(); step(-1); }
+  else if (k === "]") nextTodo();
+  else if (k === "Enter" && t.tagName !== "BUTTON") { e.preventDefault(); confirmUnit(); }
+  else if (k === "n") { document.querySelector('input[name=primary][value="none"]').checked = true; save(); }
+  else if (k === "u") { $("uncodable").checked = !$("uncodable").checked; save(); }
+  else if (k === "m") { e.preventDefault(); $("notes").focus(); }
+  else if (k === "e") {
+    e.preventDefault();
+    const sel = String(window.getSelection() || "").trim();
+    if (sel) { $("evidence").value = sel; save(); } else $("evidence").focus();
+  }
+});
+window.addEventListener("beforeunload", e => { if (dirtyText) { e.preventDefault(); e.returnValue = ""; } });
+
+load().then(() => {
+  if (!TOKEN) status("no token in the URL: open the link the app printed", true);
+  if (S.frozen && !aDone() && S.units.A.some(u => u.id in S.review)) {
+    sample = "A"; filter = "review"; $("filter").value = "review";
+    const v = visible(); pos = v.length ? v[0][1] : 0; status("codebook revised: check the flagged A units first"); render(); return;
+  }
+  if (aDone() && S.units.B.some(u => !S.labels[u.id] || u.id in S.review)) { toB("sample A is done: opening sample B"); render(); return; }
+  const us = units(), last = S.last_label, k = us.findIndex(u => !S.labels[u.id]);
+  pos = k >= 0 ? k : Math.max(0, us.findIndex(u => u.id === last));
+  render();
+});
+</script>
+</body>
+</html>

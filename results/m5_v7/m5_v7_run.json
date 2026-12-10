@@ -1,0 +1,27 @@
+{
+ "run_id": "m5_v7-20261207T160216",
+ "date": "2026-12-07T16:02:16",
+ "sources": [
+  "results/v7_earned_haiku/v7_earned_haiku",
+  "results/v7_earned_luna/v7_earned_luna",
+  "results/v7_formula_haiku/v7_formula_haiku",
+  "results/v7_formula_luna/v7_formula_luna",
+  "results/v7_full_haiku/v7_full_haiku",
+  "results/v7_full_luna/v7_full_luna",
+  "results/v7_none_haiku/v7_none_haiku",
+  "results/v7_none_luna/v7_none_luna"
+ ],
+ "seed": 0,
+ "n_a": 40,
+ "n_b": 80,
+ "n_a_asked": 40,
+ "n_b_asked": 80,
+ "text_codebook": "m5_codebook_v1",
+ "include_retries": true,
+ "git_commit": "9f6ae2baab835370104a4fa10f5273d682de7883",
+ "git_dirty": true,
+ "units": 3983,
+ "codable": 1487,
+ "no_text": 2496,
+ "strata": "cells model x arm x thinking x info, then unit type, as evenly as possible"
+}
