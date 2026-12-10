@@ -46,7 +46,8 @@
     "qwen3_coder",
     "--language-model-only",
     "--seed",
-    "0"
+    "0",
+    "--disable-custom-all-reduce"
    ],
    "sampling": {
     "on": {
@@ -92,7 +93,8 @@
     "qwen3_coder",
     "--language-model-only",
     "--seed",
-    "0"
+    "0",
+    "--disable-custom-all-reduce"
    ],
    "sampling": {
     "on": {

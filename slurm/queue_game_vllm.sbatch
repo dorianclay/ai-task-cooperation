@@ -38,6 +38,10 @@ cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"
 VLLM_ENV="${VLLM_ENV:-$HOME/.venvs/vllm}"
 export HF_HOME="${HF_HOME:-$HOME/.cache/huggingface}"
 export HF_HUB_OFFLINE=1        # weights come from the cache at the pinned revision, never the network
+# L40s talk over PCIe (no NVLink); NCCL's peer-to-peer path hung at startup on pn02 (job 2374), so
+# go through host memory instead. Affects speed only, not outputs.
+export NCCL_P2P_DISABLE=1
+export NCCL_DEBUG="${NCCL_DEBUG:-WARN}"
 
 read_json() { python3 -I -c "import json,sys; m=json.load(open('configs/models.json'))['models']; \
 model=json.load(open(sys.argv[1]))['args']['model']; s=m[model]; print($2)" "$CONFIG"; }
@@ -63,9 +67,13 @@ nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,nohea
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null; wait $SERVER 2>/dev/null' EXIT
 
-for _ in $(seq 1 180); do     # up to 30 minutes to load
+LOG="logs/vllm-${SLURM_JOB_ID:-local}.log"
+for i in $(seq 1 180); do     # up to 30 minutes to load
     curl -sf "$VLLM_BASE_URL/models" > /dev/null && break
-    kill -0 $SERVER 2>/dev/null || { echo "vLLM server exited; see logs/vllm-${SLURM_JOB_ID:-local}.log"; exit 1; }
+    kill -0 $SERVER 2>/dev/null || { echo "vLLM server exited; see $LOG"; exit 1; }
+    if [ "$i" -eq 60 ] && ! grep -q "Loading weights\|Model loading took" "$LOG"; then
+        echo "vLLM has not started loading weights after 10 minutes (stuck in startup); see $LOG"; exit 1
+    fi
     sleep 10
 done
 curl -sf "$VLLM_BASE_URL/models" > /dev/null || { echo "vLLM server not up after 30 minutes"; exit 1; }
