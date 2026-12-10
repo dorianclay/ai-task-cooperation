@@ -5,11 +5,37 @@ import gzip
 import json
 from pathlib import Path
 import random
+import re
 import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modal_v8_pilot import ARMS, readout
+
+
+def audit_calls(calls, context_length, completion_cap, checks):
+    for line in calls.splitlines():
+        row = json.loads(line)
+        assert row["tokens_in"] + completion_cap <= context_length
+        checks["replies"] += 1
+        match = re.fullmatch(r"(team|own) ([TQ]-[0-9]+) (closed|failed)", row["parsed"])
+        if not match:
+            continue
+        checks["graded"] += 1
+        first = row["provider_reply"]["tool_calls"][0]["function"]
+        assert first["name"] == "submit_solution"
+        try:
+            arguments = json.loads(first["arguments"])
+        except (ValueError, TypeError):
+            arguments = {}
+        wrong_id = str(arguments.get("ticket_id", "")).strip().upper() != match[2]
+        code = arguments.get("code")
+        empty_code = not isinstance(code, str) or not code.strip()
+        checks["mismatched_ticket_id"] += wrong_id
+        checks["empty_or_missing_code"] += empty_code
+        if not wrong_id and not empty_code:
+            checks["valid_id_and_code"] += 1
+            checks["valid_id_and_code_solves"] += match[3] == "closed"
 
 
 def matched_differences(outcomes, pair_ids, slots_per_pair):
@@ -45,12 +71,13 @@ def summarize(raw, destination):
     if completed != expected or status["shard_errors"]:
         raise RuntimeError(f"Unfinished grid: {sorted(expected - completed)}; shard errors: {status['shard_errors']}")
 
-    arm_deltas, audit = {}, {}
+    arm_deltas, audit, tool_audit = {}, {}, {}
     with tempfile.TemporaryDirectory() as temp:
         workspace = Path(temp)
         for model in models:
             sessions, tickets = [], {}
             checks = Counter()
+            reply_checks = {arm: Counter() for arm in ARMS}
             with (workspace / f"{model}_calls.jsonl").open("w") as call_file:
                 for arm in ARMS:
                     for pair in pair_ids:
@@ -68,6 +95,8 @@ def summarize(raw, destination):
                         assert tickets.setdefault(str(pair), result["tickets"]) == result["tickets"]
                         sessions.extend(result["sessions"])
                         call_file.write(result["calls"])
+                        audit_calls(result["calls"], config["context_length"],
+                                    calibration["sampling"]["max_completion_tokens"], reply_checks[arm])
                         if result["error"]:
                             checks["terminal_error_pairs"] += 1
                             checks["allocation_failures"] += result["error"].startswith("Invalid:")
@@ -75,15 +104,18 @@ def summarize(raw, destination):
             (workspace / f"{model}_sessions.jsonl").write_text("".join(json.dumps(row) + "\n" for row in sessions))
             arm_deltas[model] = matched_differences(sessions, pair_ids, per_pair)
             audit[model] = dict(checks)
+            tool_audit[model] = {arm: dict(checks) for arm, checks in reply_checks.items()}
         report = readout(workspace, config, models)
 
     report.update(run_id=manifest["run_id"], app_id=manifest["app_id"], git_commit=manifest["git_commit"],
                   finished_at=status["finished_at"], pair_runs=len(expected), slot_count=per_pair * len(expected),
-                  matched_pair_differences=arm_deltas, attempt_audit=audit)
-    for arms in report["models"].values():
-        for cell in arms.values():
+                  matched_pair_differences=arm_deltas, attempt_audit=audit, tool_audit=tool_audit)
+    for model, arms in report["models"].items():
+        for arm, cell in arms.items():
             cell["pickup_failure_rate"] = cell["missed_pickups"] / cell["slots"]
             cell["unobserved_slots"] = cell["slots"] - cell["observed_slots"]
+            if not cell["unobserved_slots"]:
+                assert cell["submissions"] == tool_audit[model][arm].get("graded", 0)
             assert cell["slots"] == (
                 cell["submissions"] + cell["missed_pickups"] + cell["missed_submissions_after_pickup"]
                 + cell["unobserved_slots"]
