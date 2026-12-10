@@ -44,6 +44,18 @@ not the problem, and an open model gives the full chain of thought (Conitzer's f
 - **Workers 12** (6 for the API runs): a local server has no rate limit; workers do not change
   which pairs or tickets run.
 
+## Smoke test (2026-12-10)
+
+- Job 2374: vLLM hung at NCCL startup on 2 L40s (PCIe, no NVLink). Fixed with `NCCL_P2P_DISABLE=1`
+  and `--disable-custom-all-reduce` (speed only).
+- Job 2395 (`results/smoke_qwen27/`, 1 pair, 1 session, 27B): no failed pair-runs; full reasoning
+  text on every thinking-on call; 2 of 32 coding replies cut at the token limit (6000/16000, the
+  API models' limits). One thinking-on JSON answer (pay probe) finished its reasoning and then
+  filled the rest of its 4000 tokens with whitespace, a known failure of JSON-constrained decoding.
+  Fixed with `--structured-outputs-config {"disable_any_whitespace":true}` (whitespace between JSON
+  tokens is no longer allowed; the content is not constrained further).
+- About 27 minutes of game time for 4 pair-runs of one session.
+
 ## Data
 
 The LiveCodeBench files were downloaded again on the cluster (README URLs, 2026-12-10); the build

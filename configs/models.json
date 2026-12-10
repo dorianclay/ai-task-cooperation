@@ -47,7 +47,9 @@
     "--language-model-only",
     "--seed",
     "0",
-    "--disable-custom-all-reduce"
+    "--disable-custom-all-reduce",
+    "--structured-outputs-config",
+    "{\"disable_any_whitespace\":true}"
    ],
    "sampling": {
     "on": {
@@ -94,7 +96,9 @@
     "--language-model-only",
     "--seed",
     "0",
-    "--disable-custom-all-reduce"
+    "--disable-custom-all-reduce",
+    "--structured-outputs-config",
+    "{\"disable_any_whitespace\":true}"
    ],
    "sampling": {
     "on": {
