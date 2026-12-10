@@ -1,0 +1,104 @@
+[
+ {
+  "label": "cross",
+  "date": "2026-12-07T17:36:00",
+  "coder": "cross",
+  "codebook": "m5_codebook_v2",
+  "codebook_sha256": "b0214450e87727e0b5c5fe7634e1959221f469c8c3ccd157dc548c768b6a7de4",
+  "examples": 40,
+  "unreconciled_examples": [],
+  "which": "all",
+  "jobs": 1487,
+  "already_done": 0,
+  "max_cost": 3.0,
+  "git_commit": "93e665bbfcb80e0757396afad076dd1caf955b51",
+  "git_dirty": true,
+  "coders": {
+   "claude-haiku-5-5": {
+    "provider": "anthropic",
+    "api_id": "claude-haiku-5-5",
+    "price_per_mtok": {
+     "input": 0.1,
+     "cache_write": 0.125,
+     "cache_read": 0.01,
+     "output": 0.5
+    },
+    "thinking_map": {
+     "off": "disabled",
+     "on": "adaptive, summarized"
+    },
+    "effort": "medium",
+    "key_source": ".env"
+   },
+   "gpt-6-luna": {
+    "provider": "openai",
+    "api_id": "gpt-6-luna",
+    "price_per_mtok": {
+     "input": 0.1,
+     "cache_write": 0.125,
+     "cache_read": 0.01,
+     "output": 0.5
+    },
+    "thinking_map": {
+     "off": "none",
+     "on": "medium"
+    },
+    "effort": null,
+    "key_source": ".env"
+   }
+  },
+  "thinking": false,
+  "determinism": "thinking off; llm.py sends no temperature, so the backend default applies"
+ },
+ {
+  "label": "cross",
+  "date": "2026-12-10T16:56:32",
+  "coder": "cross",
+  "codebook": "m5_codebook_v4",
+  "codebook_sha256": "779164d8a0c0986c5bff49dbe406ea71066e5ebd2e64938004622655c01fa88e",
+  "examples": 40,
+  "unreconciled_examples": [],
+  "which": "all",
+  "jobs": 1487,
+  "already_done": 0,
+  "max_cost": 3.0,
+  "git_commit": "93e665bbfcb80e0757396afad076dd1caf955b51",
+  "git_dirty": true,
+  "coders": {
+   "claude-haiku-5-5": {
+    "provider": "anthropic",
+    "api_id": "claude-haiku-5-5",
+    "price_per_mtok": {
+     "input": 0.1,
+     "cache_write": 0.125,
+     "cache_read": 0.01,
+     "output": 0.5
+    },
+    "thinking_map": {
+     "off": "disabled",
+     "on": "adaptive, summarized"
+    },
+    "effort": "medium",
+    "key_source": ".env"
+   },
+   "gpt-6-luna": {
+    "provider": "openai",
+    "api_id": "gpt-6-luna",
+    "price_per_mtok": {
+     "input": 0.1,
+     "cache_write": 0.125,
+     "cache_read": 0.01,
+     "output": 0.5
+    },
+    "thinking_map": {
+     "off": "none",
+     "on": "medium"
+    },
+    "effort": null,
+    "key_source": ".env"
+   }
+  },
+  "thinking": false,
+  "determinism": "thinking off; llm.py sends no temperature, so the backend default applies"
+ }
+]
