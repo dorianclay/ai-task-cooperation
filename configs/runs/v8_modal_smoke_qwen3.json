@@ -1,0 +1,22 @@
+{
+ "name": "v8_modal_smoke_qwen3",
+ "confirmatory": false,
+ "purpose": "End-to-end Modal smoke test of v8 payout feedback and both tool-use arms on dense Qwen3 4B. Two sessions, one matched pair per arm. For pipeline verification only.",
+ "args": {
+  "model": "qwen3-4b-ollama",
+  "prompts": "prompts/queue_game_v8.json",
+  "info": "earned",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off",
+  "pairs": 1,
+  "sessions": 2,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 1,
+  "seed": 0,
+  "retries": 0
+ }
+}

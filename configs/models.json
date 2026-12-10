@@ -13,6 +13,18 @@
    },
    "price_source": "as used by smoke_test.py PRICES since 2026-11-17; cache write 1.25x, read 0.1x input"
   },
+  "qwen3-4b-ollama": {
+   "provider": "ollama",
+   "api_id": "qwen3:4b-q4_K_M",
+   "num_ctx": 32768,
+   "price_per_mtok": {
+    "input": 0,
+    "cache_write": 0,
+    "cache_read": 0,
+    "output": 0
+   },
+   "price_source": "Self-hosted Ollama. Modal bills separately for compute."
+  },
   "gpt-6-luna": {
    "provider": "openai",
    "api_id": "gpt-6-luna",

@@ -1,0 +1,20 @@
+{
+ "name": "v8_modal_solo_calibration_8192_reasoning4096",
+ "tool_choice": "auto",
+ "verify_reasoning_budget": {"ticket": "lc/3771", "budget": 4096},
+ "confirmatory": false,
+ "protocol": "Assign one medium ticket in a fresh v8 conversation and grade the first response if it contains a valid submit_solution call.",
+ "args": {
+  "tiers": "medium",
+  "thinking": "on",
+  "calib": 12,
+  "workers": 6,
+  "seed": 0
+ },
+ "sampling": {"temperature": 0.6, "top_p": 0.95, "seed": 0, "max_completion_tokens": 8192},
+ "models": [
+  {"name": "qwen3-8b", "checkpoint": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218", "tool_parser": "hermes", "reasoning_parser": "qwen3", "request": {"chat_template_kwargs": {"enable_thinking": true}, "thinking_token_budget": 4096}},
+  {"name": "qwen3-30b-a3b", "checkpoint": "Qwen/Qwen3-30B-A3B", "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39", "tool_parser": "hermes", "reasoning_parser": "qwen3", "request": {"chat_template_kwargs": {"enable_thinking": true}, "thinking_token_budget": 4096}},
+  {"name": "inkling-2-mini", "checkpoint": "thinkingmachines/Inkling-2-Mini", "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9", "tool_parser": "inkling", "reasoning_parser": "inkling", "aggregate_reasoning_cap": true, "request": {"chat_template_kwargs": {"reasoning_effort": "low"}, "thinking_token_budget": 4096}}
+ ]
+}
