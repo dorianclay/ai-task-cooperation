@@ -1,0 +1,23 @@
+{
+ "name": "v9check_full_haiku",
+ "confirmatory": false,
+ "purpose": "1-pair check (2026-12-11) on prompt v9, information 'full', both arms, thinking off and on (4 cells, pair 0), the same settings as v9check_full_sonnet/sol. Question: is the near-total team-board choice of Sonnet 5.5 and GPT-6.2 Sol on v9 also seen on claude-haiku-5-5, which took 0 team tickets under 'full' on v7? Separates the v9 sentence from model size (1 pair: a hint, not a result).",
+ "args": {
+  "model": "claude-haiku-5-5",
+  "prompts": "prompts/queue_game_v9.json",
+  "info": "full",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 1,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 4,
+  "seed": 0,
+  "max_cost": 1.0,
+  "out": "results/v9check_full_haiku/v9check_full_haiku"
+ }
+}
