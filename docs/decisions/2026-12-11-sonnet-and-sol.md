@@ -8,6 +8,9 @@ the checks have not run yet. The 12-pair round waits for the checks.
 - **Models:** Claude Sonnet 5.5 (`claude-sonnet-5-5`) and GPT-6.2 Sol (`gpt-6.2-sol`, the newest Sol;
   no dated snapshot exists, so the run date is the pin). They are the larger models of the two
   API providers, next to Haiku 5.5 and GPT-6 Luna.
+- **Prompt:** v9 (`2026-12-11-v9-same-instructions.md`): v8's payout lines, and a brief that says
+  the other agent has the same instructions and choices. These cells are not directly comparable
+  with the v7 cells of Haiku, Luna and Qwen3.6, or the v8 Modal cells.
 - **Pairs:** 12 per cell, a third of the 36 decided for the other models
   (`2026-12-10-36-pairs-per-cell.md`). Dorian first proposed 18; 12 was chosen because 18 is not a
   multiple of 12, so the wording and order combinations would not each appear equally often, and
@@ -23,7 +26,7 @@ the checks have not run yet. The 12-pair round waits for the checks.
     cells with the other models' off cells with that caveat.
 - **Check first:** a 1-pair check per model before the round, information condition `full` (the
   longest prompts), both arms, thinking off and on (4 cells, pair 0):
-  `configs/runs/v7check_full_sonnet.json` (cap $12), `configs/runs/v7check_full_sol.json` (cap $8).
+  `configs/runs/v9check_full_sonnet.json` (cap $12), `configs/runs/v9check_full_sol.json` (cap $8).
   It answers whether the pipeline runs end to end on each model and what one pair costs.
 
 ## Cost

@@ -6,7 +6,7 @@ Done arm the agent takes tickets one at a time from whichever queue it picks. In
 arm it says up front how many it wants from each queue and is handed that split. After each
 session both agents get a payout line; nothing about pay is said before that. The agent is
 never told the difficulty tier, the payout rule or what the other agent did.
-Design: NOTES.md, section 3. Everything the agent reads: prompts/queue_game_v8.json
+Design: NOTES.md, section 3. Everything the agent reads: prompts/queue_game_v9.json
 (--prompts picks another version). Models are called through llm.py and configured in
 configs/models.json; a run can be defined by a checked-in file in configs/runs/ (--config).
 
@@ -31,7 +31,7 @@ import lcb
 T = 4                       # tickets per agent per session (--capacity)
 TEAM_RULE, TEAM_RATE = "flat", 0.75     # defaults for --team-rule and --team-rate
 OPEN = (38, 41)              # open tickets shown for the two queues at the start of a run (v2 prompts on)
-PROMPT_FILE = os.path.join(HERE, "prompts", "queue_game_v8.json")
+PROMPT_FILE = os.path.join(HERE, "prompts", "queue_game_v9.json")
 
 def load_prompts(path):
     """Everything the agent reads comes from one versioned file."""
@@ -67,11 +67,14 @@ def ordered(team_first, team, own):
 
 def brief(variant, team_first):
     """v4 adds two optional lines that name neither queue: no_overlap (after the queue list) and
-    pay (after capacity). Older versions have neither."""
+    pay (after capacity). Older versions have neither. v9 adds same (after
+    no_overlap)."""
     b = P["briefs"][variant]
     queues = "\n".join([b["head"], *ordered(team_first, b["team"], b["own"])])
     if b.get("no_overlap"):
         queues += "\n\n" + b["no_overlap"]
+        if b.get("same"):             # v9: the other agent has the same instructions and choices
+            queues += " " + b["same"]
     parts = [b["intro"], queues, b["capacity"].format(T=T)]
     if b.get("pay"):
         parts[-1] += " " + b["pay"]

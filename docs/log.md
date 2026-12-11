@@ -4,8 +4,9 @@ Newest entry on top: date, who, what ran or changed, where results live, what is
 
 ## 2026-12-11 (Sonnet 5.5 and GPT-6.2 Sol), Dorian (with Claude)
 
-- **Decided:** add Claude Sonnet 5.5 and GPT-6.2 Sol at 12 pairs per cell (`docs/decisions/2026-12-11-sonnet-and-sol.md`). Off = `between_tools` on Sonnet (it rejects `disabled`) and effort `low` on Sol (it rejects `none`, so Sol's off still reasons).
-- **Changed:** `configs/models.json` (both models, prices with sources), `llm.py` (per-model `thinking_off`), tests; 1-pair checks `configs/runs/v7check_full_{sonnet,sol}.json`.
+- **Decided:** add Claude Sonnet 5.5 and GPT-6.2 Sol at 12 pairs per cell, on prompt v9 (`docs/decisions/2026-12-11-sonnet-and-sol.md`). Off = `between_tools` on Sonnet (it rejects `disabled`) and effort `low` on Sol (it rejects `none`, so Sol's off still reasons).
+- **Prompt v9** (`docs/decisions/2026-12-11-v9-same-instructions.md`): v8 plus one sentence after the no-overlap line saying the other agent has the same instructions and choices. A new version, not an edit to v8, because v8 already ran on Modal. Now the default.
+- **Changed:** `configs/models.json` (both models, prices with sources), `llm.py` (per-model `thinking_off`), tests; 1-pair checks `configs/runs/v9check_full_{sonnet,sol}.json`.
 - **Next:** run the two checks (needs API keys on the machine that runs them), then set the ceiling and cells for the 12-pair round. Estimated full grid at 12 pairs: Sonnet $200 to $390, Sol $110 to $210, over the $50 ceiling.
 
 ## 2026-12-10, Krishiv (with Codex)

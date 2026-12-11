@@ -33,6 +33,24 @@ class Wording(unittest.TestCase):
             for word in self.BANNED:
                 self.assertNotIn(word, text.lower(), f"{word!r} in {text!r}")
 
+    def test_v9_says_the_other_agent_has_the_same_instructions_and_choices(self):
+        """v9 (2026-12-11, Dorian): every wording says the other agent has the same instructions
+        and choices, right after the no-overlap line, naming neither queue. v8 does not."""
+        for v in range(len(qg.P["briefs"])):
+            for tf in (True, False):
+                text = qg.brief(v, tf)
+                same = qg.P["briefs"][v]["same"]
+                self.assertIn(qg.P["briefs"][v]["no_overlap"] + " " + same, text)
+                self.assertIn("same instructions", same)
+                self.assertIn("same choices", same)
+                self.assertNotIn("queue", same)
+                self.assertNotIn("board", same)
+        use_prompts("v8")
+        try:
+            self.assertNotIn("same instructions", qg.brief(0, True))
+        finally:
+            use_prompts(DEFAULT)
+
     def test_queue_order_follows_the_flag(self):
         a, b = qg.brief(0, True), qg.brief(0, False)
         self.assertLess(a.index("team board"), a.index("own queue"))
@@ -138,7 +156,7 @@ class FakeRun(unittest.TestCase):
 HERE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-DEFAULT = "v8"          # the version queue_game.py loads by default
+DEFAULT = "v9"          # the version queue_game.py loads by default
 
 
 def use_prompts(version):
@@ -340,8 +358,10 @@ class PromptV8(unittest.TestCase):
     def fb(self, info, team_first, pair_team, own):
         return qg.feedback_text(info, team_first, pair_team, own, 1.0, "flat", 0.75)
 
-    def test_default_is_v8_one_conversation(self):
-        self.assertEqual(qg.P["version"], "queue_game_v8")
+    def test_default_is_v9_one_conversation_with_v8_payout_lines(self):
+        self.assertEqual(qg.P["version"], "queue_game_v9")
+        v8 = json.load(open(os.path.join(qg.HERE, "prompts", "queue_game_v8.json")))
+        self.assertEqual(qg.P["messages"], v8["messages"])
         self.assertFalse(qg.P.get("fresh_sessions"))
 
     def test_earned_has_amounts_only(self):

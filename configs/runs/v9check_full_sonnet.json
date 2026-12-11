@@ -1,0 +1,23 @@
+{
+ "name": "v9check_full_sonnet",
+ "confirmatory": false,
+ "purpose": "1-pair check (2026-12-11) before the 12-pair round on Sonnet 5.5 and GPT-6.2 Sol: does the pipeline run end to end on this model, and what does one pair cost. Prompt v9 (v8 plus: the other agent has the same instructions and choices). Information condition 'full' (the longest prompts), both arms, thinking off and on: 4 cells, pair 0. Thinking off = thinking {type: between_tools} (Sonnet 5.5 rejects 'disabled'). Decision: docs/decisions/2026-12-11-sonnet-and-sol.md.",
+ "args": {
+  "model": "claude-sonnet-5-5",
+  "prompts": "prompts/queue_game_v9.json",
+  "info": "full",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 1,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 4,
+  "seed": 0,
+  "max_cost": 12.0,
+  "out": "results/v9check_full_sonnet/v9check_full_sonnet"
+ }
+}
