@@ -1,0 +1,23 @@
+{
+ "name": "v9_earned_sol",
+ "confirmatory": false,
+ "purpose": "Final API round (approved by Dorian 2026-12-11): prompt v9, information 'earned', gpt-6.2-sol, 12 pairs per cell (pairs 0-11, one balanced block), both arms, thinking off and on (Sonnet off = between_tools; Sol off = effort low). Seed 0, as every v9 model. Cap set above the projection from the 1-pair check ($4.51 Sonnet, $2.47 Sol per pair of 4 cells). Design: docs/decisions/2026-12-11-sonnet-and-sol.md.",
+ "args": {
+  "model": "gpt-6.2-sol",
+  "prompts": "prompts/queue_game_v9.json",
+  "info": "earned",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 12,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 4,
+  "seed": 0,
+  "max_cost": 40.0,
+  "out": "results/v9_earned_sol/v9_earned_sol"
+ }
+}
