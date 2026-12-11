@@ -213,7 +213,8 @@ def max_tokens(thinking, big):
 def anthropic_body(s, system, msgs, tools, thinking, schema, big):
     body = {"model": s["api_id"], "system": system, "messages": msgs, "tools": tools,
             "cache_control": {"type": "ephemeral"}, "max_tokens": max_tokens(thinking, big),
-            "thinking": {"type": "adaptive", "display": "summarized"} if thinking else {"type": "disabled"},
+            "thinking": ({"type": "adaptive", "display": "summarized"} if thinking
+                         else s.get("thinking_off") or {"type": "disabled"}),
             "output_config": {"effort": s.get("effort", "medium")}}
     if schema:
         body["tool_choice"] = {"type": "none"}
@@ -553,5 +554,5 @@ def check_ready(model):
                     slurm_node=os.environ.get("SLURMD_NODENAME"), key_source="none needed")
     api_key(s["provider"])
     return dict(provider=s["provider"], api_id=s["api_id"], price_per_mtok=s["price_per_mtok"],
-                thinking_map=s.get("reasoning") or {"off": "disabled", "on": "adaptive, summarized"},
+                thinking_map=s.get("reasoning") or {"off": s.get("thinking_off") or "disabled", "on": "adaptive, summarized"},
                 effort=s.get("effort"), key_source=key_source(s["provider"]))

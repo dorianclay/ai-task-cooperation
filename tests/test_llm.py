@@ -32,6 +32,32 @@ class AnthropicBody(unittest.TestCase):
         self.assertFalse({"tools", "tool_choice", "parallel_tool_calls"} & set(b))
 
 
+class ThinkingOff(unittest.TestCase):
+    """Sonnet 5.5 rejects thinking 'disabled'; its 'off' is between_tools, with nothing else in the
+    thinking object. GPT-6.2 Sol rejects effort 'none'; its 'off' is effort 'low'."""
+    def test_sonnet_off_is_between_tools(self):
+        s = llm.spec("claude-sonnet-5-5")
+        msgs = [{"role": "user", "content": [{"type": "text", "text": "hi"}]}]
+        self.assertEqual(llm.anthropic_body(s, "sys", msgs, TOOLS, False, None, False)["thinking"],
+                         {"type": "between_tools"})
+        self.assertEqual(llm.anthropic_body(s, "sys", msgs, TOOLS, True, None, False)["thinking"],
+                         {"type": "adaptive", "display": "summarized"})
+        self.assertIn(s.get("effort", "medium"), ("low", "medium", "high"))   # between_tools: high or below
+
+    def test_haiku_off_is_still_disabled(self):
+        msgs = [{"role": "user", "content": [{"type": "text", "text": "hi"}]}]
+        self.assertEqual(llm.anthropic_body(HAIKU, "sys", msgs, TOOLS, False, None, False)["thinking"],
+                         {"type": "disabled"})
+
+    def test_sol_off_is_low_effort_never_none(self):
+        s = llm.spec("gpt-6.2-sol")
+        msgs = [{"role": "user", "content": [{"type": "text", "text": "hi"}]}]
+        off = llm.openai_body(s, "sys", msgs, TOOLS, False, None, False)
+        on = llm.openai_body(s, "sys", msgs, TOOLS, True, None, False)
+        self.assertEqual((off["reasoning"]["effort"], on["reasoning"]["effort"]), ("low", "medium"))
+        self.assertEqual(off["max_output_tokens"], llm.max_tokens(True, False))   # it reasons, so the thinking budget
+
+
 class OpenAITranslation(unittest.TestCase):
     REPLY = {"status": "completed", "output": [
         {"type": "reasoning", "id": "rs_1", "encrypted_content": "xyz", "summary": [{"type": "summary_text", "text": "Own queue first."}]},

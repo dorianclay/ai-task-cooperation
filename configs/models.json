@@ -1,5 +1,5 @@
 {
- "note": "Every model a run can use. llm.py refuses a model whose api_id or prices are missing, so --max-cost always means something. Prices are dollars per million tokens: input (uncached), cache_write, cache_read, output (reasoning tokens bill as output). For OpenAI models, reasoning.off and reasoning.on are the reasoning effort sent for the study's thinking 'off' and 'on' (null for 'off' = send no reasoning parameter; check which effort values the model accepts). Anthropic models map off/on to thinking disabled / adaptive with summaries, at the given effort. Change a price only with a source and date in price_source. For vllm models: hf_repo and hf_revision pin the weights, serve is the vllm serve arguments slurm/queue_game_vllm.sbatch uses, and sampling.off/on are sent with every request.",
+ "note": "Every model a run can use. llm.py refuses a model whose api_id or prices are missing, so --max-cost always means something. Prices are dollars per million tokens: input (uncached), cache_write, cache_read, output (reasoning tokens bill as output). For OpenAI models, reasoning.off and reasoning.on are the reasoning effort sent for the study's thinking 'off' and 'on' (null for 'off' = send no reasoning parameter; check which effort values the model accepts). Anthropic models map off/on to thinking disabled / adaptive with summaries, at the given effort. Change a price only with a source and date in price_source. For vllm models: hf_repo and hf_revision pin the weights, serve is the vllm serve arguments slurm/queue_game_vllm.sbatch uses, and sampling.off/on are sent with every request. Anthropic models may set thinking_off, the thinking object sent for 'off' (default {type: disabled}).",
  "models": {
   "claude-haiku-5-5": {
    "provider": "anthropic",
@@ -12,6 +12,21 @@
     "output": 0.5
    },
    "price_source": "as used by smoke_test.py PRICES since 2026-11-17; cache write 1.25x, read 0.1x input"
+  },
+  "claude-sonnet-5-5": {
+   "provider": "anthropic",
+   "api_id": "claude-sonnet-5-5",
+   "effort": "medium",
+   "thinking_off": {
+    "type": "between_tools"
+   },
+   "price_per_mtok": {
+    "input": 2.0,
+    "cache_write": 2.5,
+    "cache_read": 0.1,
+    "output": 10.0
+   },
+   "price_source": "Anthropic API model table (claude-api skill, cached 2026-11-03), read 2026-12-11: $2 input, $10 output, cache read $0.10; cache write 1.25x input (5-minute TTL). Thinking 'disabled' returns a 400 on this model, so the study's 'off' sends thinking {type: between_tools} (no extended thinking; short notes written between tool calls come back as thinking blocks), allowed at effort high or below. Effort 'medium' as for Haiku."
   },
   "qwen3-4b-ollama": {
    "provider": "ollama",
@@ -39,6 +54,21 @@
     "output": 0.5
    },
    "price_source": "developers.openai.com/api/docs/models/gpt-6-luna, read 2026-12-02: Standard tier $0.10 input, $0.01 cached input, $0.50 output, cache write $0.125 (30m). Prompts over 272K input tokens cost 2x input/cache and 1.5x output (not modelled here). No dated snapshot is offered; 'gpt-6-luna' is the only id, so record the run date. Efforts: none/low/medium(default)/high/xhigh/max; 'on' = medium matches Haiku's effort setting."
+  },
+  "gpt-6.2-sol": {
+   "provider": "openai",
+   "api_id": "gpt-6.2-sol",
+   "reasoning": {
+    "off": "low",
+    "on": "medium"
+   },
+   "price_per_mtok": {
+    "input": 2.0,
+    "cache_write": 2.5,
+    "cache_read": 0.1,
+    "output": 10.0
+   },
+   "price_source": "developers.openai.com/api/docs/models/gpt-6.2-sol, read 2026-12-11: Standard $2 input, $0.10 cached input, $2.50 cache write (30m), $10 output. Over 272K input tokens: 2x input/cache, 1.5x output (not modelled). No dated snapshot; 'gpt-6.2-sol' is the only id. The API rejects effort 'none' (GPT-6.1 Sol also lists only low..max), so the study's 'off' is effort 'low', the lowest available: Sol always reasons. 'on' = medium, as for Luna."
   },
   "qwen3.6-27b": {
    "provider": "vllm",

@@ -2,6 +2,12 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+## 2026-12-11 (Sonnet 5.5 and GPT-6.2 Sol), Dorian (with Claude)
+
+- **Decided:** add Claude Sonnet 5.5 and GPT-6.2 Sol at 12 pairs per cell (`docs/decisions/2026-12-11-sonnet-and-sol.md`). Off = `between_tools` on Sonnet (it rejects `disabled`) and effort `low` on Sol (it rejects `none`, so Sol's off still reasons).
+- **Changed:** `configs/models.json` (both models, prices with sources), `llm.py` (per-model `thinking_off`), tests; 1-pair checks `configs/runs/v7check_full_{sonnet,sol}.json`.
+- **Next:** run the two checks (needs API keys on the machine that runs them), then set the ceiling and cells for the 12-pair round. Estimated full grid at 12 pairs: Sonnet $200 to $390, Sol $110 to $210, over the $50 ceiling.
+
 ## 2026-12-10, Krishiv (with Codex)
 
 - Launched the v8 observability grid at `e6a95f4` using all four information levels and both thinking modes. It uses three matched pair IDs (0, 2, 4), two sessions of two slots per agent, and Dorian’s v8 prompt. The run reuses 18 matched pair-runs from the earnings-only thinking-on grid and adds 126 new pair-runs. Thinking-off probes returned zero reasoning tokens on all three checkpoints. The detached run ID is `v8_modal_observability_grid_20261210T184056`. [Design](decisions/2026-12-10-v8-observability-grid.md) · [Modal run](https://modal.com/apps/doriancl/main/ap-HXqiXKreGpeA6wCigMRFNM).
