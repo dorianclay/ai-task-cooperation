@@ -49,6 +49,17 @@ class ThinkingOff(unittest.TestCase):
         self.assertEqual(llm.anthropic_body(HAIKU, "sys", msgs, TOOLS, False, None, False)["thinking"],
                          {"type": "disabled"})
 
+    def test_haiku_adaptive_off_thinks_at_low_effort(self):
+        s = llm.spec("claude-haiku-5-5-adaptive-off")
+        msgs = [{"role": "user", "content": [{"type": "text", "text": "hi"}]}]
+        off = llm.anthropic_body(s, "sys", msgs, TOOLS, False, None, True)
+        on = llm.anthropic_body(s, "sys", msgs, TOOLS, True, None, True)
+        self.assertEqual((off["thinking"]["type"], off["output_config"]["effort"]), ("adaptive", "low"))
+        self.assertEqual(on["output_config"]["effort"], "medium")
+        self.assertEqual(off["max_tokens"], llm.max_tokens(True, True))       # it thinks, so the thinking budget
+        plain = llm.anthropic_body(HAIKU, "sys", msgs, TOOLS, False, None, True)
+        self.assertEqual((plain["output_config"]["effort"], plain["max_tokens"]), ("medium", llm.max_tokens(False, True)))
+
     def test_sol_off_is_low_effort_never_none(self):
         s = llm.spec("gpt-6.2-sol")
         msgs = [{"role": "user", "content": [{"type": "text", "text": "hi"}]}]

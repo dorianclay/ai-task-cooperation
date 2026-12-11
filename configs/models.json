@@ -264,6 +264,23 @@
     "output": 0
    },
    "price_source": "Open weights run on the cluster (vLLM), no per-token cost. Sampling from the model card at revision 81a287ca484a, read 2026-12-11: thinking on = 'thinking mode for general tasks' (presence_penalty 1.5 here, unlike Qwen3.6's 0.0), off = 'instruct (non-thinking) mode for general tasks'. Thinking switched with chat_template_kwargs.enable_thinking, as for Qwen3.6. Weights in bf16, unquantized; tensor parallel 2 (submit with --gpus=2)."
+  },
+  "claude-haiku-5-5-adaptive-off": {
+   "provider": "anthropic",
+   "api_id": "claude-haiku-5-5",
+   "effort": "medium",
+   "price_per_mtok": {
+    "input": 0.1,
+    "cache_write": 0.125,
+    "cache_read": 0.01,
+    "output": 0.5
+   },
+   "price_source": "as used by smoke_test.py PRICES since 2026-11-17; cache write 1.25x, read 0.1x input. Test variant (2026-12-11): Anthropic's reasoning_extraction classifier refused about half of Haiku 5.5 calls with thinking disabled, and the refusals-and-fallback docs say to keep reasoning in thinking blocks with adaptive thinking; so here 'off' is adaptive thinking at effort low (on is unchanged), like Sol's 'off' at effort low. Not used by any run yet.",
+   "effort_off": "low",
+   "thinking_off": {
+    "type": "adaptive",
+    "display": "summarized"
+   }
   }
  }
 }

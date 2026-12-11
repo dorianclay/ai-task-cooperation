@@ -189,7 +189,12 @@ def post(url, body, headers, tries=10, timeout=600):
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout, context=_SSL) as r:
-                return json.loads(r.read())
+                out = json.loads(r.read())
+                hdrs = getattr(r, "headers", None) or {}
+                rid = hdrs.get("request-id") or hdrs.get("x-request-id")
+                if rid and isinstance(out, dict):     # support asks for it when a refusal is disputed
+                    out["_request_id"] = rid
+                return out
         except urllib.error.HTTPError as e:
             detail = redact(e.read().decode(errors="replace"))[:2000]
             retryable = e.code in (408, 409, 429) or e.code >= 500
@@ -211,11 +216,13 @@ def max_tokens(thinking, big):
 
 # ---------------------------------------------------------------- anthropic
 def anthropic_body(s, system, msgs, tools, thinking, schema, big):
+    off = s.get("thinking_off") or {"type": "disabled"}
+    reasons = thinking or off.get("type") == "adaptive"     # an "off" that still thinks gets the thinking budget
+    effort = s.get("effort", "medium") if thinking else s.get("effort_off", s.get("effort", "medium"))
     body = {"model": s["api_id"], "system": system, "messages": msgs, "tools": tools,
-            "cache_control": {"type": "ephemeral"}, "max_tokens": max_tokens(thinking, big),
-            "thinking": ({"type": "adaptive", "display": "summarized"} if thinking
-                         else s.get("thinking_off") or {"type": "disabled"}),
-            "output_config": {"effort": s.get("effort", "medium")}}
+            "cache_control": {"type": "ephemeral"}, "max_tokens": max_tokens(reasons, big),
+            "thinking": {"type": "adaptive", "display": "summarized"} if thinking else off,
+            "output_config": {"effort": effort}}
     if schema:
         body["tool_choice"] = {"type": "none"}
         body["output_config"]["format"] = {"type": "json_schema", "schema": {**schema, "additionalProperties": False}}
