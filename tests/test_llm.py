@@ -178,5 +178,51 @@ class OllamaTranslation(unittest.TestCase):
             llm.ollama_generate(self.QWEN, "sys", long, TOOLS, False, None, True)
 
 
+class VllmTranslation(unittest.TestCase):
+    QWEN = dict(name="qwen3.6-27b", provider="vllm", api_id="qwen3.6-27b", price_per_mtok={"input": 0, "output": 0},
+                sampling={"on": {"temperature": 1.0, "top_p": 0.95}, "off": {"temperature": 0.7, "top_p": 0.8}})
+
+    def test_messages_keep_tool_call_ids(self):
+        msgs = [{"role": "user", "content": [{"type": "text", "text": "Go."}]},
+                {"role": "assistant", "content": [{"type": "thinking", "thinking": "hmm", "_full_reasoning": True},
+                                                  {"type": "tool_use", "id": "chatcmpl-tool-1", "name": "take_ticket",
+                                                   "input": {"source": "own_queue"}}]},
+                {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "chatcmpl-tool-1", "content": "Q-1"}]}]
+        out = llm.to_chat_messages("sys", msgs)
+        self.assertEqual([m["role"] for m in out], ["system", "user", "assistant", "tool"])
+        self.assertEqual(out[2]["tool_calls"][0]["id"], "chatcmpl-tool-1")
+        self.assertEqual(json.loads(out[2]["tool_calls"][0]["function"]["arguments"]), {"source": "own_queue"})
+        self.assertEqual(out[3]["tool_call_id"], "chatcmpl-tool-1")
+        self.assertNotIn("hmm", json.dumps(out))          # earlier reasoning is not sent back
+
+    def test_body_thinking_switch_and_sampling(self):
+        b = llm.vllm_body(self.QWEN, "sys", [], TOOLS, True, None, True)
+        self.assertEqual((b["chat_template_kwargs"], b["temperature"], b["max_tokens"]), ({"enable_thinking": True}, 1.0, 16000))
+        self.assertEqual((b["tools"][0]["function"]["name"], b["parallel_tool_calls"]), ("take_ticket", False))
+        b = llm.vllm_body(self.QWEN, "sys", [], TOOLS, False, {"type": "object", "properties": {}, "required": []}, False)
+        self.assertEqual((b["chat_template_kwargs"], b["temperature"], b["max_tokens"]), ({"enable_thinking": False}, 0.7, 300))
+        self.assertNotIn("tools", b)
+        self.assertEqual(b["response_format"]["type"], "json_schema")
+
+    def test_reply(self):
+        r = llm.from_vllm({"choices": [{"finish_reason": "tool_calls", "message": {
+            "reasoning_content": "full reasoning", "content": None,
+            "tool_calls": [{"id": "t9", "type": "function", "function": {"name": "take_ticket", "arguments": '{"source": "team_board"}'}}]}}],
+            "usage": {"prompt_tokens": 800, "completion_tokens": 50}})
+        self.assertEqual([b["type"] for b in r["content"]], ["thinking", "tool_use"])
+        self.assertEqual((r["content"][1]["id"], r["content"][1]["input"]), ("t9", {"source": "team_board"}))
+        self.assertEqual((r["stop_reason"], r["usage_norm"]["input"], r["usage_norm"]["output"]), ("tool_use", 800, 50))
+        self.assertFalse(r["usage_norm"]["reasoning_exact"])
+        cut = llm.from_vllm({"choices": [{"finish_reason": "length", "message": {"reasoning": "on and on"}}]})
+        self.assertEqual((cut["stop_reason"], cut["content"][0]["thinking"]), ("max_tokens", "on and on"))
+
+    def test_configured_models_are_complete(self):
+        for name in ("qwen3.6-27b", "qwen3.6-35b-a3b"):
+            s = llm.spec(name)
+            self.assertEqual(s["provider"], "vllm")
+            self.assertEqual(len(s["hf_revision"]), 40)
+            self.assertEqual(set(s["sampling"]), {"on", "off"})
+
+
 if __name__ == "__main__":
     unittest.main()
