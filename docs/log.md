@@ -3,6 +3,12 @@
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
 
+## 2026-12-11 (Qwen3.6 v7 charts), Dorian (with Claude)
+
+- **Changed:** `notebooks/presentation_charts.ipynb` takes `SET = "api"` (Luna + Haiku, `figures/presentation/`, the default) or `"qwen36"` (Qwen3.6-35B-A3B and Qwen3.6-27B, `figures/qwen36/`); the environment variables `CHART_SET` and `CHART_METRIC` override the settings for headless runs. The default set regenerates the committed reward-vs-rate, team and session charts unchanged.
+- **Figures:** `figures/qwen36/`: per-condition and all-conditions team, reward and reward-vs-rate charts, `team_by_session.png`, and `all_conditions_team_4models.png` (all four models). 6 complete pairs in every cell for both Qwen models. Exploratory.
+- **Note:** the committed `figures/presentation/*_reward.png` predate the current notebook (arm label "chat only", less headroom); the numbers are the same. Left as they are.
+
 ## 2026-12-11 (Qwen3.6-27B v7 results), Dorian (with Claude)
 
 - **Ran:** Qwen3.6-27B, all 4 v7 run files complete (24 of 24 pair-runs each; jobs 2439, 2440, 2446, 2447 on `phil`, requeued once on 12-10 and resumed, finished 23:41 to 00:27 UTC), `results/v7_<info>_qwen27/` (call logs gzipped). Code at 22c11ff (the earned run records 649627f, a log-only commit after it).
