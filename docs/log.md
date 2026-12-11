@@ -10,6 +10,13 @@ Newest entry on top: date, who, what ran or changed, where results live, what is
 - Froze the six-cell v8 Modal grid at `cc5f536`. Qwen3-8B, Qwen3-30B-A3B and Inkling 2 Mini each play 12 matched Stated and Done pairs, with two sessions of two slots per agent. The 576 slots use medium tickets with seed 1 and earned payout feedback. Keep 4,096 reasoning tokens and 8,192 completion tokens with automatic tool choice. A detached coordinator launched six B200 shards and checkpoints each terminal pair and any infrastructure retry. The run ID is `v8_modal_full_grid_20261210T015236`. [Modal run](https://modal.com/apps/doriancl/main/ap-9LuImE6XHiX7ga6BLVF4Ok).
 - All 72 pair-runs and 576 slots finished without shard errors or retries. Stated → Done graded submissions and solves, out of 96 slots per arm, were 92→88 and 40→40 for Qwen3-8B, 96→95 and 45→42 for Qwen3-30B-A3B, and 94→95 and 55→63 for Inkling. Pickup failures were 0→7, 0→1 and 0→0. All 1,620 replies honored both caps. Inkling's Stated arm had seven graded calls with a mismatched ticket ID. They all failed, leaving 87 submissions with the correct ID and all 55 solves. `results/v8_modal_full_grid_20261210T015236/comparison.json` includes the audit and matched-pair estimates.
 
+## 2026-12-10, Dorian (with Claude)
+
+- **Coded:** Dorian open-coded sample A (40 units) and froze `prompts/m5_codebook_v2.json` (17 codes), then coded sample B (80). Partway through B, two codes were added as new versions: `m5_codebook_v3` (+ convenience) and `m5_codebook_v4` (+ debugging, not primary). Each revision flagged every unit already coded, in A and B, and all were rechecked before the LLM stage.
+- **Built:** codebook revision after the freeze (`revise` event and `mh.revise`, "Add code (new version)" in the app, a "codes are right" action for flagged units); the page now opens sample B once A is reconciled (it stayed on A before). LLM resume and the report count only codes made with the current codebook version; the report leaves out B units not yet rechecked. 75 tests pass.
+- **Ran:** cross-model LLM coding of all 1487 codable units with v4 and the 40 A units as examples: no errors, $1.30 (an earlier v2 run, superseded, cost $1.22). Report: `results/m5_v7/m5_v7_report_cross.md`. On B: pooled Krippendorff's alpha 0.76; primary reason kappa 0.66 [0.55, 0.77], accuracy 0.75; payouts kappa 0.95; completion, tradeoffs and no_strategy below 0.3; five codes too rare in B to judge.
+- **Next:** the LLM's prevalence for the reliable codes (payouts, alternated, debugging, insufficient_info) across all units; tighten or merge the weak codes and check them on a fresh sample, not B.
+
 ## 2026-12-09, Krishiv (with Codex)
 
 - Completed the paired v8 Modal pilot on Qwen3-8B, Qwen3-30B-A3B and Inkling 2 Mini. Each model ran matched pairs 0 and 10 in Stated and Done, with two sessions of two medium LiveCodeBench slots per agent and `earned` feedback. All 12 pair-runs completed. The run used auto tool choice, 4,096 reasoning tokens and 8,192 total completion tokens per reply. The original connection dropped during the MoE run, which finished as a detached retry with the same design. [Initial Modal run](https://modal.com/apps/doriancl/main/ap-zoc3HyLiBpOaKj5E0kOtRJ) · [MoE retry](https://modal.com/apps/doriancl/main/ap-CR7OjN4Jn83XnSq6X1FHhq).
@@ -27,6 +34,13 @@ Newest entry on top: date, who, what ran or changed, where results live, what is
 - Ran the v8 smoke test on `doriancl/main` with one L4. Dense Qwen3 4B, medium tickets, `earned` feedback, thinking off, one matched pair per arm and two sessions of four slots per agent. [Modal run](https://modal.com/apps/doriancl/main/ap-E1zn9u8cz92R2NnkX9aKuq).
 - Both pairs finished, all 32 slots produced submissions and two tickets closed, one per arm. Both closes occurred in session 2. All four conversations received the zero-earnings feedback before session 2, and all 12 end-of-run probe replies parsed. Local `sandbox-exec` replay agreed with all 32 Modal grades.
 - Raw calls, session records, model digest and run metadata are in `results/v8_modal_smoke_qwen3_20261209T123105/`. The run used `configs/runs/v8_modal_smoke_qwen3.json`. Rerun with `modal run --profile doriancl --env main modal_v8_smoke.py`.
+
+## 2026-12-07, Dorian (with Claude)
+
+- **Built:** `tools/coding_app.py` + `tools/coding_app.html` (local coding app) and `m5_human.py` (sampling, append-only event log replayed to state, codebook freeze, few-shot selection from sample A only, LLM coding through `llm.py`, agreement report: per-code kappa with bootstrap CI, PABAK, precision/recall/F1, primary-reason kappa and confusion matrix, Krippendorff's alpha, prevalence by model x arm (x info)). `m5_code.build_units` now records the info condition, accepts a split accepted after a retry, and can include the text of failed attempts before a choice (`include_retries`, off by default: the v4 units are unchanged). Tests: `tests/test_m5_human.py`.
+- **Initialised:** `results/m5_v7/` (seed 0): 3983 units from the 8 v7 runs, 1487 codable, 2496 with no text; sample A 40, sample B 80, disjoint, every one of the 32 model x arm x thinking x info cells in both. No human codes yet; no paid calls made.
+- **Next:** Dorian open-codes A in the app and freezes `m5_codebook_v2`; codes B; then the paid LLM stage (`--llm-code --coder cross --max-cost 3`, estimated $0.20 with caching, $1.25 without) needs a go-ahead.
+
 
 ## 2026-12-07, Dorian (with Claude)
 

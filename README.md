@@ -146,6 +146,10 @@ Useful options: `--model`, `--arms stated,done`, `--thinking off,on`, `--session
 
 Open `tools/transcript_viewer.html` in a browser (double-click it; no server, works offline). Drop `<run>_calls.jsonl` and `<run>_sessions.jsonl` from `results/<run>/` onto the page, or use "Open files". Pick a conversation on the left; "Decisions only" shows just the queue choices and end-of-run answers, and the search box finds text in prompts, replies and reasoning. Failed attempts of a pair-run are hidden until you untick "Only complete pair-runs". The files stay on your machine.
 
+### Coding the agents' reasons by hand (M5, v7 runs)
+
+`tools/coding_app.py` is a local web app (127.0.0.1 only, standard library) for human-verified coding: open coding of sample A, freezing the codes into `prompts/m5_codebook_v2.json`, coding the held-out sample B with that codebook, then LLM coding and agreement on B. `uv run python -I tools/coding_app.py --project results/m5_v7/m5_v7` and open the printed link (the project is already initialised; `--init` builds a new one from the 8 `results/v7_*` runs). Stage 3: `--estimate`, then `--llm-code --coder cross --max-cost 3` (paid), then `--report --label cross`. Logic and file layout: `m5_human.py`.
+
 ### The earlier experiment (`pair_game.py`, pilots 1 and 2)
 
 Check that the MBPP+ tickets load and the grader works (free):
