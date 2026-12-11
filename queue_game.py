@@ -862,15 +862,18 @@ def main():
         ap.error("this config is marked confirmatory: commit the code, prompts and config first "
                  "(the run must be reproducible from its git commit)")
     backend = dict(provider="fake") if args.model == "fake" else llm.check_ready(args.model)
-    if backend.get("provider") not in ("fake", "ollama") and not args.max_cost:
+    if backend.get("provider") not in ("fake", "ollama", "vllm") and not args.max_cost:
         ap.error("paid runs need --max-cost (or max_cost in the config)")
+    if args.model != "fake" and lcb.SANDBOX_KIND == "none":
+        ap.error("no working sandbox for the grader on this machine (lcb.py --check says why); "
+                 "model-written code is graded only inside one")
     with open(PROMPT_FILE, "rb") as f:
         prompt_sha = hashlib.sha256(f.read()).hexdigest()
     run = dict(run_id=os.path.basename(args.out) + "-" + datetime.datetime.now().strftime("%Y%m%dT%H%M%S"),
                date=datetime.datetime.now().isoformat(timespec="seconds"), git_commit=head, git_dirty=dirty,
                args=vars(args), T=T, prompts=P["version"], prompts_sha256=prompt_sha,
                backend=backend.get("provider"), model_spec=backend, config=config, python=platform.python_version(),
-               sandbox="sandbox-exec" if lcb.SANDBOX else "none",
+               sandbox=lcb.SANDBOX_KIND,
                tickets={t: len(lcb.load(t)) for t in lcb.TIERS})
     attempt = run["run_id"] if args.resume else None
     if args.resume:          # the first attempt's _run.json stays; each resume adds its own

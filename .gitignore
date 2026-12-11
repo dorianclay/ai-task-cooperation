@@ -227,3 +227,7 @@ __marimo__/
 
 # LiveCodeBench data is large and downloaded separately (see README.md)
 data/livecodebench/
+
+# Slurm and vLLM job logs
+logs/
+.sandbox_probe_*
