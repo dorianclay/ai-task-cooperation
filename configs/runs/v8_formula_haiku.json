@@ -1,0 +1,23 @@
+{
+ "name": "v8_formula_haiku",
+ "confirmatory": false,
+ "purpose": "Prompt v8 on the closed models, to compare with v9 (requested by Dorian 2026-12-11): information 'formula', claude-haiku-5-5-adaptive-off, 36 pairs per cell, both arms, thinking off and on, seed 0 and every other setting as v9_formula_haiku, except that thinking 'off' is adaptive thinking at effort low (Dorian's choice: disabled thinking draws reasoning_extraction refusals on about half of Haiku's calls since 12-11; see the model entry). Spend is capped on the API side (Dorian); max_cost here is only the backstop the harness requires.",
+ "args": {
+  "model": "claude-haiku-5-5-adaptive-off",
+  "prompts": "prompts/queue_game_v8.json",
+  "info": "formula",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 36,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 6,
+  "seed": 0,
+  "max_cost": 1000.0,
+  "out": "results/v8_formula_haiku/v8_formula_haiku"
+ }
+}

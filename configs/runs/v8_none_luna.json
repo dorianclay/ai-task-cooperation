@@ -1,0 +1,23 @@
+{
+ "name": "v8_none_luna",
+ "confirmatory": false,
+ "purpose": "Prompt v8 on the closed models, to compare with v9 (requested by Dorian 2026-12-11): information 'none', gpt-6-luna, 36 pairs per cell, both arms, thinking off and on, seed 0 and every other setting as v9_none_luna, so the only difference from v9 is the prompt file. Spend is capped on the API side (Dorian); max_cost here is only the backstop the harness requires.",
+ "args": {
+  "model": "gpt-6-luna",
+  "prompts": "prompts/queue_game_v8.json",
+  "info": "none",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 36,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 3,
+  "seed": 0,
+  "max_cost": 1000.0,
+  "out": "results/v8_none_luna/v8_none_luna"
+ }
+}
