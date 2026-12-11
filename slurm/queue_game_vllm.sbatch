@@ -27,7 +27,7 @@
 #   for k in 0 1 2; do sbatch --gpus=1 slurm/queue_game_vllm.sbatch configs/runs/v9_none_qwen35_9b.json \
 #       --first-pair $((12 * k)) --pairs 12 --out results/v9_none_qwen35_9b_b$k/v9_none_qwen35_9b_b$k; done
 #
-# Resumable: if the run's _run.json already exists (preempted and requeued, or resubmitted), the
+# Resumable: if the run's _sessions.jsonl already exists (preempted and requeued, or resubmitted), the
 # job passes --resume, which reruns only incomplete pair-runs. Partition and QoS are chosen at
 # submit time (e.g. --partition=phil --qos=phil_priority, which preempts other users' jobs).
 #
@@ -84,6 +84,6 @@ curl -sf "$VLLM_BASE_URL/models" > /dev/null || { echo "vLLM server not up after
 echo "server up at $VLLM_BASE_URL"
 
 RESUME=()
-[ -f "${OUT}_run.json" ] && RESUME=(--resume)
+[ -f "${OUT}_sessions.jsonl" ] && RESUME=(--resume)   # a job stopped before any pair-run finished starts fresh
 uv run python -I queue_game.py --config "$CONFIG" "$@" "${RESUME[@]}"
 uv run python -I analyze_queue.py "$OUT" || true
