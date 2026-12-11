@@ -23,6 +23,10 @@
 #   sbatch --time=02:00:00 slurm/queue_game_vllm.sbatch configs/runs/v7_none_qwen27.json \
 #       --pairs 1 --sessions 1 --out results/smoke_qwen27/smoke_qwen27
 #
+# A run file split into 12-pair blocks (one job each; 9B needs only 1 GPU):
+#   for k in 0 1 2; do sbatch --gpus=1 slurm/queue_game_vllm.sbatch configs/runs/v9_none_qwen35_9b.json \
+#       --first-pair $((12 * k)) --pairs 12 --out results/v9_none_qwen35_9b_b$k/v9_none_qwen35_9b_b$k; done
+#
 # Resumable: if the run's _run.json already exists (preempted and requeued, or resubmitted), the
 # job passes --resume, which reruns only incomplete pair-runs. Partition and QoS are chosen at
 # submit time (e.g. --partition=phil --qos=phil_priority, which preempts other users' jobs).

@@ -2,6 +2,13 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+
+## 2026-12-11 (Qwen3.5 on v9, prepared), Dorian (with Claude)
+
+- **Decided:** the final cluster round runs prompt v9 on Qwen3.5-9B and Qwen3.5-27B, 36 pairs per cell (`docs/decisions/2026-12-11-qwen35-v9.md`). Qwen3.5-122B dropped. To start after the Sonnet 5.5 and GPT-6.2 Sol checks.
+- **Built:** `--first-pair` in `queue_game.py` (a run file split into 12-pair blocks, one job each; tested to match a single run), both models in `configs/models.json` (pinned revisions, model-card sampling), run files `configs/runs/v9_<info>_qwen35_{9b,27b}.json`. Weights downloading.
+- **Next:** a smoke test per model (cluster jobs, to be approved), then 24 block jobs.
+
 ## 2026-12-11 (Sonnet 5.5 and GPT-6.2 Sol), Dorian (with Claude)
 
 - **Decided:** add Claude Sonnet 5.5 and GPT-6.2 Sol at 12 pairs per cell, on prompt v9 (`docs/decisions/2026-12-11-sonnet-and-sol.md`). Off = `between_tools` on Sonnet (it rejects `disabled`) and effort `low` on Sol (it rejects `none`, so Sol's off still reasons).
