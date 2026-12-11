@@ -1,5 +1,5 @@
 """Run with:  python3 -I -m unittest discover -s tests -v   (from the repo root)"""
-import json, os, sys, random, unittest
+import json, os, sys, random, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import lcb, queue_game as qg
 
@@ -458,3 +458,26 @@ class FakeRunNoData(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FirstPair(unittest.TestCase):
+    """--first-pair splits a run into pair blocks (e.g. three jobs of 12 for 36 pairs). A block must
+    give each pair exactly what a single run gives it: tickets, wording and order depend only on the
+    seed and the pair number."""
+    def run_fake(self, out, *extra):
+        import subprocess
+        subprocess.run([sys.executable, "-I", "queue_game.py", "--model", "fake", "--tiers", "medium",
+                        "--arms", "done", "--thinking", "off", "--sessions", "1", "--workers", "1",
+                        "--out", out, *extra], cwd=HERE_ROOT, check=True, capture_output=True)
+        with open(out + "_sessions.jsonl") as f:
+            rows = [json.loads(l) for l in f]
+        return {(r["pair"], r["agent"]): (r.get("ticket") or r.get("slots"), r["variant"], r["team_first"])
+                for r in rows if r.get("session")}
+
+    def test_a_block_matches_the_same_pairs_of_a_single_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            whole = self.run_fake(os.path.join(d, "whole"), "--pairs", "3")
+            block = self.run_fake(os.path.join(d, "block"), "--first-pair", "1", "--pairs", "2")
+        self.assertEqual({p for p, _ in block}, {1, 2})
+        for k, v in block.items():
+            self.assertEqual(v, whole[k])

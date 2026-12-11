@@ -1,0 +1,22 @@
+{
+ "name": "v9_earned_qwen35_9b",
+ "confirmatory": false,
+ "purpose": "Final cluster round (decided 2026-12-11): prompt v9 (v8 plus: the other agent has the same instructions and choices), information condition 'earned', on qwen3.5-9b (vLLM, bf16, 1 GPU). 36 pairs per cell (docs/decisions/2026-12-10-36-pairs-per-cell.md), run as three blocks of 12 with --first-pair 0/12/24 and --out results/v9_earned_qwen35_9b_b<k>/v9_earned_qwen35_9b_b<k> (slurm/queue_game_vllm.sbatch). Seed 0: pairs 0-5 get the v7 tickets, and every v9 model the same tickets. Run time per block: unknown until the smoke test. Design: docs/decisions/2026-12-11-qwen35-v9.md.",
+ "args": {
+  "model": "qwen3.5-9b",
+  "prompts": "prompts/queue_game_v9.json",
+  "info": "earned",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 36,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 12,
+  "seed": 0,
+  "out": "results/v9_earned_qwen35_9b/v9_earned_qwen35_9b"
+ }
+}

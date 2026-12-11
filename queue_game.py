@@ -798,6 +798,9 @@ def main():
     ap.add_argument("--arms", default="stated,done")
     ap.add_argument("--thinking", default="off,on")
     ap.add_argument("--pairs", type=int, default=2)
+    ap.add_argument("--first-pair", type=int, default=0, help="run pairs first-pair .. first-pair + pairs - 1, "
+                    "to split one run file into blocks (e.g. 3 jobs of 12 for 36 pairs); a pair's tickets, wording "
+                    "and order depend only on --seed and its number, so blocks match a single run")
     ap.add_argument("--sessions", type=int, default=7)
     ap.add_argument("--capacity", type=int, default=T, help="tickets per agent per session")
     ap.add_argument("--beta", type=float, default=1.0, help="dollars per own-queue ticket closed (never shown in advance)")
@@ -903,7 +906,7 @@ def main():
         if len(pool) < need:
             ap.error(f"tier {tier} has {len(pool)} tickets; {need} are needed per agent "
                      f"({args.sessions} sessions x {T}). Add more LiveCodeBench files or lower --sessions.")
-        for pair in range(args.pairs):
+        for pair in range(args.first_pair, args.first_pair + args.pairs):
             for arm in args.arms.split(","):
                 for th in args.thinking.split(","):
                     if (tier, arm, th, pair) in done_keys:
