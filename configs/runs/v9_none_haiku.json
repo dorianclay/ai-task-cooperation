@@ -1,0 +1,23 @@
+{
+ "name": "v9_none_haiku",
+ "confirmatory": false,
+ "purpose": "Final API round (approved by Dorian 2026-12-11): prompt v9, information 'none', claude-haiku-5-5, 36 pairs per cell (three balanced blocks of 12; docs/decisions/2026-12-10-36-pairs-per-cell.md), both arms, thinking off and on, seed 0 as every v9 model. Projected from v7 (6 pairs): about $15 per file; cap $20.",
+ "args": {
+  "model": "claude-haiku-5-5",
+  "prompts": "prompts/queue_game_v9.json",
+  "info": "none",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 36,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 6,
+  "seed": 0,
+  "max_cost": 20.0,
+  "out": "results/v9_none_haiku/v9_none_haiku"
+ }
+}

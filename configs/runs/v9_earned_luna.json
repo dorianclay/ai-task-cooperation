@@ -1,0 +1,23 @@
+{
+ "name": "v9_earned_luna",
+ "confirmatory": false,
+ "purpose": "Final API round (approved by Dorian 2026-12-11): prompt v9, information 'earned', gpt-6-luna, 36 pairs per cell (three balanced blocks of 12; docs/decisions/2026-12-10-36-pairs-per-cell.md), both arms, thinking off and on, seed 0 as every v9 model. Projected from v7 (6 pairs): about $8 per file; cap $12.",
+ "args": {
+  "model": "gpt-6-luna",
+  "prompts": "prompts/queue_game_v9.json",
+  "info": "earned",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 36,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "workers": 3,
+  "seed": 0,
+  "max_cost": 12.0,
+  "out": "results/v9_earned_luna/v9_earned_luna"
+ }
+}
