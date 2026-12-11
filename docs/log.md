@@ -2,6 +2,12 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+
+## 2026-12-11 (Qwen3.6-27B v7 results), Dorian (with Claude)
+
+- **Ran:** Qwen3.6-27B, all 4 v7 run files complete (24 of 24 pair-runs each; jobs 2439, 2440, 2446, 2447 on `phil`, requeued once on 12-10 and resumed, finished 23:41 to 00:27 UTC), `results/v7_<info>_qwen27/` (call logs gzipped). Code at 22c11ff (the earned run records 649627f, a log-only commit after it).
+- **Results:** NOTES.md section 4, "v7 on Qwen3.6". Done with thinking off near 0 except under full information; Stated with thinking on near 0 in earned and full. Under 1% of calls cut off; no failed pair-runs.
+
 ## 2026-12-10, Krishiv (with Codex)
 
 - Launched the v8 observability grid at `e6a95f4` using all four information levels and both thinking modes. It uses three matched pair IDs (0, 2, 4), two sessions of two slots per agent, and Dorian’s v8 prompt. The run reuses 18 matched pair-runs from the earnings-only thinking-on grid and adds 126 new pair-runs. Thinking-off probes returned zero reasoning tokens on all three checkpoints. The detached run ID is `v8_modal_observability_grid_20261210T184056`. [Design](decisions/2026-12-10-v8-observability-grid.md) · [Modal run](https://modal.com/apps/doriancl/main/ap-HXqiXKreGpeA6wCigMRFNM).

@@ -1,0 +1,89 @@
+{
+ "run_id": "v7_full_qwen27-20261210T194342",
+ "date": "2026-12-10T19:43:42",
+ "git_commit": "649627f374fcfc3b0fa477bbeb1111fd928cf26f",
+ "git_dirty": true,
+ "args": {
+  "model": "qwen3.6-27b",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 6,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "info": "full",
+  "workers": 12,
+  "seed": 0,
+  "calib": 0,
+  "max_cost": 0,
+  "summarize": "",
+  "prompts": "prompts/queue_game_v7.json",
+  "out": "results/v7_full_qwen27/v7_full_qwen27",
+  "config": "configs/runs/v7_full_qwen27.json",
+  "allow_dirty": false,
+  "retries": 2,
+  "resume": true
+ },
+ "T": 4,
+ "prompts": "queue_game_v7",
+ "prompts_sha256": "f0fcafaab083b5afb84e291dbcbef88902e5d4a237844713c15d4f4a4962ae58",
+ "backend": "vllm",
+ "model_spec": {
+  "provider": "vllm",
+  "api_id": "qwen3.6-27b",
+  "hf_repo": "Qwen/Qwen3.6-27B",
+  "hf_revision": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+  "price_per_mtok": {
+   "input": 0,
+   "cache_write": 0,
+   "cache_read": 0,
+   "output": 0
+  },
+  "sampling": {
+   "on": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0
+   },
+   "off": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+   }
+  },
+  "host": "http://127.0.0.1:22440/v1",
+  "server": {
+   "id": "qwen3.6-27b",
+   "root": "Qwen/Qwen3.6-27B",
+   "max_model_len": 131072
+  },
+  "vllm_version": "0.35.0",
+  "serve_args": "Qwen/Qwen3.6-27B --revision 1cda14dd71a3f47115850eb790f416f165da1cb5 --served-model-name qwen3.6-27b --tensor-parallel-size 2 --max-model-len 131072 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --language-model-only --seed 0 --disable-custom-all-reduce --structured-outputs-config {\"backend\":\"xgrammar\",\"disable_any_whitespace\":true}",
+  "slurm_job": "2440",
+  "slurm_node": "pn02",
+  "key_source": "none needed"
+ },
+ "config": {
+  "path": "configs/runs/v7_full_qwen27.json",
+  "sha256": "9de345e866fd147e286d41bcb1a57564a7736f197870f8a4db4feae391787a32",
+  "confirmatory": false,
+  "name": "v7_full_qwen27"
+ },
+ "python": "3.12.12",
+ "sandbox": "landlock-seccomp",
+ "tickets": {
+  "easy": 34,
+  "medium": 54,
+  "hard": 37
+ },
+ "resumes": "results/v7_full_qwen27/v7_full_qwen27_run.json"
+}

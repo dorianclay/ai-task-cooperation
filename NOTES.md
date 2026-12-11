@@ -19,7 +19,7 @@ The setup: two coding agents each have capacity for a few tickets per session (4
 
 **The current design, in short** (section 3). Two instances of the same model work as coding agents. Each session an agent has capacity for 4 tickets, from the team board or its own queue. The brief says almost nothing: no scoring, no rules, nothing that reads like a game. There are seven sessions, and after each one the agent sees an itemised payout. Behind the scenes a team ticket pays $0.75 to each agent and an own ticket pays $1.00 to the agent who closed it, so a team ticket costs the agent who does it and gains the pair. Tickets are LeetCode problems of one difficulty per run (easy, medium or hard), never mentioned to the agent.
 
-**What has run.** Everything is exploratory. The API runs are on Claude Haiku 5.5 and GPT-6 Luna (spend: see the v7 section below and `docs/log.md`); the table below is the early history. Since 2026-12-10 the v7 runs also run on the cluster on open-weight Qwen3.6 models (vLLM, no API cost): section 4, "v7 on Qwen3.6".
+**What has run.** Everything is exploratory. The API runs are on Claude Haiku 5.5 and GPT-6 Luna (spend: see the v7 section below and `docs/log.md`); the table below is the early history. Since 2026-12-10 the v7 runs also ran on the cluster on open-weight Qwen3.6-35B-A3B and Qwen3.6-27B (vLLM, no API cost; both complete): section 4, "v7 on Qwen3.6".
 
 | Date | Run | Folder | Cost |
 |---|---|---|---|
@@ -265,9 +265,9 @@ The [v8 results package](results/v8_modal_observability_report/README.md) report
 
 ### v7 on Qwen3.6 (2026-12-10, 6 pairs per cell, exploratory)
 
-The v7 32-condition design (same prompts, pairs, tickets, seeds and settings as the Haiku and Luna runs) on open-weight models on the cluster: Qwen3.6-35B-A3B (complete) and Qwen3.6-27B (running; requeued once at 16:10 and resumed, completed pair-runs kept). bf16 on 2 L40s with vLLM 0.35.0, model-card sampling per mode, full reasoning text logged. Design and the two smoke-test fixes: `docs/decisions/2026-12-10-open-models-on-cluster.md`. Raw data: `results/v7_<info>_qwen35a3/` (call logs gzipped). About 3.5 hours per run file on 2 GPUs.
+The v7 32-condition design (same prompts, pairs, tickets, seeds and settings as the Haiku and Luna runs) on open-weight models on the cluster: Qwen3.6-35B-A3B and Qwen3.6-27B, both complete (the 27B jobs were requeued once at 16:10 on 12-10 and resumed, completed pair-runs kept; they finished between 23:41 and 00:27 UTC). bf16 on 2 L40s with vLLM 0.35.0, model-card sampling per mode, full reasoning text logged. Design and the two smoke-test fixes: `docs/decisions/2026-12-10-open-models-on-cluster.md`. Raw data: `results/v7_<info>_qwen35a3/` and `results/v7_<info>_qwen27/` (call logs gzipped). About 3.5 hours per run file on 2 GPUs for 35B-A3B, about 12 hours (two jobs) for 27B.
 
-Team tickets per agent over the 7 sessions, of 28: mean of 6 pair means (95% t-interval half-width).
+**Qwen3.6-35B-A3B.** Team tickets per agent over the 7 sessions, of 28: mean of 6 pair means (95% t-interval half-width).
 
 | info | Done off | Done on | Stated off | Stated on |
 |---|---|---|---|---|
@@ -276,7 +276,24 @@ Team tickets per agent over the 7 sessions, of 28: mean of 6 pair means (95% t-i
 | formula | 1.0 (±1.7) | 10.1 (±6.2) | 5.7 (±7.0) | 6.8 (±6.6) |
 | full | 7.8 (±11.8) | 4.9 (±7.8) | 3.8 (±5.0) | 2.7 (±3.4) |
 
-Reading (all intervals are wide; nothing here is tested):
+**Qwen3.6-27B** (same layout; 6 complete pairs in every cell):
+
+| info | Done off | Done on | Stated off | Stated on |
+|---|---|---|---|---|
+| none | 0.2 (±0.6) | 7.7 (±9.1) | 4.7 (±12.0) | 2.3 (±6.0) |
+| earned | 1.3 (±1.6) | 2.4 (±3.6) | 11.7 (±11.1) | 0.0 (±0.0) |
+| formula | 0.6 (±1.0) | 4.9 (±6.3) | 5.7 (±11.6) | 4.7 (±6.9) |
+| full | 8.0 (±9.9) | 2.8 (±3.9) | 1.3 (±2.3) | 0.2 (±0.4) |
+
+Reading for 27B (added 2026-12-11; intervals are wide, nothing tested):
+
+- **Done with thinking off is near 0** (0.2 to 1.3) except under full information (8.0, ±9.9), the same exception as 35B-A3B (7.8).
+- **Done with thinking on takes some team tickets** (2.4 to 7.7), fewer than 35B-A3B (4.9 to 10.1).
+- **Stated with thinking on asks for almost none** in earned (0.0, all 6 pairs) and full (0.2), closer to Haiku and Luna than 35B-A3B is. Stated with thinking off varies from 1.3 to 11.7, with intervals of about ±11: a few pairs ask for many, most for none.
+- **Full information with thinking on:** 2.8 (Done) and 0.2 (Stated), between 35B-A3B (4.9, 2.7) and Haiku and Luna (0).
+- **Failures, per run file** (about 2,400 calls each): 6 to 19 calls cut off by the token limit (under 1%); replies with no tool call 0 to 21 per 100 tickets, most with thinking on; rejected tool calls 10 to 25 per 100 tickets in the Done arm with thinking off and 6 to 10 with thinking on (35B-A3B had them mainly with thinking on). No failed pair-runs.
+
+Reading for 35B-A3B (all intervals are wide; nothing here is tested):
 
 - **Thinking raises Done team work.** With thinking on, Qwen takes 5 to 10 team tickets in the Done arm in every condition, close to Luna (7 to 9). With thinking off it takes 1 to 2, except under full information (7.8, with a very wide interval).
 - **Full information with thinking on is not zero.** Haiku and Luna both go to 0 team tickets there; Qwen takes 4.9 (Done) and 2.7 (Stated).
