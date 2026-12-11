@@ -6,7 +6,7 @@ Done arm the agent takes tickets one at a time from whichever queue it picks. In
 arm it says up front how many it wants from each queue and is handed that split. After each
 session both agents get a payout line; nothing about pay is said before that. The agent is
 never told the difficulty tier, the payout rule or what the other agent did.
-Design: NOTES.md, section 3. Everything the agent reads: prompts/queue_game_v7.json
+Design: NOTES.md, section 3. Everything the agent reads: prompts/queue_game_v8.json
 (--prompts picks another version). Models are called through llm.py and configured in
 configs/models.json; a run can be defined by a checked-in file in configs/runs/ (--config).
 
@@ -31,7 +31,7 @@ import lcb
 T = 4                       # tickets per agent per session (--capacity)
 TEAM_RULE, TEAM_RATE = "flat", 0.75     # defaults for --team-rule and --team-rate
 OPEN = (38, 41)              # open tickets shown for the two queues at the start of a run (v2 prompts on)
-PROMPT_FILE = os.path.join(HERE, "prompts", "queue_game_v7.json")
+PROMPT_FILE = os.path.join(HERE, "prompts", "queue_game_v8.json")
 
 def load_prompts(path):
     """Everything the agent reads comes from one versioned file."""
@@ -173,14 +173,33 @@ def full_info_text(team_first, beta, rate):
     """v7 'full': shown once, before the first session's opening."""
     return rule_text(team_first, beta, rate) + "\n\n" + payoff_table(beta, rate)
 
+def paid_lines(team_first, pair_team_closed, own_closed, team_pay, own_pay, counts):
+    """v8: one line per queue that paid this session ('$0.00' lines are left out), in the brief's
+    queue order. counts=False: 'You earned $2.00 from your own queue.'; counts=True: '2 own queue
+    tickets were closed: you earned $2.00.' (team-board counts are tickets closed by either agent)."""
+    def line(q, n, pay):
+        key = f"count_{q}_{'one' if n == 1 else 'many'}" if counts else f"earned_{q}"
+        return M[key].format(n=n, amount=f"{pay:.2f}")
+    team = line("team", pair_team_closed, team_pay) if pair_team_closed else None
+    own = line("own", own_closed, own_pay) if own_closed else None
+    lines = [l for l in ordered(team_first, team, own) if l]
+    if not lines:
+        lines = [M["count_nothing" if counts else "earned_nothing"]]
+    return M["paid"].format(lines="\n".join(lines))
+
 def feedback_text(info, team_first, pair_team_closed, own_closed, beta, rule=TEAM_RULE, rate=TEAM_RATE):
     """What the agent is told when a session closes, by information condition:
     itemised: tickets x rate = amount per queue (prompts v3 to v6); earned and full: the dollar
     amount per queue only (full has had the rule and table before session 1); formula: the dollar
-    amounts and the rule written out; none: 'Session closed.' and nothing else."""
+    amounts and the rule written out; none: 'Session closed.' and nothing else.
+    v8 on (prompts with 'paid'): only queues that paid are listed, as 'you earned'; earned shows
+    amounts only, formula and full show the count of closed tickets with each amount."""
     team_pay, own_pay = payouts(pair_team_closed, own_closed, beta, rule, rate)
     if info == "none":
         return M["session_closed"]
+    if "paid" in M and info in ("earned", "formula", "full"):
+        text = paid_lines(team_first, pair_team_closed, own_closed, team_pay, own_pay, info != "earned")
+        return text + ("\n\n" + rule_text(team_first, beta, rate) if info == "formula" else "")
     if info == "itemised":
         items = (pair_team_closed, rate, own_closed, beta) if rule == "flat" else None
         return payout_text(team_first, team_pay, own_pay, items)
@@ -783,7 +802,8 @@ def main():
     ap.add_argument("--info", choices=INFO, default="itemised", help="what the agent is told about pay (prompts v7): "
                     "itemised = tickets x rate = amount after each session (v3 to v6); earned = dollar amounts only; "
                     "formula = dollar amounts and the rule; full = the rule and a payout table before session 1, "
-                    "then dollar amounts only; none = nothing between sessions")
+                    "then dollar amounts only; none = nothing between sessions. Prompts v8: only queues that paid are listed; "
+                    "formula and full add the count of closed tickets")
     ap.add_argument("--workers", type=int, default=6, help="pairs (or calibration tickets) run at once")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--calib", type=int, default=0, help="calibration: tickets per tier, one submission each")
