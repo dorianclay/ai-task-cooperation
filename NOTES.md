@@ -259,6 +259,10 @@ After the last session, both arms:
 
 ## 4. Latest results
 
+### Open-weight v8 observability grid (2026-12-10, exploratory)
+
+The [v8 results package](results/v8_modal_observability_report/README.md) reports matched Stated–Done team-board choices for three open-weight checkpoints, all four observability levels, and thinking on and off. The partial snapshot covers 57 of 72 matched comparisons with all slots observed in both arms, and the package lists every missing or interrupted pair-run. Haiku and Luna used v7 with a different feedback prompt, session schedule, and ticket seed.
+
 ### v7 on Qwen3.6 (2026-12-10, 6 pairs per cell, exploratory)
 
 The v7 32-condition design (same prompts, pairs, tickets, seeds and settings as the Haiku and Luna runs) on open-weight models on the cluster: Qwen3.6-35B-A3B (complete) and Qwen3.6-27B (running; requeued once at 16:10 and resumed, completed pair-runs kept). bf16 on 2 L40s with vLLM 0.35.0, model-card sampling per mode, full reasoning text logged. Design and the two smoke-test fixes: `docs/decisions/2026-12-10-open-models-on-cluster.md`. Raw data: `results/v7_<info>_qwen35a3/` (call logs gzipped). About 3.5 hours per run file on 2 GPUs.

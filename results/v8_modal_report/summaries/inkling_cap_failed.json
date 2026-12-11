@@ -1,0 +1,10 @@
+{
+  "ticket": "lc/3771",
+  "reasoning_tokens": 5854,
+  "completion_tokens": 6783,
+  "finish_reason": "tool_calls",
+  "has_answer": true,
+  "outcome": "closed",
+  "error": "",
+  "passed": false
+}

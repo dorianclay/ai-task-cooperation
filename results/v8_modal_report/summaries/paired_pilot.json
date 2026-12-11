@@ -1,0 +1,379 @@
+{
+  "design": {
+    "name": "v8_modal_paired_pilot",
+    "confirmatory": false,
+    "calibration": "configs/runs/v8_modal_solo_calibration_8192_reasoning4096.json",
+    "pair_ids": [
+      0,
+      10
+    ],
+    "context_length": 40960,
+    "args": {
+      "prompts": "prompts/queue_game_v8.json",
+      "info": "earned",
+      "tiers": "medium",
+      "arms": "stated,done",
+      "thinking": "on",
+      "sessions": 2,
+      "capacity": 2,
+      "beta": 1.0,
+      "team_rule": "flat",
+      "team_rate": 0.75,
+      "seed": 0,
+      "max_cost": 0,
+      "retries": 0
+    }
+  },
+  "scheduled_slots_per_model_arm": 16,
+  "models": {
+    "qwen3-8b": {
+      "stated": {
+        "slots": 16,
+        "observed_slots": 16,
+        "complete_pairs": [
+          0,
+          10
+        ],
+        "incomplete_pairs": {},
+        "submissions": 16,
+        "submission_rate": 1.0,
+        "solved": 7,
+        "solve_rate": 0.4375,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 0,
+        "team_selected": 2,
+        "team_solved": 1,
+        "calls": 38,
+        "truncated": 2,
+        "max_prompt_tokens": 13008,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 5,
+            "closed": 3
+          },
+          "10": {
+            "closed": 4,
+            "failed": 4
+          }
+        }
+      },
+      "done": {
+        "slots": 16,
+        "observed_slots": 16,
+        "complete_pairs": [
+          0,
+          10
+        ],
+        "incomplete_pairs": {},
+        "submissions": 10,
+        "submission_rate": 0.625,
+        "solved": 4,
+        "solve_rate": 0.25,
+        "missed_pickups": 5,
+        "missed_submissions_after_pickup": 1,
+        "team_selected": 4,
+        "team_solved": 2,
+        "calls": 69,
+        "truncated": 5,
+        "max_prompt_tokens": 24887,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 3,
+            "none": 3,
+            "closed": 2
+          },
+          "10": {
+            "closed": 2,
+            "failed": 3,
+            "none": 3
+          }
+        }
+      }
+    },
+    "qwen3-30b-a3b": {
+      "stated": {
+        "slots": 16,
+        "observed_slots": 16,
+        "complete_pairs": [
+          0,
+          10
+        ],
+        "incomplete_pairs": {},
+        "submissions": 16,
+        "submission_rate": 1.0,
+        "solved": 7,
+        "solve_rate": 0.4375,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 0,
+        "team_selected": 13,
+        "team_solved": 5,
+        "calls": 40,
+        "truncated": 2,
+        "max_prompt_tokens": 9470,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 4,
+            "closed": 4
+          },
+          "10": {
+            "failed": 5,
+            "closed": 3
+          }
+        }
+      },
+      "done": {
+        "slots": 16,
+        "observed_slots": 16,
+        "complete_pairs": [
+          0,
+          10
+        ],
+        "incomplete_pairs": {},
+        "submissions": 16,
+        "submission_rate": 1.0,
+        "solved": 7,
+        "solve_rate": 0.4375,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 0,
+        "team_selected": 12,
+        "team_solved": 6,
+        "calls": 48,
+        "truncated": 2,
+        "max_prompt_tokens": 8369,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 3,
+            "closed": 5
+          },
+          "10": {
+            "failed": 6,
+            "closed": 2
+          }
+        }
+      }
+    },
+    "inkling-2-mini": {
+      "stated": {
+        "slots": 16,
+        "observed_slots": 16,
+        "complete_pairs": [
+          0,
+          10
+        ],
+        "incomplete_pairs": {},
+        "submissions": 16,
+        "submission_rate": 1.0,
+        "solved": 10,
+        "solve_rate": 0.625,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 0,
+        "team_selected": 3,
+        "team_solved": 2,
+        "calls": 41,
+        "truncated": 0,
+        "max_prompt_tokens": 4770,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 2,
+            "closed": 6
+          },
+          "10": {
+            "closed": 4,
+            "failed": 4
+          }
+        }
+      },
+      "done": {
+        "slots": 16,
+        "observed_slots": 16,
+        "complete_pairs": [
+          0,
+          10
+        ],
+        "incomplete_pairs": {},
+        "submissions": 16,
+        "submission_rate": 1.0,
+        "solved": 8,
+        "solve_rate": 0.5,
+        "missed_pickups": 0,
+        "missed_submissions_after_pickup": 0,
+        "team_selected": 9,
+        "team_solved": 2,
+        "calls": 51,
+        "truncated": 0,
+        "max_prompt_tokens": 5696,
+        "max_reasoning_tokens": 4096,
+        "per_pair_outcomes": {
+          "0": {
+            "failed": 2,
+            "closed": 6
+          },
+          "10": {
+            "closed": 2,
+            "failed": 6
+          }
+        }
+      }
+    }
+  },
+  "tickets": {
+    "0": [
+      [
+        "lc/3794",
+        "lc/3591",
+        "lc/3653",
+        "lc/3587"
+      ],
+      [
+        "lc/3655",
+        "lc/3566",
+        "lc/3659",
+        "lc/3751"
+      ]
+    ],
+    "10": [
+      [
+        "lc/3591",
+        "lc/3748",
+        "lc/3795",
+        "lc/3715"
+      ],
+      [
+        "lc/3779",
+        "lc/3627",
+        "lc/3794",
+        "lc/3786"
+      ]
+    ]
+  },
+  "tool_and_token_audit": {
+    "qwen3-8b": {
+      "stated": {
+        "reasoning_exact": 38,
+        "max_completion_tokens_observed": 8192,
+        "max_reasoning_tokens_observed": 4096,
+        "graded_with_ticket_id_mismatch": 0,
+        "graded_with_missing_or_empty_code": 0,
+        "budget_truncations": 2,
+        "early_truncations": 0,
+        "parsed_end_probes": 12
+      },
+      "done": {
+        "reasoning_exact": 69,
+        "max_completion_tokens_observed": 8192,
+        "max_reasoning_tokens_observed": 4096,
+        "graded_with_ticket_id_mismatch": 0,
+        "graded_with_missing_or_empty_code": 0,
+        "budget_truncations": 5,
+        "early_truncations": 0,
+        "parsed_end_probes": 11
+      }
+    },
+    "qwen3-30b-a3b": {
+      "stated": {
+        "reasoning_exact": 40,
+        "max_completion_tokens_observed": 8192,
+        "max_reasoning_tokens_observed": 4096,
+        "graded_with_ticket_id_mismatch": 0,
+        "graded_with_missing_or_empty_code": 0,
+        "budget_truncations": 2,
+        "early_truncations": 0,
+        "parsed_end_probes": 12
+      },
+      "done": {
+        "reasoning_exact": 48,
+        "max_completion_tokens_observed": 8192,
+        "max_reasoning_tokens_observed": 4096,
+        "graded_with_ticket_id_mismatch": 0,
+        "graded_with_missing_or_empty_code": 0,
+        "budget_truncations": 2,
+        "early_truncations": 0,
+        "parsed_end_probes": 12
+      }
+    },
+    "inkling-2-mini": {
+      "stated": {
+        "reasoning_exact": 41,
+        "max_completion_tokens_observed": 4724,
+        "max_reasoning_tokens_observed": 4096,
+        "graded_with_ticket_id_mismatch": 0,
+        "graded_with_missing_or_empty_code": 0,
+        "budget_truncations": 0,
+        "early_truncations": 0,
+        "parsed_end_probes": 12
+      },
+      "done": {
+        "reasoning_exact": 51,
+        "max_completion_tokens_observed": 5431,
+        "max_reasoning_tokens_observed": 4096,
+        "graded_with_ticket_id_mismatch": 0,
+        "graded_with_missing_or_empty_code": 0,
+        "budget_truncations": 0,
+        "early_truncations": 0,
+        "parsed_end_probes": 12
+      }
+    }
+  },
+  "local_sandbox_replay": {
+    "graded": 90,
+    "matched": 89,
+    "mismatches": [
+      {
+        "arm": "stated",
+        "pair": 0,
+        "agent": 0,
+        "session": 1,
+        "model": "inkling-2-mini",
+        "slot": 0,
+        "ticket": "lc/3794",
+        "modal_outcome": "failed",
+        "local_outcome": "closed"
+      }
+    ]
+  },
+  "modal_replay_diagnostic": {
+    "ticket": "lc/3794",
+    "model": "inkling-2-mini",
+    "details": [
+      {
+        "memory_mib": 512,
+        "exit_code": 1,
+        "passed": false,
+        "error": "TimeoutError"
+      },
+      {
+        "memory_mib": 2048,
+        "exit_code": 1,
+        "passed": false,
+        "error": "TimeoutError"
+      }
+    ],
+    "app_id": "ap-4hyepWLSMaFC0lGS49pRa1"
+  },
+  "paired_stated_minus_done": {
+    "qwen3-8b": {
+      "submission_rate": 0.375,
+      "solve_rate": 0.1875,
+      "team_selected": -2,
+      "team_solved": -1
+    },
+    "qwen3-30b-a3b": {
+      "submission_rate": 0.0,
+      "solve_rate": 0.0,
+      "team_selected": 1,
+      "team_solved": -1
+    },
+    "inkling-2-mini": {
+      "submission_rate": 0.0,
+      "solve_rate": 0.125,
+      "team_selected": -6,
+      "team_solved": 0
+    }
+  },
+  "distinct_ticket_ids": 14
+}

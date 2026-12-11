@@ -1,0 +1,22 @@
+{
+ "name": "v8_modal_paired_pilot",
+ "confirmatory": false,
+ "calibration": "configs/runs/v8_modal_solo_calibration_8192_reasoning4096.json",
+ "pair_ids": [0, 10],
+ "context_length": 40960,
+ "args": {
+  "prompts": "prompts/queue_game_v8.json",
+  "info": "earned",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "on",
+  "sessions": 2,
+  "capacity": 2,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "seed": 0,
+  "max_cost": 0,
+  "retries": 0
+ }
+}

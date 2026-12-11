@@ -77,6 +77,11 @@ Paid runs need an API key for the model's provider (Anthropic or OpenAI). Every 
 
 **The grader runs code written by the model.** On macOS it runs under `sandbox-exec` with no network and no file writes. On any other system (the cluster included) there is no sandbox yet: the code runs in a plain separate process with only a time limit. Add a sandbox there before running anything that grades model code. `uv run python -I lcb.py --check` (or `uv run python -I tickets.py --validate` for the earlier harness) prints which mode is active.
 
+## Open-weight v8 results
+
+- The [48-cell v8 observability grid](results/v8_modal_observability_report/README.md) has the partial Stated–Done results across all four observability levels and both thinking modes, plus the missing pair-runs. Haiku and Luna used v7.
+- The [six-cell v8 run](results/v8_modal_report/README.md) has the complete earned/thinking-on results, the calibration and pilot history, and access to the raw archive.
+
 ## Running
 
 Runs on Claude models cost money. Check with the team before starting one.

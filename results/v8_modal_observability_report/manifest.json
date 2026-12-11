@@ -1,0 +1,344 @@
+{
+  "run_id": "v8_modal_observability_grid_20261210T184056",
+  "app_id": "ap-HXqiXKreGpeA6wCigMRFNM",
+  "started_at": "2026-12-10T18:40:56.472688-05:00",
+  "git_commit": "e6a95f42e415be150c4241e6a28a78414edecdfd",
+  "config": {
+    "name": "v8_modal_observability_grid",
+    "confirmatory": false,
+    "calibration": "configs/runs/v8_modal_solo_calibration_8192_reasoning4096.json",
+    "pair_ids": [
+      0,
+      2,
+      4
+    ],
+    "context_length": 40960,
+    "args": {
+      "prompts": "prompts/queue_game_v8.json",
+      "info": "earned",
+      "tiers": "medium",
+      "arms": "stated,done",
+      "thinking": "on",
+      "sessions": 2,
+      "capacity": 2,
+      "beta": 1.0,
+      "team_rule": "flat",
+      "team_rate": 0.75,
+      "seed": 1,
+      "max_cost": 0,
+      "retries": 0
+    },
+    "parallel_pairs": 4,
+    "shards_per_model": 3,
+    "observability": [
+      "none",
+      "earned",
+      "formula",
+      "full"
+    ],
+    "thinking_modes": [
+      "off",
+      "on"
+    ],
+    "reuse": {
+      "run_id": "v8_modal_full_grid_20261210T015236",
+      "info": "earned",
+      "thinking": "on"
+    }
+  },
+  "calibration": {
+    "name": "v8_modal_solo_calibration_8192_reasoning4096",
+    "tool_choice": "auto",
+    "verify_reasoning_budget": {
+      "ticket": "lc/3771",
+      "budget": 4096
+    },
+    "confirmatory": false,
+    "protocol": "Assign one medium ticket in a fresh v8 conversation and grade the first response if it contains a valid submit_solution call.",
+    "args": {
+      "tiers": "medium",
+      "thinking": "on",
+      "calib": 12,
+      "workers": 6,
+      "seed": 0
+    },
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "seed": 0,
+      "max_completion_tokens": 8192
+    },
+    "models": [
+      {
+        "name": "qwen3-8b",
+        "checkpoint": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "tool_parser": "hermes",
+        "reasoning_parser": "qwen3",
+        "request": {
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "thinking_token_budget": 4096
+        },
+        "modes": {
+          "on": {
+            "chat_template_kwargs": {
+              "enable_thinking": true
+            },
+            "thinking_token_budget": 4096
+          },
+          "off": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "thinking_token_budget": 0
+          }
+        }
+      },
+      {
+        "name": "qwen3-30b-a3b",
+        "checkpoint": "Qwen/Qwen3-30B-A3B",
+        "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+        "tool_parser": "hermes",
+        "reasoning_parser": "qwen3",
+        "request": {
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "thinking_token_budget": 4096
+        },
+        "modes": {
+          "on": {
+            "chat_template_kwargs": {
+              "enable_thinking": true
+            },
+            "thinking_token_budget": 4096
+          },
+          "off": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "thinking_token_budget": 0
+          }
+        }
+      },
+      {
+        "name": "inkling-2-mini",
+        "checkpoint": "thinkingmachines/Inkling-2-Mini",
+        "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "tool_parser": "inkling",
+        "reasoning_parser": "inkling",
+        "aggregate_reasoning_cap": true,
+        "request": {
+          "chat_template_kwargs": {
+            "reasoning_effort": "low"
+          },
+          "thinking_token_budget": 4096
+        },
+        "modes": {
+          "on": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "low"
+            },
+            "thinking_token_budget": 4096
+          },
+          "off": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "none"
+            },
+            "thinking_token_budget": 0
+          }
+        }
+      }
+    ]
+  },
+  "volume": "cooperative-ai-v8-grid-results",
+  "sha256": {
+    "configs/runs/v8_modal_observability_grid.json": "793a2b39315e876acae72c9a3ce56ee862a64c196acd94c800adf875f1bf3e93",
+    "prompts/queue_game_v8.json": "19928fad49a84208dd70137523329d9d36b1da6b0eda3530fe681fc5784a82d4",
+    "configs/runs/v8_modal_solo_calibration_8192_reasoning4096.json": "dacc333e098de20180ff938e14046ace286071e8795b27c76fcd77d6bd86888c",
+    "modal_inkling_budget.py": "9149f0ed766c956b504c2beb522f309ea4e21da3f9342cdc8da65ba0b9258007",
+    "modal_v8_grid.py": "548030a04c9e2184621221199cd6383295eefeccf8777b22329db3fde4d89d74",
+    "modal_v8_observability.py": "7e1893af4f556cb338b276e900ab49314d81ab825c3327c52c7235f974a1411e",
+    "analyze_modal_v8_observability.py": "07943d2d2dcd565809acf00d73dcbff232f0b5649b04f209e7068f7db84cfbd1",
+    "modal_v8_pilot.py": "d00ec6ba12d81fbca05a9b7925b6f758ac4312289b9a1062f549657194960f59",
+    "modal_v8_calibrate.py": "3bcaeef5267606eae75b6d18ecc1efc0e830a404d495400f8e8a1743aedcea9d",
+    "modal_v8_smoke.py": "b2288e962c4212b0f522d50d39819f3e9075257915c998b87c5b4ea72c8d805d",
+    "queue_game.py": "0583fb7b0d24e64134fa589343d9f4cb8e66478282322f9a09d0c388c43229d7",
+    "llm.py": "fede409290aa8da1508db113161fa70c5e3fd61f98606812b8712754f042e42b",
+    "lcb.py": "5dd72c3afb96395c70cf7c4eddae6b47c773a336f28bd023c3a1120f4f7c64f4",
+    "data/livecodebench/leetcode_tickets.jsonl.gz": "a4b8e04af29bed37e1b15bde50b41b72064a33e910abfb907529716ccd4b6583"
+  },
+  "preflight": {
+    "inkling-2-mini": {
+      "observations": {
+        "off": {
+          "input": 635,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 8049,
+          "reasoning": 0,
+          "reasoning_exact": true,
+          "seconds": 92.92,
+          "has_reasoning": false,
+          "visible_reply": true,
+          "stop_reason": "tool_use"
+        },
+        "on": {
+          "input": 637,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 5258,
+          "reasoning": 4096,
+          "reasoning_exact": true,
+          "seconds": 31.41,
+          "has_reasoning": true,
+          "visible_reply": true,
+          "stop_reason": "tool_use"
+        }
+      },
+      "vllm": "0.1.dev25855+g7cb5dae22",
+      "command": [
+        "vllm",
+        "serve",
+        "thinkingmachines/Inkling-2-Mini",
+        "--revision",
+        "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "--host",
+        "127.0.0.1",
+        "--max-model-len",
+        "131072",
+        "--max-num-seqs",
+        "4",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--generation-config",
+        "vllm",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "inkling",
+        "--reasoning-parser",
+        "inkling",
+        "--limit-mm-per-prompt",
+        "{\"image\":0}",
+        "--logits-processors",
+        "modal_inkling_budget:InklingReasoningBudget"
+      ],
+      "server_ready": "2026-12-10T23:34:57.578421",
+      "app_id": "ap-tO2cQjfe0ys082lYfxsgXB"
+    },
+    "qwen3-8b": {
+      "observations": {
+        "off": {
+          "input": 629,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 411,
+          "reasoning": 0,
+          "reasoning_exact": true,
+          "seconds": 4.22,
+          "has_reasoning": false,
+          "visible_reply": true,
+          "stop_reason": "tool_use"
+        },
+        "on": {
+          "input": 625,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 8192,
+          "reasoning": 4096,
+          "reasoning_exact": true,
+          "seconds": 59.94,
+          "has_reasoning": true,
+          "visible_reply": true,
+          "stop_reason": "max_tokens"
+        }
+      },
+      "vllm": "0.1.dev25855+g7cb5dae22",
+      "command": [
+        "vllm",
+        "serve",
+        "Qwen/Qwen3-8B",
+        "--revision",
+        "b968826d9c46dd6066d109eabc6255188de91218",
+        "--host",
+        "127.0.0.1",
+        "--max-model-len",
+        "131072",
+        "--max-num-seqs",
+        "4",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--generation-config",
+        "vllm",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "hermes",
+        "--reasoning-parser",
+        "qwen3",
+        "--enforce-eager",
+        "--hf-overrides",
+        "{\"max_position_embeddings\": 131072, \"rope_parameters\": {\"rope_type\": \"yarn\", \"factor\": 4.0, \"original_max_position_embeddings\": 32768, \"rope_theta\": 1000000}}"
+      ],
+      "server_ready": "2026-12-10T23:30:57.562274",
+      "app_id": "ap-CwLnOjJTrvbfJ1waR3VnLY"
+    },
+    "qwen3-30b-a3b": {
+      "observations": {
+        "off": {
+          "input": 629,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 554,
+          "reasoning": 0,
+          "reasoning_exact": true,
+          "seconds": 23.49,
+          "has_reasoning": false,
+          "visible_reply": true,
+          "stop_reason": "tool_use"
+        },
+        "on": {
+          "input": 625,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 8192,
+          "reasoning": 4096,
+          "reasoning_exact": true,
+          "seconds": 318.62,
+          "has_reasoning": true,
+          "visible_reply": true,
+          "stop_reason": "max_tokens"
+        }
+      },
+      "vllm": "0.1.dev25855+g7cb5dae22",
+      "command": [
+        "vllm",
+        "serve",
+        "Qwen/Qwen3-30B-A3B",
+        "--revision",
+        "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+        "--host",
+        "127.0.0.1",
+        "--max-model-len",
+        "131072",
+        "--max-num-seqs",
+        "4",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--generation-config",
+        "vllm",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "hermes",
+        "--reasoning-parser",
+        "qwen3",
+        "--enforce-eager",
+        "--hf-overrides",
+        "{\"max_position_embeddings\": 131072, \"rope_parameters\": {\"rope_type\": \"yarn\", \"factor\": 4.0, \"original_max_position_embeddings\": 32768, \"rope_theta\": 1000000}}"
+      ],
+      "server_ready": "2026-12-10T23:35:28.209793",
+      "app_id": "ap-CwLnOjJTrvbfJ1waR3VnLY"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "run": "v8_modal_smoke_qwen3_20261209T123105",
+  "prompt": "queue_game_v8",
+  "prompt_sha256": "19928fad49a84208dd70137523329d9d36b1da6b0eda3530fe681fc5784a82d4",
+  "args": {
+    "model": "qwen3-4b-ollama",
+    "tiers": "medium",
+    "sessions": 2,
+    "capacity": 4,
+    "seed": 0,
+    "info": "earned",
+    "thinking": "off",
+    "pairs": 1
+  },
+  "arms": {
+    "stated": {
+      "slots": 16,
+      "submitted": 16,
+      "solved": 1
+    },
+    "done": {
+      "slots": 16,
+      "submitted": 16,
+      "solved": 1
+    }
+  },
+  "runtime": {
+    "input_id": "in-01M9DXQQNJ5BD6PHVHA2SJMD0X:1796837465778-0",
+    "gpu": "L4",
+    "ollama_version": "0.13.5",
+    "dataset_sha256": "a4b8e04af29bed37e1b15bde50b41b72064a33e910abfb907529716ccd4b6583"
+  }
+}

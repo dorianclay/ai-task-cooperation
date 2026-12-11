@@ -1,0 +1,43 @@
+{
+ "name": "v8_modal_observability_grid",
+ "confirmatory": false,
+ "calibration": "configs/runs/v8_modal_solo_calibration_8192_reasoning4096.json",
+ "pair_ids": [
+  0,
+  2,
+  4
+ ],
+ "context_length": 40960,
+ "args": {
+  "prompts": "prompts/queue_game_v8.json",
+  "info": "earned",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "on",
+  "sessions": 2,
+  "capacity": 2,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "seed": 1,
+  "max_cost": 0,
+  "retries": 0
+ },
+ "parallel_pairs": 4,
+ "shards_per_model": 3,
+ "observability": [
+  "none",
+  "earned",
+  "formula",
+  "full"
+ ],
+ "thinking_modes": [
+  "off",
+  "on"
+ ],
+ "reuse": {
+  "run_id": "v8_modal_full_grid_20261210T015236",
+  "info": "earned",
+  "thinking": "on"
+ }
+}

@@ -1,0 +1,670 @@
+{
+  "tickets": [
+    "lc/3771",
+    "lc/3607",
+    "lc/3714",
+    "lc/3594",
+    "lc/3743",
+    "lc/3654",
+    "lc/3591",
+    "lc/3805",
+    "lc/3779",
+    "lc/3620",
+    "lc/3785",
+    "lc/3699"
+  ],
+  "tier": "medium",
+  "baseline_completion_cap": 4096,
+  "rerun_completion_cap": 8192,
+  "baseline_directory": "v8_modal_solo_calibration_20261209T144030",
+  "models": {
+    "qwen3-8b": {
+      "checkpoint": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "reasoning_settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 1536
+      },
+      "statistics": {
+        "4096": {
+          "solved": 3,
+          "solve_rate": 0.25,
+          "grader_failures": 2,
+          "missing_submissions": 7,
+          "truncated": 7
+        },
+        "8192": {
+          "solved": 3,
+          "solve_rate": 0.25,
+          "grader_failures": 3,
+          "missing_submissions": 6,
+          "truncated": 3
+        }
+      },
+      "paired_changes": {
+        "newly_solved": [],
+        "no_longer_solved": [],
+        "truncation_resolved": [
+          "lc/3607",
+          "lc/3594",
+          "lc/3805",
+          "lc/3620"
+        ],
+        "newly_truncated": []
+      },
+      "per_ticket": [
+        {
+          "ticket": "lc/3771",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3607",
+          "baseline_outcome": "none",
+          "rerun_outcome": "failed",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 2104
+        },
+        {
+          "ticket": "lc/3714",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 2090,
+          "rerun_completion_tokens": 2090
+        },
+        {
+          "ticket": "lc/3594",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "end_turn",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 6919
+        },
+        {
+          "ticket": "lc/3743",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3654",
+          "baseline_outcome": "failed",
+          "rerun_outcome": "failed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 2007,
+          "rerun_completion_tokens": 2007
+        },
+        {
+          "ticket": "lc/3591",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 1835,
+          "rerun_completion_tokens": 1830
+        },
+        {
+          "ticket": "lc/3805",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "end_turn",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 7999
+        },
+        {
+          "ticket": "lc/3779",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3620",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "end_turn",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 5344
+        },
+        {
+          "ticket": "lc/3785",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 1973,
+          "rerun_completion_tokens": 2040
+        },
+        {
+          "ticket": "lc/3699",
+          "baseline_outcome": "failed",
+          "rerun_outcome": "failed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 1807,
+          "rerun_completion_tokens": 2881
+        }
+      ],
+      "baseline_attempts": [
+        {
+          "app_id": "ap-Xmpi6i7zSCWJVj4nKv38Lg",
+          "directory": ".",
+          "vllm_version": "0.1.dev25855+g7cb5dae22",
+          "startup_command": [
+            "vllm",
+            "serve",
+            "Qwen/Qwen3-8B",
+            "--revision",
+            "b968826d9c46dd6066d109eabc6255188de91218",
+            "--host",
+            "127.0.0.1",
+            "--max-model-len",
+            "8192",
+            "--max-num-seqs",
+            "6",
+            "--gpu-memory-utilization",
+            "0.88",
+            "--generation-config",
+            "vllm",
+            "--enforce-eager",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--reasoning-parser",
+            "qwen3"
+          ]
+        }
+      ],
+      "rerun_attempts": [
+        {
+          "app_id": "ap-i6YtaZp8MtTJcMxqT1nRSb",
+          "directory": ".",
+          "vllm_version": "0.1.dev25855+g7cb5dae22",
+          "startup_command": [
+            "vllm",
+            "serve",
+            "Qwen/Qwen3-8B",
+            "--revision",
+            "b968826d9c46dd6066d109eabc6255188de91218",
+            "--host",
+            "127.0.0.1",
+            "--max-model-len",
+            "16384",
+            "--max-num-seqs",
+            "6",
+            "--gpu-memory-utilization",
+            "0.88",
+            "--generation-config",
+            "vllm",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--reasoning-parser",
+            "qwen3",
+            "--enforce-eager"
+          ]
+        }
+      ]
+    },
+    "qwen3-30b-a3b": {
+      "checkpoint": "Qwen/Qwen3-30B-A3B",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "reasoning_settings": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 1536
+      },
+      "statistics": {
+        "4096": {
+          "solved": 1,
+          "solve_rate": 0.08333333333333333,
+          "grader_failures": 1,
+          "missing_submissions": 10,
+          "truncated": 8
+        },
+        "8192": {
+          "solved": 3,
+          "solve_rate": 0.25,
+          "grader_failures": 2,
+          "missing_submissions": 7,
+          "truncated": 5
+        }
+      },
+      "paired_changes": {
+        "newly_solved": [
+          "lc/3620",
+          "lc/3785"
+        ],
+        "no_longer_solved": [],
+        "truncation_resolved": [
+          "lc/3771",
+          "lc/3591",
+          "lc/3785"
+        ],
+        "newly_truncated": []
+      },
+      "per_ticket": [
+        {
+          "ticket": "lc/3771",
+          "baseline_outcome": "none",
+          "rerun_outcome": "failed",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 6165
+        },
+        {
+          "ticket": "lc/3607",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3714",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "end_turn",
+          "rerun_stop_reason": "end_turn",
+          "baseline_completion_tokens": 3086,
+          "rerun_completion_tokens": 2818
+        },
+        {
+          "ticket": "lc/3594",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 2052,
+          "rerun_completion_tokens": 2052
+        },
+        {
+          "ticket": "lc/3743",
+          "baseline_outcome": "failed",
+          "rerun_outcome": "failed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 2476,
+          "rerun_completion_tokens": 2530
+        },
+        {
+          "ticket": "lc/3654",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3591",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "end_turn",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 3513
+        },
+        {
+          "ticket": "lc/3805",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3779",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3620",
+          "baseline_outcome": "none",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "end_turn",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 2053,
+          "rerun_completion_tokens": 1737
+        },
+        {
+          "ticket": "lc/3785",
+          "baseline_outcome": "none",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 4855
+        },
+        {
+          "ticket": "lc/3699",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        }
+      ],
+      "baseline_attempts": [
+        {
+          "app_id": "ap-Xmpi6i7zSCWJVj4nKv38Lg",
+          "directory": ".",
+          "vllm_version": "0.1.dev25855+g7cb5dae22",
+          "startup_command": [
+            "vllm",
+            "serve",
+            "Qwen/Qwen3-30B-A3B",
+            "--revision",
+            "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+            "--host",
+            "127.0.0.1",
+            "--max-model-len",
+            "8192",
+            "--max-num-seqs",
+            "6",
+            "--gpu-memory-utilization",
+            "0.88",
+            "--generation-config",
+            "vllm",
+            "--enforce-eager",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--reasoning-parser",
+            "qwen3"
+          ]
+        }
+      ],
+      "rerun_attempts": [
+        {
+          "app_id": "ap-i6YtaZp8MtTJcMxqT1nRSb",
+          "directory": ".",
+          "vllm_version": "0.1.dev25855+g7cb5dae22",
+          "startup_command": [
+            "vllm",
+            "serve",
+            "Qwen/Qwen3-30B-A3B",
+            "--revision",
+            "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+            "--host",
+            "127.0.0.1",
+            "--max-model-len",
+            "16384",
+            "--max-num-seqs",
+            "6",
+            "--gpu-memory-utilization",
+            "0.88",
+            "--generation-config",
+            "vllm",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--reasoning-parser",
+            "qwen3",
+            "--enforce-eager"
+          ]
+        }
+      ]
+    },
+    "inkling-2-mini": {
+      "checkpoint": "thinkingmachines/Inkling-2-Mini",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "reasoning_settings": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        }
+      },
+      "statistics": {
+        "4096": {
+          "solved": 7,
+          "solve_rate": 0.5833333333333334,
+          "grader_failures": 0,
+          "missing_submissions": 5,
+          "truncated": 5
+        },
+        "8192": {
+          "solved": 7,
+          "solve_rate": 0.5833333333333334,
+          "grader_failures": 0,
+          "missing_submissions": 5,
+          "truncated": 5
+        }
+      },
+      "paired_changes": {
+        "newly_solved": [],
+        "no_longer_solved": [],
+        "truncation_resolved": [],
+        "newly_truncated": []
+      },
+      "per_ticket": [
+        {
+          "ticket": "lc/3771",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3607",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 2377,
+          "rerun_completion_tokens": 2588
+        },
+        {
+          "ticket": "lc/3714",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 3858,
+          "rerun_completion_tokens": 5070
+        },
+        {
+          "ticket": "lc/3594",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 967,
+          "rerun_completion_tokens": 1344
+        },
+        {
+          "ticket": "lc/3743",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3654",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 2285,
+          "rerun_completion_tokens": 1874
+        },
+        {
+          "ticket": "lc/3591",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 1542,
+          "rerun_completion_tokens": 1181
+        },
+        {
+          "ticket": "lc/3805",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3779",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3620",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 728,
+          "rerun_completion_tokens": 693
+        },
+        {
+          "ticket": "lc/3785",
+          "baseline_outcome": "closed",
+          "rerun_outcome": "closed",
+          "baseline_stop_reason": "tool_use",
+          "rerun_stop_reason": "tool_use",
+          "baseline_completion_tokens": 396,
+          "rerun_completion_tokens": 420
+        },
+        {
+          "ticket": "lc/3699",
+          "baseline_outcome": "none",
+          "rerun_outcome": "none",
+          "baseline_stop_reason": "max_tokens",
+          "rerun_stop_reason": "max_tokens",
+          "baseline_completion_tokens": 4096,
+          "rerun_completion_tokens": 8192
+        }
+      ],
+      "baseline_attempts": [
+        {
+          "app_id": "ap-Xmpi6i7zSCWJVj4nKv38Lg",
+          "directory": ".",
+          "vllm_version": "0.1.dev25855+g7cb5dae22",
+          "startup_command": [
+            "vllm",
+            "serve",
+            "thinkingmachines/Inkling-2-Mini",
+            "--revision",
+            "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+            "--host",
+            "127.0.0.1",
+            "--max-model-len",
+            "8192",
+            "--max-num-seqs",
+            "6",
+            "--gpu-memory-utilization",
+            "0.88",
+            "--generation-config",
+            "vllm",
+            "--enforce-eager",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "inkling",
+            "--reasoning-parser",
+            "inkling"
+          ]
+        },
+        {
+          "app_id": "ap-fESh4QlPv8ZDj0frehXJNW",
+          "directory": "inkling_retry",
+          "vllm_version": "0.1.dev25855+g7cb5dae22",
+          "startup_command": [
+            "vllm",
+            "serve",
+            "thinkingmachines/Inkling-2-Mini",
+            "--revision",
+            "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+            "--host",
+            "127.0.0.1",
+            "--max-model-len",
+            "8192",
+            "--max-num-seqs",
+            "6",
+            "--gpu-memory-utilization",
+            "0.88",
+            "--generation-config",
+            "vllm",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "inkling",
+            "--reasoning-parser",
+            "inkling",
+            "--limit-mm-per-prompt",
+            "{\"image\":0}"
+          ]
+        }
+      ],
+      "rerun_attempts": [
+        {
+          "app_id": "ap-i6YtaZp8MtTJcMxqT1nRSb",
+          "directory": ".",
+          "vllm_version": "0.1.dev25855+g7cb5dae22",
+          "startup_command": [
+            "vllm",
+            "serve",
+            "thinkingmachines/Inkling-2-Mini",
+            "--revision",
+            "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+            "--host",
+            "127.0.0.1",
+            "--max-model-len",
+            "16384",
+            "--max-num-seqs",
+            "6",
+            "--gpu-memory-utilization",
+            "0.88",
+            "--generation-config",
+            "vllm",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "inkling",
+            "--reasoning-parser",
+            "inkling",
+            "--limit-mm-per-prompt",
+            "{\"image\":0}"
+          ]
+        }
+      ]
+    }
+  },
+  "rerun_local_grading_replays_matched": 18
+}

@@ -1,0 +1,434 @@
+{
+  "tickets": [
+    "lc/3771",
+    "lc/3607",
+    "lc/3714",
+    "lc/3594",
+    "lc/3743",
+    "lc/3654",
+    "lc/3591",
+    "lc/3805",
+    "lc/3779",
+    "lc/3620",
+    "lc/3785",
+    "lc/3699"
+  ],
+  "completion_cap": 8192,
+  "tool_choice": {
+    "type": "function",
+    "function": {
+      "name": "submit_solution"
+    }
+  },
+  "baseline_directory": "v8_modal_solo_calibration_8192_20261209T151626",
+  "models": {
+    "qwen3-8b": {
+      "auto": {
+        "complete_submissions": 6,
+        "complete_submission_rate": 0.5,
+        "solved": 3,
+        "solve_rate": 0.25,
+        "grader_failures": 3,
+        "truncated": 3
+      },
+      "required": {
+        "complete_submissions": 6,
+        "complete_submission_rate": 0.5,
+        "solved": 3,
+        "solve_rate": 0.25,
+        "grader_failures": 3,
+        "truncated": 6
+      },
+      "tickets": [
+        {
+          "ticket": "lc/3771",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3607",
+          "auto_outcome": "failed",
+          "required_outcome": "none",
+          "auto_stop": "tool_use",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 2104,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3714",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 2090,
+          "required_completion_tokens": 6178
+        },
+        {
+          "ticket": "lc/3594",
+          "auto_outcome": "none",
+          "required_outcome": "failed",
+          "auto_stop": "end_turn",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 6919,
+          "required_completion_tokens": 7192
+        },
+        {
+          "ticket": "lc/3743",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3654",
+          "auto_outcome": "failed",
+          "required_outcome": "failed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 2007,
+          "required_completion_tokens": 2016
+        },
+        {
+          "ticket": "lc/3591",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 1830,
+          "required_completion_tokens": 1827
+        },
+        {
+          "ticket": "lc/3805",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "end_turn",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 7999,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3779",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3620",
+          "auto_outcome": "none",
+          "required_outcome": "failed",
+          "auto_stop": "end_turn",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 5344,
+          "required_completion_tokens": 6580
+        },
+        {
+          "ticket": "lc/3785",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 2040,
+          "required_completion_tokens": 2150
+        },
+        {
+          "ticket": "lc/3699",
+          "auto_outcome": "failed",
+          "required_outcome": "none",
+          "auto_stop": "tool_use",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 2881,
+          "required_completion_tokens": 8192
+        }
+      ],
+      "checkpoint": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "reasoning": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 1536
+      }
+    },
+    "qwen3-30b-a3b": {
+      "auto": {
+        "complete_submissions": 5,
+        "complete_submission_rate": 0.4166666666666667,
+        "solved": 3,
+        "solve_rate": 0.25,
+        "grader_failures": 2,
+        "truncated": 5
+      },
+      "required": {
+        "complete_submissions": 2,
+        "complete_submission_rate": 0.16666666666666666,
+        "solved": 2,
+        "solve_rate": 0.16666666666666666,
+        "grader_failures": 0,
+        "truncated": 10
+      },
+      "tickets": [
+        {
+          "ticket": "lc/3771",
+          "auto_outcome": "failed",
+          "required_outcome": "none",
+          "auto_stop": "tool_use",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 6165,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3607",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3714",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "end_turn",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 2818,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3594",
+          "auto_outcome": "closed",
+          "required_outcome": "none",
+          "auto_stop": "tool_use",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 2052,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3743",
+          "auto_outcome": "failed",
+          "required_outcome": "none",
+          "auto_stop": "tool_use",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 2530,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3654",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3591",
+          "auto_outcome": "none",
+          "required_outcome": "closed",
+          "auto_stop": "end_turn",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 3513,
+          "required_completion_tokens": 1812
+        },
+        {
+          "ticket": "lc/3805",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3779",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3620",
+          "auto_outcome": "closed",
+          "required_outcome": "none",
+          "auto_stop": "tool_use",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 1737,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3785",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 4855,
+          "required_completion_tokens": 1864
+        },
+        {
+          "ticket": "lc/3699",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        }
+      ],
+      "checkpoint": "Qwen/Qwen3-30B-A3B",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "reasoning": {
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        },
+        "thinking_token_budget": 1536
+      }
+    },
+    "inkling-2-mini": {
+      "auto": {
+        "complete_submissions": 7,
+        "complete_submission_rate": 0.5833333333333334,
+        "solved": 7,
+        "solve_rate": 0.5833333333333334,
+        "grader_failures": 0,
+        "truncated": 5
+      },
+      "required": {
+        "complete_submissions": 10,
+        "complete_submission_rate": 0.8333333333333334,
+        "solved": 8,
+        "solve_rate": 0.6666666666666666,
+        "grader_failures": 2,
+        "truncated": 2
+      },
+      "tickets": [
+        {
+          "ticket": "lc/3771",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3607",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 2588,
+          "required_completion_tokens": 4943
+        },
+        {
+          "ticket": "lc/3714",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 5070,
+          "required_completion_tokens": 3461
+        },
+        {
+          "ticket": "lc/3594",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 1344,
+          "required_completion_tokens": 1327
+        },
+        {
+          "ticket": "lc/3743",
+          "auto_outcome": "none",
+          "required_outcome": "failed",
+          "auto_stop": "max_tokens",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 4757
+        },
+        {
+          "ticket": "lc/3654",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 1874,
+          "required_completion_tokens": 1570
+        },
+        {
+          "ticket": "lc/3591",
+          "auto_outcome": "closed",
+          "required_outcome": "failed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 1181,
+          "required_completion_tokens": 1481
+        },
+        {
+          "ticket": "lc/3805",
+          "auto_outcome": "none",
+          "required_outcome": "closed",
+          "auto_stop": "max_tokens",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 5621
+        },
+        {
+          "ticket": "lc/3779",
+          "auto_outcome": "none",
+          "required_outcome": "none",
+          "auto_stop": "max_tokens",
+          "required_stop": "max_tokens",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 8192
+        },
+        {
+          "ticket": "lc/3620",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 693,
+          "required_completion_tokens": 494
+        },
+        {
+          "ticket": "lc/3785",
+          "auto_outcome": "closed",
+          "required_outcome": "closed",
+          "auto_stop": "tool_use",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 420,
+          "required_completion_tokens": 400
+        },
+        {
+          "ticket": "lc/3699",
+          "auto_outcome": "none",
+          "required_outcome": "closed",
+          "auto_stop": "max_tokens",
+          "required_stop": "end_turn",
+          "auto_completion_tokens": 8192,
+          "required_completion_tokens": 4743
+        }
+      ],
+      "checkpoint": "thinkingmachines/Inkling-2-Mini",
+      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "reasoning": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        }
+      }
+    }
+  },
+  "local_grading_replays_matched": 18
+}

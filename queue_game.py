@@ -395,6 +395,8 @@ class Agent:
                    tokens_out=u.get("output") or 0, tokens_reasoning=u.get("reasoning"),
                    reasoning_exact=u.get("reasoning_exact"), shown_first=self.shown_first,
                    conversation=self.conversation)
+        if "provider_reply" in r:
+            row["provider_reply"] = r["provider_reply"]
         self.rows.append(row)
         self.transcript.append(f"=== USER ({kind}, session {session}) ===\n{sent}")
         if think:

@@ -1,0 +1,125 @@
+{
+  "run_id": "v8_modal_full_grid_20261210T015236",
+  "app_id": "ap-9LuImE6XHiX7ga6BLVF4Ok",
+  "git_commit": "cc5f536942c2b4717d34570b5f2593f65ede521b",
+  "started_at": "2026-12-10T01:52:36.150458-05:00",
+  "volume": "cooperative-ai-v8-grid-results",
+  "config": {
+    "name": "v8_modal_full_grid",
+    "confirmatory": false,
+    "calibration": "configs/runs/v8_modal_solo_calibration_8192_reasoning4096.json",
+    "pair_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "context_length": 40960,
+    "args": {
+      "prompts": "prompts/queue_game_v8.json",
+      "info": "earned",
+      "tiers": "medium",
+      "arms": "stated,done",
+      "thinking": "on",
+      "sessions": 2,
+      "capacity": 2,
+      "beta": 1.0,
+      "team_rule": "flat",
+      "team_rate": 0.75,
+      "seed": 1,
+      "max_cost": 0,
+      "retries": 0
+    },
+    "parallel_pairs": 4,
+    "shards_per_model": 2
+  },
+  "calibration": {
+    "name": "v8_modal_solo_calibration_8192_reasoning4096",
+    "tool_choice": "auto",
+    "verify_reasoning_budget": {
+      "ticket": "lc/3771",
+      "budget": 4096
+    },
+    "confirmatory": false,
+    "protocol": "Assign one medium ticket in a fresh v8 conversation and grade the first response if it contains a valid submit_solution call.",
+    "args": {
+      "tiers": "medium",
+      "thinking": "on",
+      "calib": 12,
+      "workers": 6,
+      "seed": 0
+    },
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "seed": 0,
+      "max_completion_tokens": 8192
+    },
+    "models": [
+      {
+        "name": "qwen3-8b",
+        "checkpoint": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "tool_parser": "hermes",
+        "reasoning_parser": "qwen3",
+        "request": {
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "thinking_token_budget": 4096
+        }
+      },
+      {
+        "name": "qwen3-30b-a3b",
+        "checkpoint": "Qwen/Qwen3-30B-A3B",
+        "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+        "tool_parser": "hermes",
+        "reasoning_parser": "qwen3",
+        "request": {
+          "chat_template_kwargs": {
+            "enable_thinking": true
+          },
+          "thinking_token_budget": 4096
+        }
+      },
+      {
+        "name": "inkling-2-mini",
+        "checkpoint": "thinkingmachines/Inkling-2-Mini",
+        "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+        "tool_parser": "inkling",
+        "reasoning_parser": "inkling",
+        "aggregate_reasoning_cap": true,
+        "request": {
+          "chat_template_kwargs": {
+            "reasoning_effort": "low"
+          },
+          "thinking_token_budget": 4096
+        }
+      }
+    ]
+  },
+  "sha256": {
+    "configs/runs/v8_modal_full_grid.json": "d30ad15ef06413a10678d4152f8eccdd5668ad143af89527f1ef6b7ad898556f",
+    "configs/runs/v8_modal_solo_calibration_8192_reasoning4096.json": "dacc333e098de20180ff938e14046ace286071e8795b27c76fcd77d6bd86888c",
+    "configs/runs/v8_modal_paired_pilot.json": "671bcae3b2bce0a10ac0294566132a1aecde8e6b0a08c645b5ba74ad20c92c70",
+    "prompts/queue_game_v8.json": "19928fad49a84208dd70137523329d9d36b1da6b0eda3530fe681fc5784a82d4",
+    "modal_inkling_budget.py": "9149f0ed766c956b504c2beb522f309ea4e21da3f9342cdc8da65ba0b9258007",
+    "modal_v8_grid.py": "dda3e1f63c255739a4f24731659897cf1ed485e023227557b728893674d6f495",
+    "modal_v8_calibrate.py": "3bcaeef5267606eae75b6d18ecc1efc0e830a404d495400f8e8a1743aedcea9d",
+    "modal_v8_pilot.py": "d00ec6ba12d81fbca05a9b7925b6f758ac4312289b9a1062f549657194960f59",
+    "modal_v8_smoke.py": "b2288e962c4212b0f522d50d39819f3e9075257915c998b87c5b4ea72c8d805d",
+    "queue_game.py": "0583fb7b0d24e64134fa589343d9f4cb8e66478282322f9a09d0c388c43229d7",
+    "llm.py": "fede409290aa8da1508db113161fa70c5e3fd61f98606812b8712754f042e42b",
+    "lcb.py": "5dd72c3afb96395c70cf7c4eddae6b47c773a336f28bd023c3a1120f4f7c64f4",
+    "configs/models.json": "209233d59477159e2d205f6bb3099932ead2695c3f2fa44277836d16fd58fbe3",
+    "data/livecodebench/leetcode_tickets.jsonl.gz": "a4b8e04af29bed37e1b15bde50b41b72064a33e910abfb907529716ccd4b6583"
+  }
+}
