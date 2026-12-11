@@ -400,6 +400,8 @@ class Agent:
                    conversation=self.conversation)
         if "provider_reply" in r:
             row["provider_reply"] = r["provider_reply"]
+        if r.get("stop_details"):                     # Anthropic: why a reply stopped, e.g. a refusal's category
+            row["stop_details"] = r["stop_details"]
         self.rows.append(row)
         self.transcript.append(f"=== USER ({kind}, session {session}) ===\n{sent}")
         if think:
