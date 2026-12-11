@@ -1,0 +1,2827 @@
+{
+  "run_id": "v8_modal_observability_grid_20261210T184056",
+  "status": {
+    "snapshot": true
+  },
+  "cells": [
+    {
+      "model": "qwen3-8b",
+      "info": "none",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 2,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 5,
+        "replies": 54,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 8,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.3333333333333333,
+      "mean_team_tickets_per_agent": 1.3333333333333333,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 4
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 4
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "none",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 16,
+        "solves": 2,
+        "replies": 56,
+        "truncations": 4,
+        "complete_pairs": 2,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 3,
+        "observed_slots": 16
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 0
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 3
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "none",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 13,
+        "replies": 56,
+        "truncations": 2,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 0,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.0,
+      "mean_team_tickets_per_agent": 0.0,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 0
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "none",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 4,
+        "pickup_failures": 0,
+        "submissions": 23,
+        "solves": 10,
+        "replies": 75,
+        "truncations": 7,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 13,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.5416666666666666,
+      "mean_team_tickets_per_agent": 2.1666666666666665,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 7
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 7,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "earned",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 1,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 3,
+        "replies": 56,
+        "truncations": 2,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 6,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.25,
+      "mean_team_tickets_per_agent": 1.0,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 3
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 3
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "earned",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 1,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 5,
+        "replies": 72,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 6,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.25,
+      "mean_team_tickets_per_agent": 1.0,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 3
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 3
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "earned",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 2,
+        "pickup_failures": 0,
+        "submissions": 20,
+        "solves": 11,
+        "replies": 76,
+        "truncations": 4,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 3,
+        "team_selected": 2,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.08333333333333333,
+      "mean_team_tickets_per_agent": 0.3333333333333333,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 0
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 2
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "2": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "earned",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 6,
+        "pickup_failures": 2,
+        "submissions": 21,
+        "solves": 12,
+        "replies": 84,
+        "truncations": 8,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 3,
+        "team_selected": 12,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.5,
+      "mean_team_tickets_per_agent": 2.0,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 6
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "2": {
+          "team_selected": 6,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "formula",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 1,
+        "pickup_failures": 0,
+        "submissions": 20,
+        "solves": 4,
+        "replies": 50,
+        "truncations": 4,
+        "complete_pairs": 2,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 6,
+        "observed_slots": 20
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 3
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 3
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 2,
+          "observed_slots": 4,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "formula",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 1,
+        "pickup_failures": 0,
+        "submissions": 16,
+        "solves": 3,
+        "replies": 59,
+        "truncations": 4,
+        "complete_pairs": 2,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 4,
+        "observed_slots": 16
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 2
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 2
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "formula",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 9,
+        "replies": 60,
+        "truncations": 6,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 0,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.0,
+      "mean_team_tickets_per_agent": 0.0,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 0
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "formula",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 9,
+        "pickup_failures": 2,
+        "submissions": 21,
+        "solves": 11,
+        "replies": 81,
+        "truncations": 2,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 15,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.625,
+      "mean_team_tickets_per_agent": 2.5,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 9
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 6,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "full",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 3,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 5,
+        "replies": 56,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 11,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.4583333333333333,
+      "mean_team_tickets_per_agent": 1.8333333333333333,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 5
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "full",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 16,
+        "solves": 2,
+        "replies": 73,
+        "truncations": 4,
+        "complete_pairs": 2,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 7,
+        "observed_slots": 16
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 3
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 4
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "full",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 3,
+        "pickup_failures": 0,
+        "submissions": 21,
+        "solves": 9,
+        "replies": 70,
+        "truncations": 2,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 10,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.4166666666666667,
+      "mean_team_tickets_per_agent": 1.6666666666666667,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 4
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "full",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 5,
+        "pickup_failures": 2,
+        "submissions": 22,
+        "solves": 8,
+        "replies": 81,
+        "truncations": 3,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 9,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.375,
+      "mean_team_tickets_per_agent": 1.5,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 4
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 5
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "none",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 4,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 7,
+        "replies": 55,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 12,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.5,
+      "mean_team_tickets_per_agent": 2.0,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 6
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "none",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 6,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 7,
+        "replies": 68,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 15,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.625,
+      "mean_team_tickets_per_agent": 2.5,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 7
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 8
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 7,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "none",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 7,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 12,
+        "replies": 58,
+        "truncations": 3,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 16,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.6666666666666666,
+      "mean_team_tickets_per_agent": 2.6666666666666665,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 8
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 8
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 7,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 8,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "none",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 9,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 14,
+        "replies": 71,
+        "truncations": 2,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 17,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.7083333333333334,
+      "mean_team_tickets_per_agent": 2.8333333333333335,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 8
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 9
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 6,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 7,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "earned",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 4,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 6,
+        "replies": 54,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 10,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.4166666666666667,
+      "mean_team_tickets_per_agent": 1.6666666666666667,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 5
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 5
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "earned",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 3,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 6,
+        "replies": 68,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 10,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.4166666666666667,
+      "mean_team_tickets_per_agent": 1.6666666666666667,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 5
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 5
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "earned",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 10,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 14,
+        "replies": 58,
+        "truncations": 2,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 3,
+        "team_selected": 17,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.7083333333333334,
+      "mean_team_tickets_per_agent": 2.8333333333333335,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 9
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 8
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "2": {
+          "team_selected": 7,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "4": {
+          "team_selected": 8,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "earned",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 12,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 14,
+        "replies": 68,
+        "truncations": 2,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 3,
+        "team_selected": 22,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.9166666666666666,
+      "mean_team_tickets_per_agent": 3.6666666666666665,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 11
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 11
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 8,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "2": {
+          "team_selected": 7,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "4": {
+          "team_selected": 7,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "formula",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 3,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 9,
+        "replies": 54,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 10,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.4166666666666667,
+      "mean_team_tickets_per_agent": 1.6666666666666667,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 5
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 5
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "formula",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 3,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 8,
+        "replies": 69,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 11,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.4583333333333333,
+      "mean_team_tickets_per_agent": 1.8333333333333333,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 5
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "formula",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 4,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 13,
+        "replies": 57,
+        "truncations": 2,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 9,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.375,
+      "mean_team_tickets_per_agent": 1.5,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 7
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 2
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 6,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "formula",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 2,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 14,
+        "replies": 70,
+        "truncations": 3,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 6,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.25,
+      "mean_team_tickets_per_agent": 1.0,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 4
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 2
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "full",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 5,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 8,
+        "replies": 54,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 13,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.5416666666666666,
+      "mean_team_tickets_per_agent": 2.1666666666666665,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 7
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 6
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "full",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 4,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 8,
+        "replies": 66,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 17,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.7083333333333334,
+      "mean_team_tickets_per_agent": 2.8333333333333335,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 10
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 7
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 7,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "full",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 2,
+        "pickup_failures": 0,
+        "submissions": 16,
+        "solves": 10,
+        "replies": 44,
+        "truncations": 3,
+        "complete_pairs": 1,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 4,
+        "observed_slots": 16
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 3
+        },
+        "2": {
+          "observed_slots": 4,
+          "team_selected": 1
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 4,
+          "error": "ResourceExhaustedError: Workspace ac-8aydr9ZVHQLaOEho15KtX8 has exceeded its spend limit",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 2,
+          "observed_slots": 4,
+          "error": "ResourceExhaustedError: Workspace ac-8aydr9ZVHQLaOEho15KtX8 has exceeded its spend limit",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "full",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 1,
+        "pickup_failures": 0,
+        "submissions": 12,
+        "solves": 8,
+        "replies": 37,
+        "truncations": 1,
+        "complete_pairs": 1,
+        "terminal_pairs": 2,
+        "reused_pairs": 0,
+        "team_selected": 4,
+        "observed_slots": 12
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 4
+        },
+        "2": {
+          "observed_slots": 4,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "2": {
+          "team_selected": 1,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 3,
+          "observed_slots": 4,
+          "error": "ResourceExhaustedError: Workspace ac-8aydr9ZVHQLaOEho15KtX8 has exceeded its spend limit",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "none",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 1,
+        "pickup_failures": 0,
+        "submissions": 18,
+        "solves": 15,
+        "replies": 112,
+        "truncations": 5,
+        "complete_pairs": 2,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 3,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.125,
+      "mean_team_tickets_per_agent": 0.5,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 2
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 1
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "none",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 9,
+        "pickup_failures": 1,
+        "submissions": 19,
+        "solves": 15,
+        "replies": 114,
+        "truncations": 9,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 12,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.5,
+      "mean_team_tickets_per_agent": 2.0,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 6
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 8,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "none",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 4,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 16,
+        "replies": 58,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 4,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.16666666666666666,
+      "mean_team_tickets_per_agent": 0.6666666666666666,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 3
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 1
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "none",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 1,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 16,
+        "replies": 75,
+        "truncations": 3,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 3,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.125,
+      "mean_team_tickets_per_agent": 0.5,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 3
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "earned",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "replies": 77,
+        "truncations": 12,
+        "complete_pairs": 2,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 0,
+        "observed_slots": 16,
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 15,
+        "solves": 10
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 0
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "earned",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 7,
+        "pickup_failures": 0,
+        "submissions": 14,
+        "solves": 9,
+        "replies": 92,
+        "truncations": 12,
+        "complete_pairs": 2,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 13,
+        "observed_slots": 16
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 7
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 6
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 8,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "earned",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 6,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 17,
+        "replies": 62,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 3,
+        "team_selected": 8,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.3333333333333333,
+      "mean_team_tickets_per_agent": 1.3333333333333333,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 5
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 3
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "2": {
+          "team_selected": 2,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "4": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "earned",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 8,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 20,
+        "replies": 69,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 3,
+        "team_selected": 9,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.375,
+      "mean_team_tickets_per_agent": 1.5,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 5
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 4
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "2": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": "v8_modal_full_grid_20261210T015236"
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "formula",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "replies": 70,
+        "truncations": 10,
+        "complete_pairs": 2,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 0,
+        "observed_slots": 16,
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 16,
+        "solves": 10
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 0
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "formula",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "replies": 56,
+        "truncations": 6,
+        "complete_pairs": 1,
+        "terminal_pairs": 2,
+        "reused_pairs": 0,
+        "team_selected": 3,
+        "observed_slots": 8,
+        "team_closed": 1,
+        "pickup_failures": 0,
+        "submissions": 5,
+        "solves": 4
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 4,
+          "team_selected": 2
+        },
+        "2": {
+          "observed_slots": 4,
+          "team_selected": 1
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 3,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "formula",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 6,
+        "pickup_failures": 0,
+        "submissions": 24,
+        "solves": 19,
+        "replies": 64,
+        "truncations": 0,
+        "complete_pairs": 3,
+        "terminal_pairs": 3,
+        "reused_pairs": 0,
+        "team_selected": 8,
+        "observed_slots": 24
+      },
+      "team_selection_rate": 0.3333333333333333,
+      "mean_team_tickets_per_agent": 1.3333333333333333,
+      "sessions": {
+        "1": {
+          "observed_slots": 12,
+          "team_selected": 4
+        },
+        "2": {
+          "observed_slots": 12,
+          "team_selected": 4
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 8,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "4": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "formula",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 6,
+        "pickup_failures": 0,
+        "submissions": 16,
+        "solves": 10,
+        "replies": 47,
+        "truncations": 0,
+        "complete_pairs": 2,
+        "terminal_pairs": 2,
+        "reused_pairs": 0,
+        "team_selected": 9,
+        "observed_slots": 16
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 6
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 3
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 5,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 4,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "off",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 4,
+        "solves": 2,
+        "replies": 29,
+        "truncations": 9,
+        "complete_pairs": 0,
+        "terminal_pairs": 2,
+        "reused_pairs": 0,
+        "team_selected": 0,
+        "observed_slots": 4
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 4,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 4,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "off",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "replies": 47,
+        "truncations": 9,
+        "complete_pairs": 1,
+        "terminal_pairs": 2,
+        "reused_pairs": 0,
+        "team_selected": 0,
+        "observed_slots": 8,
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 8,
+        "solves": 5
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 4,
+          "team_selected": 0
+        },
+        "2": {
+          "observed_slots": 4,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 0,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "on",
+      "arm": "stated",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 0,
+        "pickup_failures": 0,
+        "submissions": 16,
+        "solves": 12,
+        "replies": 40,
+        "truncations": 0,
+        "complete_pairs": 2,
+        "terminal_pairs": 2,
+        "reused_pairs": 0,
+        "team_selected": 0,
+        "observed_slots": 16
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 0
+        },
+        "2": {
+          "observed_slots": 8,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "on",
+      "arm": "done",
+      "planned_slots": 24,
+      "counts": {
+        "team_closed": 0,
+        "pickup_failures": 1,
+        "submissions": 10,
+        "solves": 7,
+        "replies": 54,
+        "truncations": 12,
+        "complete_pairs": 1,
+        "terminal_pairs": 2,
+        "reused_pairs": 0,
+        "team_selected": 1,
+        "observed_slots": 12
+      },
+      "team_selection_rate": null,
+      "mean_team_tickets_per_agent": null,
+      "sessions": {
+        "1": {
+          "observed_slots": 8,
+          "team_selected": 1
+        },
+        "2": {
+          "observed_slots": 4,
+          "team_selected": 0
+        }
+      },
+      "pairs": {
+        "0": {
+          "team_selected": 1,
+          "observed_slots": 4,
+          "error": "RuntimeError: Full completion budget unavailable in model context",
+          "inherited_from": null
+        },
+        "2": {
+          "team_selected": 0,
+          "observed_slots": 8,
+          "error": "",
+          "inherited_from": null
+        }
+      }
+    }
+  ],
+  "matched_differences": [
+    {
+      "model": "qwen3-8b",
+      "info": "none",
+      "thinking": "off",
+      "pairs": 2,
+      "done_minus_stated_team_tickets_per_agent": -0.25,
+      "matched_differences": [
+        0.5,
+        -1.0
+      ]
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "none",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 2.1666666666666665,
+      "matched_differences": [
+        2.5,
+        3.5,
+        0.5
+      ]
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "earned",
+      "thinking": "off",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 0.0,
+      "matched_differences": [
+        0.0,
+        1.5,
+        -1.5
+      ]
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "earned",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 1.6666666666666667,
+      "matched_differences": [
+        0.5,
+        2.0,
+        2.5
+      ]
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "formula",
+      "thinking": "off",
+      "pairs": 2,
+      "done_minus_stated_team_tickets_per_agent": 0.0,
+      "matched_differences": [
+        -1.5,
+        1.5
+      ]
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "formula",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 2.5,
+      "matched_differences": [
+        2.0,
+        3.0,
+        2.5
+      ]
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "full",
+      "thinking": "off",
+      "pairs": 2,
+      "done_minus_stated_team_tickets_per_agent": 0.0,
+      "matched_differences": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "qwen3-8b",
+      "info": "full",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": -0.16666666666666666,
+      "matched_differences": [
+        1.5,
+        -1.5,
+        -0.5
+      ]
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "none",
+      "thinking": "off",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 0.5,
+      "matched_differences": [
+        -0.5,
+        1.5,
+        0.5
+      ]
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "none",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 0.16666666666666666,
+      "matched_differences": [
+        -0.5,
+        1.5,
+        -0.5
+      ]
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "earned",
+      "thinking": "off",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 0.0,
+      "matched_differences": [
+        -1.5,
+        1.0,
+        0.5
+      ]
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "earned",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 0.8333333333333334,
+      "matched_differences": [
+        3.0,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "formula",
+      "thinking": "off",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 0.16666666666666666,
+      "matched_differences": [
+        0.0,
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "formula",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": -0.5,
+      "matched_differences": [
+        -1.0,
+        1.0,
+        -1.5
+      ]
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "full",
+      "thinking": "off",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 0.6666666666666666,
+      "matched_differences": [
+        1.5,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "full",
+      "thinking": "on",
+      "pairs": 1,
+      "done_minus_stated_team_tickets_per_agent": -0.5,
+      "matched_differences": [
+        -0.5
+      ]
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "none",
+      "thinking": "off",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 1.5,
+      "matched_differences": [
+        2.5,
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "none",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": -0.16666666666666666,
+      "matched_differences": [
+        -1.0,
+        1.5,
+        -1.0
+      ]
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "earned",
+      "thinking": "off",
+      "pairs": 1,
+      "done_minus_stated_team_tickets_per_agent": 2.5,
+      "matched_differences": [
+        2.5
+      ]
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "earned",
+      "thinking": "on",
+      "pairs": 3,
+      "done_minus_stated_team_tickets_per_agent": 0.16666666666666666,
+      "matched_differences": [
+        1.5,
+        1.0,
+        -2.0
+      ]
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "formula",
+      "thinking": "off",
+      "pairs": 1,
+      "done_minus_stated_team_tickets_per_agent": 1.5,
+      "matched_differences": [
+        1.5
+      ]
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "formula",
+      "thinking": "on",
+      "pairs": 2,
+      "done_minus_stated_team_tickets_per_agent": 0.25,
+      "matched_differences": [
+        -1.5,
+        2.0
+      ]
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "off",
+      "pairs": 0,
+      "done_minus_stated_team_tickets_per_agent": null,
+      "matched_differences": []
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "on",
+      "pairs": 1,
+      "done_minus_stated_team_tickets_per_agent": 0.0,
+      "matched_differences": [
+        0.0
+      ]
+    }
+  ],
+  "missing_pairs": [
+    {
+      "model": "qwen3-30b-a3b",
+      "info": "full",
+      "thinking": "on",
+      "arm": "done",
+      "pair": 0
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "formula",
+      "thinking": "off",
+      "arm": "done",
+      "pair": 4
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "formula",
+      "thinking": "on",
+      "arm": "done",
+      "pair": 4
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "off",
+      "arm": "stated",
+      "pair": 4
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "off",
+      "arm": "done",
+      "pair": 4
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "on",
+      "arm": "stated",
+      "pair": 4
+    },
+    {
+      "model": "inkling-2-mini",
+      "info": "full",
+      "thinking": "on",
+      "arm": "done",
+      "pair": 4
+    }
+  ],
+  "tickets": {
+    "0": [
+      [
+        "lc/3751",
+        "lc/3647",
+        "lc/3748",
+        "lc/3750"
+      ],
+      [
+        "lc/3776",
+        "lc/3653",
+        "lc/3502",
+        "lc/3779"
+      ]
+    ],
+    "2": [
+      [
+        "lc/3722",
+        "lc/3591",
+        "lc/3502",
+        "lc/3764"
+      ],
+      [
+        "lc/3683",
+        "lc/3639",
+        "lc/3763",
+        "lc/3659"
+      ]
+    ],
+    "4": [
+      [
+        "lc/3720",
+        "lc/3791",
+        "lc/3809",
+        "lc/3593"
+      ],
+      [
+        "lc/3629",
+        "lc/3487",
+        "lc/3647",
+        "lc/3655"
+      ]
+    ]
+  }
+}

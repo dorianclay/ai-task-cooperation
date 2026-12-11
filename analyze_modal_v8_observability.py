@@ -15,7 +15,8 @@ def read_json(path):
 
 def summarize(raw):
     manifest = read_json(raw / "manifest.json")
-    status = read_json(raw / "status.json")
+    status_path = raw / "status.json"
+    status = read_json(status_path) if status_path.exists() else {"snapshot": True}
     config = manifest["config"]
     args = config["args"]
     pair_ids = config["pair_ids"]

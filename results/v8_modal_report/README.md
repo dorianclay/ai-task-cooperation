@@ -1,6 +1,6 @@
 # Modal v8 results for the project report
 
-Grid completed December 10, 2026. The run used [Dorian’s v8 prompt](../../prompts/queue_game_v8.json) from commit `c76b00d`. This package covers the smoke test, all four solo calibrations, the paired pilot, and the full grid.
+The six-cell earned/thinking-on grid completed December 10, 2026. It used [Dorian’s v8 prompt](../../prompts/queue_game_v8.json) from commit `c76b00d`. This package also covers the smoke test, all four solo calibrations, and the paired pilot. The [48-cell v8 observability grid](../v8_modal_observability_report/README.md) extends this run across all observability levels and both thinking modes.
 
 ## Main result
 

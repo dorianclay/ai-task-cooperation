@@ -259,6 +259,10 @@ After the last session, both arms:
 
 ## 4. Latest results
 
+### Open-weight v8 observability grid (2026-12-10, exploratory)
+
+The [v8 results package](results/v8_modal_observability_report/README.md) reports matched Stated–Done team-board choices for three open-weight checkpoints, all four observability levels, and thinking on and off. The partial snapshot covers 57 of 72 matched comparisons with all slots observed in both arms, and the package lists every missing or interrupted pair-run. Haiku and Luna used v7 with a different feedback prompt, session schedule, and ticket seed.
+
 ### v7 information conditions (2026-12-03, 6 pairs per cell, exploratory)
 
 Prompt v7: v6 wording with all seven sessions in one conversation, crossed with four information conditions (`--info`): **none** (nothing between sessions), **earned** (dollar amounts earned), **formula** (dollar amounts plus the payout rule written out), **full** (rule and payout table before session 1, then dollar amounts). 2 arms x 4 conditions x 2 models x 2 thinking modes = 32 cells, 6 pairs each, all complete. Cost: Haiku $9.85, Luna $5.35. Design: `docs/decisions/2026-12-03-v7-information-conditions.md`; example prompts: `notes/presentation_prompts.md`; raw data: `results/v7_<info>_<haiku|luna>/`; charts: `notebooks/presentation_charts.ipynb`, PNGs in `figures/presentation/`.

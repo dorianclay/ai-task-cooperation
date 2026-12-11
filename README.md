@@ -79,7 +79,8 @@ Paid runs need an API key for the model's provider (Anthropic or OpenAI). Every 
 
 ## Open-weight v8 results
 
-The [Modal v8 results package](results/v8_modal_report/README.md) includes the full-grid findings, report-ready CSVs, the calibration and pilot history, and access to the raw archive.
+- The [48-cell v8 observability grid](results/v8_modal_observability_report/README.md) has the partial Stated–Done results across all four observability levels and both thinking modes, plus the missing pair-runs. Haiku and Luna used v7.
+- The [six-cell v8 run](results/v8_modal_report/README.md) has the complete earned/thinking-on results, the calibration and pilot history, and access to the raw archive.
 
 ## Running
 
