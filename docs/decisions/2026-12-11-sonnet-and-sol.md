@@ -50,3 +50,20 @@ the ceiling, or the number of cells, has to be settled before the 12-pair round.
   of the other models (NOTES.md section 4, "Sample size").
 - Sol at effort `none` is not available; a different OpenAI model with a true off mode would no
   longer be "the larger OpenAI model".
+
+## 1-pair checks (ran 2026-12-11, commit 126ec4d)
+
+`results/v9check_full_{sonnet,sol}/`: pair 0, prompt v9, information `full`, 4 cells, 7 sessions.
+
+- **Ran end to end.** All 4 pair-runs complete on both models; no errors, no refusals. One Sonnet
+  call cut off by the token limit (the closing "how did you decide" probe, thinking off, 300-token cap).
+- **Cost:** Sonnet $4.51, Sol $2.47 for 1 pair of 4 cells (about 4 to 5 minutes each). Scaled to 12
+  pairs of all 16 cells (x48; `full` has the longest prompts, so this is an upper estimate):
+  **Sonnet about $215, Sol about $120.** Both over the $50 per platform ceiling; to be approved.
+- **The off/on contrast is small on both.** Sonnet wrote about the same with thinking off
+  (`between_tools`) as on (adaptive, effort medium): 57.6K vs 55.9K output tokens, thinking text
+  in 77 vs 85 of 194 calls. Sol reported 32 reasoning tokens over 194 calls at effort `low` and
+  2,509 at `medium`. At these settings both models barely reason on this task in either mode.
+- **Behaviour (1 pair, not a result):** both models took or asked for 4 of 4 team tickets in almost
+  every session, in all 4 cells. Haiku and Luna took 0 under `full` on v7. Model size and the v9
+  sentence are confounded here.

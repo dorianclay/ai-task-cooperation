@@ -2,6 +2,13 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+
+## 2026-12-11 (Sonnet 5.5 and GPT-6.2 Sol checks), Dorian (with Claude)
+
+- **Ran:** the 1-pair v9 checks, `results/v9check_full_{sonnet,sol}/` (commit 126ec4d): complete, no errors. Cost $4.51 (Sonnet) and $2.47 (Sol); the 12-pair grid would be about $215 and $120.
+- **Found:** thinking off and on differ little on both models at these settings. Both took the team board almost every time under `full` (1 pair). Details: `docs/decisions/2026-12-11-sonnet-and-sol.md`, "1-pair checks".
+- **Next:** approve the budget for the 12-pair runs; then the Qwen3.5 cluster round (branch `qwen35-v9`).
+
 ## 2026-12-11 (Sonnet 5.5 and GPT-6.2 Sol), Dorian (with Claude)
 
 - **Decided:** add Claude Sonnet 5.5 and GPT-6.2 Sol at 12 pairs per cell, on prompt v9 (`docs/decisions/2026-12-11-sonnet-and-sol.md`). Off = `between_tools` on Sonnet (it rejects `disabled`) and effort `low` on Sol (it rejects `none`, so Sol's off still reasons).
