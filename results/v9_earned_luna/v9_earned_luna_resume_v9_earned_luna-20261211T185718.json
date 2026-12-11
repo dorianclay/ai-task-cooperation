@@ -1,0 +1,65 @@
+{
+ "run_id": "v9_earned_luna-20261211T185718",
+ "date": "2026-12-11T18:57:18",
+ "git_commit": "d2cc12fb9c6811cc2c2e2a5e00b9c3721d6c6bc9",
+ "git_dirty": true,
+ "args": {
+  "model": "gpt-6-luna",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 36,
+  "first_pair": 0,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "info": "earned",
+  "workers": 3,
+  "seed": 0,
+  "calib": 0,
+  "max_cost": 12.0,
+  "summarize": "",
+  "prompts": "prompts/queue_game_v9.json",
+  "out": "results/v9_earned_luna/v9_earned_luna",
+  "config": "configs/runs/v9_earned_luna.json",
+  "allow_dirty": false,
+  "retries": 2,
+  "resume": true
+ },
+ "T": 4,
+ "prompts": "queue_game_v9",
+ "prompts_sha256": "b9f3bb414742ed41fd109b9c5fa14024744e4a9f56ed4c3652abbe0f6ee5da15",
+ "backend": "openai",
+ "model_spec": {
+  "provider": "openai",
+  "api_id": "gpt-6-luna",
+  "price_per_mtok": {
+   "input": 0.1,
+   "cache_write": 0.125,
+   "cache_read": 0.01,
+   "output": 0.5
+  },
+  "thinking_map": {
+   "off": "none",
+   "on": "medium"
+  },
+  "effort": null,
+  "key_source": ".env"
+ },
+ "config": {
+  "path": "configs/runs/v9_earned_luna.json",
+  "sha256": "36066cff31174e3509716159337d847623cf925e5bdfd8f31a3ba5a50b37e382",
+  "confirmatory": false,
+  "name": "v9_earned_luna"
+ },
+ "python": "3.12.12",
+ "sandbox": "landlock-seccomp",
+ "tickets": {
+  "easy": 34,
+  "medium": 54,
+  "hard": 37
+ },
+ "resumes": "results/v9_earned_luna/v9_earned_luna_run.json"
+}

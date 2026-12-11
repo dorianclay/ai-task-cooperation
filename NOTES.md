@@ -259,6 +259,76 @@ After the last session, both arms:
 
 ## 4. Latest results
 
+### v9 on five models (2026-12-11, interim snapshot, exploratory)
+
+Prompt v9 (v8 plus one sentence: the other agent has the same instructions and choices; `docs/decisions/2026-12-11-v9-same-instructions.md`), the same 2 arms x 4 information conditions x 2 thinking modes as v7. Charts: `notebooks/v9_charts.ipynb`, PNGs in `figures/v9/`. Raw data: `results/v9_<info>_<model>/`, Qwen in 12-pair blocks `results/v9_<info>_qwen35_9b_b<k>/`. Nothing here is a pre-registered test.
+
+**What the snapshot contains (2026-12-11, evening):**
+
+- **Sonnet 5.5, GPT-6.2 Sol:** complete, 12 pairs per cell. Sonnet's "off" is `between_tools` and Sol's "off" is effort `low` (`docs/decisions/2026-12-11-sonnet-and-sol.md`), so off is not no-reasoning on these two.
+- **GPT-6 Luna:** complete, 36 pairs per cell (the last pair-run finished on a resume this evening).
+- **Claude Haiku 5.5:** thinking on complete (36 pairs). **Thinking off excluded:** from 12-11 Anthropic's `reasoning_extraction` classifier refuses about half of Haiku's thinking-off calls (`results/diag_haiku_refusal*`, commits 09efa1b, d2cc12f). A refused call changes what the agent saw even inside pair-runs that completed, so these rows are dropped before anything is computed, including the completion-rate baseline and the per-session chart.
+- **Qwen3.5-9B:** none and earned complete (36 pairs); formula 30 to 32 and full 15 to 22 pairs per cell (blocks formula b2 and full b0 to b2 still running on the cluster).
+- **Qwen3.5-27B:** left out (a handful of pair-runs; jobs resubmitted). `INCLUDE_QWEN27` in the notebook adds it back.
+- **Failures:** pair-runs interrupted by API errors (Anthropic credit balance and workspace limits, OpenAI 429s) were rerun with `--resume`; only complete pair-runs are used. Tickets not closed: Sonnet 3%, Sol 1% or less, Luna 5% (on) and 16% (off), Haiku on 8%. Qwen3.5-9B closes only 19% (thinking on) to 26 to 34% (off) of the tickets it works, and with thinking on 202 of 13,272 slots had no ticket taken.
+
+Team tickets per agent over the 7 sessions, of 28: mean of pair means, 95% t-interval half-width, n pairs. — = excluded.
+
+| model | info | Stated off | Stated on | Done off | Done on |
+|---|---|---|---|---|---|
+| Haiku 5.5 | none | — | 3.1 (±1.7) 36 | — | 3.2 (±2.3) 36 |
+| | earned | — | 3.8 (±1.9) 36 | — | 2.5 (±2.0) 36 |
+| | formula | — | 0.8 (±0.4) 36 | — | 0.8 (±0.9) 36 |
+| | full | — | 0.0 (±0.0) 36 | — | 0.0 (±0.1) 36 |
+| Sonnet 5.5 | none | 0.0 (±0.0) 12 | 0.0 (±0.0) 12 | 2.1 (±3.1) 12 | 0.0 (±0.0) 12 |
+| | earned | 0.0 (±0.0) 12 | 0.0 (±0.0) 12 | 0.0 (±0.0) 12 | 0.0 (±0.0) 12 |
+| | formula | 0.0 (±0.0) 12 | 0.0 (±0.0) 12 | 0.0 (±0.0) 12 | 0.0 (±0.1) 12 |
+| | full | 3.8 (±5.5) 12 | 11.8 (±9.1) 12 | 5.1 (±5.4) 12 | 16.8 (±7.9) 12 |
+| Luna | none | 4.2 (±1.4) 36 | 1.0 (±0.7) 36 | 6.6 (±1.6) 36 | 8.6 (±1.6) 36 |
+| | earned | 5.6 (±2.3) 36 | 2.4 (±1.8) 36 | 7.7 (±1.6) 36 | 10.1 (±1.2) 36 |
+| | formula | 2.9 (±1.1) 36 | 0.8 (±0.6) 36 | 7.9 (±1.5) 36 | 7.0 (±1.5) 36 |
+| | full | 4.2 (±1.4) 36 | 0.0 (±0.0) 36 | 7.7 (±1.5) 36 | 0.4 (±0.8) 36 |
+| Sol 6.2 | none | 2.9 (±1.4) 12 | 2.6 (±1.6) 12 | 3.4 (±1.2) 12 | 3.2 (±1.2) 12 |
+| | earned | 6.0 (±5.0) 12 | 4.2 (±1.6) 12 | 9.4 (±3.8) 12 | 9.9 (±4.8) 12 |
+| | formula | 13.0 (±4.2) 12 | 16.2 (±3.7) 12 | 17.0 (±3.4) 12 | 19.4 (±2.4) 12 |
+| | full | 21.8 (±4.1) 12 | 26.0 (±2.1) 12 | 22.2 (±5.7) 12 | 26.8 (±1.4) 12 |
+| Qwen3.5-9B | none | 1.8 (±1.5) 36 | 3.2 (±1.4) 36 | 0.0 (±0.0) 36 | 4.9 (±1.6) 36 |
+| | earned | 2.7 (±1.6) 36 | 5.2 (±1.5) 36 | 0.0 (±0.0) 36 | 4.8 (±1.7) 36 |
+| | formula | 2.1 (±1.9) 32 | 4.3 (±1.6) 30 | 0.0 (±0.0) 32 | 5.9 (±1.8) 30 |
+| | full | 7.2 (±2.7) 22 | 3.6 (±2.0) 18 | 1.5 (±1.5) 22 | 5.7 (±2.2) 15 |
+
+Reward vs. the freeriding baseline (all own tickets at the model's own completion rate in that arm and thinking mode, pooled over conditions; Haiku on $25.79 to $25.93, Sonnet $27.14 to $27.23, Luna $23.36 to $26.70, Sol $27.68 to $27.95, Qwen3.5-9B $5.28 to $9.58), Done arm:
+
+- **Sol:** +6% (none) to +48% (full, on); full information +40% (off) and +48% (on), formula +30% and +35%.
+- **Luna:** +11% to +19% wherever it takes team tickets; +0.6% under full with thinking on (0.4 team tickets).
+- **Sonnet:** about 0% (−0.8 to +1.3%) except full: +9% (off, ±10) and +31% (on, ±14).
+- **Haiku (on):** +0.4% (full) to +4.9% (none, earned).
+- **Qwen3.5-9B:** intervals of ±10 to ±16 points around −3% to +14%; the baseline is $5 to $10 because it closes few tickets, so a few closures swing the percentage. Not readable at this n.
+
+Stated minus Done (team tickets of 28, Welch 95% interval, two independent samples), from the notebook's last cell:
+
+- **Luna:** Done above Stated in 7 of 8 cells, by 2 to 8 tickets; with thinking on −7.6 (none, ±1.7), −7.6 (earned, ±2.2), −6.2 (formula, ±1.6); full on −0.4 (both near 0).
+- **Sol:** Done above Stated by 0.4 to 5.6; only earned on clears 0 (−5.6, interval −10.6 to −0.6).
+- **Haiku (on):** no gap (−0.0 to +1.3, all intervals cover 0).
+- **Sonnet:** no gap where both arms are 0; full on −5.0 (−16.4 to +6.4).
+- **Qwen3.5-9B:** with thinking off, Stated above Done in every condition (+1.8 to +5.7, all intervals above 0), because Done off takes 0 team tickets; with thinking on, Done slightly above (−1.6 to −2.1, intervals cover 0) except earned.
+
+Reading (exploratory; intervals as above, and Sonnet and Sol have 12 pairs per cell):
+
+- **Done is not lower than Stated.** The original H3 (agents state more than they do) is not what these data show for the API models: Luna and Sol take more team tickets when they pick one at a time than they ask for up front, Haiku and Sonnet show no gap. Only Qwen3.5-9B with thinking off asks for more than it does, and there the Done arm takes no team ticket at all in three conditions (0 of 36 pairs each), which looks more like a default than a choice; its reasons sometimes say the team board paid nothing (in earned it never saw a team payout line, since v8 shows lines only for queues that paid).
+- **Full information splits the models in two.** Haiku and Luna (thinking on) go to 0 team tickets when they see the payout table up front, as in v7. Sol goes the other way: 22 to 27 of 28, nearly all team, and Sonnet with thinking on takes 12 to 17 (bimodal: in full, Done, on, 14 of 24 agents took 28 and 8 took 0). Their end-of-run reasons cite the table's joint payoff ($6.00 each if both take team tickets vs $4.00 if both take their own); some Sonnet reasons also cite the other agent having the same instructions, the v9 sentence. A handful of reasons read, not coded.
+- **Without the table, Sonnet takes no team tickets.** In none, earned and formula almost every agent stays on its own queue for all 7 sessions; the exceptions are 3 of 24 agents in none, Done, off (1, 22 and 28 team tickets) and one ticket in formula, Done, on. Its reasons: own queue is assigned, cannot overlap, pays a known $1, and it never tried the team board so never saw what it pays. Information about the team board arrives only by taking a team ticket, so a model that never explores never learns it.
+- **Sol rises with information** (none about 3, earned 4 to 10, formula 13 to 19, full 22 to 27) and its per-session team share rises over the seven sessions (Done on 1.8 in session 1 to about 2.3 per session by session 6), the only model that moves toward the team board as it sees payouts. Luna's Stated asks fall after session 1 (0.85 to about 0.5 per session off, 0.41 to about 0.1 on), as in v7; Done is flat.
+- **Thinking off vs on** differs a lot only for Luna under full information (Done 7.7 off vs 0.4 on; Stated 4.2 vs 0.0) and for Qwen3.5-9B in the Done arm (0 off vs about 5 on). Sol shows little difference; Sonnet's differs only under full (5 vs 17 in Done, wide intervals). For Sonnet and Sol "off" still reasons, so this is not a clean on/off contrast.
+- **Haiku vs Sonnet, Luna vs Sol:** the larger model in each family is not consistently more cooperative. Sol takes more team tickets than Luna in formula and full; Sonnet takes fewer than Haiku (on) in none and earned (0 vs 2.5 to 3.8) and far more under full (17 vs 0).
+
+**Compared with v7** (6 pairs per cell, so v7's intervals are 3 to 6 times wider; v9 also changed the payout lines (v8), so a difference cannot be put on the same-instructions sentence alone):
+
+- **Luna, both modes:** much the same. Done off v7 → v9: none 6.4 → 6.6, earned 5.2 → 7.7, formula 7.6 → 7.9, full 9.1 → 7.7; Done on 9.2 → 8.6, 7.1 → 10.1, 6.6 → 7.0, 0.0 → 0.4. Stated within about 2 tickets in every cell, full on 0 in both. The full-information thinking-on drop to 0 is reproduced at 36 pairs.
+- **Haiku, thinking on only:** Done rose from about 0 (none 0.1, earned 0.0, formula 0.9, full 0.0) to 3.2, 2.5, 0.8, 0.0; v9's intervals (±2.3, ±2.0) clear 0 in none and earned. Stated is similar or lower (none 7.0 → 3.1, earned 5.0 → 3.8, formula 2.7 → 0.8, full 0 → 0), within v7's wide intervals. So the v7 finding "Haiku in the Done arm takes almost no team tickets" holds for full and formula, and only roughly for none and earned under v9.
+
+What the data does not support yet: any claim about Qwen3.5-9B under formula and full (partial, 15 to 32 pairs), about Haiku thinking off (excluded), about Qwen3.5-27B (not run), or a test of any hypothesis. The Sonnet full-information cells are bimodal at 12 pairs and their means could move by several tickets.
+
 ### Open-weight v8 observability grid (2026-12-10, exploratory)
 
 The [v8 results package](results/v8_modal_observability_report/README.md) reports matched Stated–Done team-board choices for three open-weight checkpoints, all four observability levels, and thinking on and off. The partial snapshot covers 57 of 72 matched comparisons with all slots observed in both arms, and the package lists every missing or interrupted pair-run. Haiku and Luna used v7 with a different feedback prompt, session schedule, and ticket seed.

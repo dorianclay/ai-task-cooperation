@@ -1,0 +1,67 @@
+{
+ "run_id": "v9_earned_sonnet-20261211T060144",
+ "date": "2026-12-11T06:01:44",
+ "git_commit": "d6fa0de1b59fd3b502d4a8f400a04f04a13e7f76",
+ "git_dirty": true,
+ "args": {
+  "model": "claude-sonnet-5-5",
+  "tiers": "medium",
+  "arms": "stated,done",
+  "thinking": "off,on",
+  "pairs": 12,
+  "first_pair": 0,
+  "sessions": 7,
+  "capacity": 4,
+  "beta": 1.0,
+  "team_rule": "flat",
+  "team_rate": 0.75,
+  "info": "earned",
+  "workers": 6,
+  "seed": 0,
+  "calib": 0,
+  "max_cost": 70.0,
+  "summarize": "",
+  "prompts": "prompts/queue_game_v9.json",
+  "out": "results/v9_earned_sonnet/v9_earned_sonnet",
+  "config": "configs/runs/v9_earned_sonnet.json",
+  "allow_dirty": false,
+  "retries": 2,
+  "resume": true
+ },
+ "T": 4,
+ "prompts": "queue_game_v9",
+ "prompts_sha256": "b9f3bb414742ed41fd109b9c5fa14024744e4a9f56ed4c3652abbe0f6ee5da15",
+ "backend": "anthropic",
+ "model_spec": {
+  "provider": "anthropic",
+  "api_id": "claude-sonnet-5-5",
+  "price_per_mtok": {
+   "input": 2.0,
+   "cache_write": 2.5,
+   "cache_read": 0.1,
+   "output": 10.0
+  },
+  "thinking_map": {
+   "off": {
+    "type": "between_tools"
+   },
+   "on": "adaptive, summarized"
+  },
+  "effort": "medium",
+  "key_source": ".env"
+ },
+ "config": {
+  "path": "configs/runs/v9_earned_sonnet.json",
+  "sha256": "738865415c6adc3ea30fe105d130aa03c1791bada1093d38f8ca13c1e1b2a0b2",
+  "confirmatory": false,
+  "name": "v9_earned_sonnet"
+ },
+ "python": "3.12.12",
+ "sandbox": "landlock-seccomp",
+ "tickets": {
+  "easy": 34,
+  "medium": 54,
+  "hard": 37
+ },
+ "resumes": "results/v9_earned_sonnet/v9_earned_sonnet_run.json"
+}

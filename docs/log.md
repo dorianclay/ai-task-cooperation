@@ -2,6 +2,14 @@
 
 Newest entry on top: date, who, what ran or changed, where results live, what is next.
 
+## 2026-12-11 (v9 interim charts and analysis), Dorian (with Claude)
+
+- **Charts:** `notebooks/v9_charts.ipynb` executed on the data present at about 19:00; PNGs in `figures/v9/` (reward vs freeriding baseline and team tickets, per condition and 2x2, plus team tickets by session split by arm and thinking). Handles cells with 0 or 1 pairs, prints pairs per cell, skips a partial last JSONL line, footnotes the snapshot on every chart.
+- **Data used:** Sonnet 5.5 and Sol complete (12 pairs per cell); Luna complete (36, after the last resume); Haiku 5.5 thinking on (36). **Haiku thinking off excluded** (Anthropic's `reasoning_extraction` classifier refuses about half of those calls since 12-11; rows dropped before any computation). Qwen3.5-9B none and earned complete, formula 30 to 32 and full 15 to 22 pairs (jobs 6614 to 6617 still running). Qwen3.5-27B left out (`INCLUDE_QWEN27`).
+- **Results:** NOTES.md section 4, "v9 on five models" (exploratory). Done is not below Stated for any API model (Luna and Sol take more team tickets one at a time than they ask for). Full information: Haiku and Luna (on) 0 team tickets, Sol 22 to 27 of 28, Sonnet (on) 12 to 17 (agents at 0 or 28). Sonnet takes no team tickets without the payout table. Luna's numbers match v7.
+- **Committed:** v9 API run folders (calls gzipped), finished Qwen3.5-9B blocks (none b0 to b2, earned b0 to b2, formula b0 and b1).
+- **Next:** rerun the notebook when the Qwen3.5-9B formula and full blocks and the 27B jobs finish; decide what to do about Haiku thinking off.
+
 ## 2026-12-11 (Sonnet 5.5 and GPT-6.2 Sol checks), Dorian (with Claude)
 
 - **Ran:** the 1-pair v9 checks, `results/v9check_full_{sonnet,sol}/` (commit 126ec4d): complete, no errors. Cost $4.51 (Sonnet) and $2.47 (Sol); the 12-pair grid would be about $215 and $120.
